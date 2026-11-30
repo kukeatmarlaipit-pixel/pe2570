@@ -14,6 +14,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ประเมิน 2570">
 <script src="config.js"></script>
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=Anuphan:wght@400;500;600&display=swap" rel="stylesheet">
@@ -73,8 +75,8 @@ button{cursor:pointer}
 .me-chip.fs span{color:var(--lane)}
 
 main{max-width:760px;margin:0 auto;padding:16px 16px calc(120px + var(--safe-b))}
-.view{animation:enter .26s ease-out}
-@keyframes enter{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.view{animation:enter .16s ease-out}
+@keyframes enter{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.view{animation:none}}
 
 h2.sec{font-family:"Bai Jamjuree";font-weight:700;font-size:1.12rem;margin:22px 2px 10px}
@@ -439,7 +441,6 @@ details.pc summary::-webkit-details-marker{display:none}
   </div>
 </nav>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 /* ===================== สถานะ ===================== */
 const POLL_MS = 15000;
@@ -662,12 +663,22 @@ async function doLogin(ini, code, silent){
       else render();
       return;
     }
-    st.me = {name: r.name, scorer: r.scorer, seeNames: !!r.seeNames, admin: !!r.admin, code: r.cred}; st.C = r.committee || [];
-    store.set("cred", r.cred);
-    st.view = "dash"; render(true); refresh();
+    await finishLogin(r);
   } catch(e) {
     if (!silent) { $("lerr").textContent = "เชื่อมต่อระบบไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ต"; $("lbtn").disabled = false; }
   }
+}
+
+// เข้าสู่ระบบสำเร็จ: แสดงหน้าแรกเมื่อได้ผลประเมินล่าสุดจากเซิร์ฟเวอร์แล้วเท่านั้น (ไม่แสดงตัวเลขเก่า)
+async function finishLogin(r){
+  let s = r.state;
+  if (!s) s = await gs("getState", r.cred);   // เซิร์ฟเวอร์รุ่นก่อนหน้า: ขอผลประเมินแยกอีกครั้ง
+  st.me = {name: r.name, scorer: r.scorer, seeNames: !!r.seeNames, admin: !!r.admin, code: r.cred}; st.C = r.committee || [];
+  st.evals = s.evals; st.ses = s.sessions;
+  store.set("cred", r.cred);
+  setLive(true, "อัปเดต " + new Date().toLocaleTimeString("th-TH", {hour: "2-digit", minute: "2-digit"}));
+  st.view = "dash"; render(true);
+  setTimeout(() => loadXlsx().catch(() => {}), 6000);   // เตรียมเครื่องมือ Excel ไว้เบื้องหลัง
 }
 
 /* ---------- หน้าแรก: ทริป ---------- */
@@ -1203,9 +1214,21 @@ function renderChart(v){
 }
 
 /* ---------- ส่งออก Excel ---------- */
-function exportXlsx(){
-  if (!window.XLSX) { toast("โหลดเครื่องมือสร้าง Excel ไม่สำเร็จ ให้ดาวน์โหลดจาก Google Sheet แทน"); return; }
+// เครื่องมือสร้าง Excel (~1 MB) โหลดเมื่อจำเป็น ไม่ให้หน่วงตอนเปิดแอป
+let xlsxP = null;
+function loadXlsx(){
+  if (window.XLSX) return Promise.resolve();
+  return xlsxP || (xlsxP = new Promise((ok, no) => {
+    const sc = document.createElement("script");
+    sc.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
+    sc.onload = ok; sc.onerror = () => { xlsxP = null; sc.remove(); no(new Error("xlsx")); };
+    document.head.appendChild(sc);
+  }));
+}
+async function exportXlsx(){
   if (!st.evals.length) { toast("ยังไม่มีผลการประเมิน"); return; }
+  if (!window.XLSX) { toast("กำลังเตรียมไฟล์ Excel…"); try { await loadXlsx(); } catch(e) {} }
+  if (!window.XLSX) { toast("โหลดเครื่องมือสร้าง Excel ไม่สำเร็จ ให้ดาวน์โหลดจาก Google Sheet แทน"); return; }
   const X = XLSX, wb = X.utils.book_new(), C = st.B.criteria, P = projs(), r2 = n => n == null ? "" : Math.round(n * 100) / 100;
   const add = (name, aoa, w) => { const s = X.utils.aoa_to_sheet(aoa); s["!cols"] = w.map(x => ({wch: x})); X.utils.book_append_sheet(wb, s, name); };
   const tl = (l, k) => tally(l, k).map(([a, b]) => `${a} (${b})`).join("\n");
@@ -1325,11 +1348,23 @@ if ("serviceWorker" in navigator) {
     return;
   }
   try {
-    st.B = await gs("getBootstrap");
-    setLive(true, "เชื่อมต่อแล้ว");
     const saved = store.get("cred"), sm = saved && saved.match(/^([A-Z]{2})(\d{4})$/);
-    if (sm) { await doLogin(sm[1], sm[2], true); if (!st.me) render(); }
-    else render();
+    let r = null;
+    if (sm) {
+      // เรียกเซิร์ฟเวอร์ครั้งเดียว: ข้อมูลตั้งต้น + ตรวจรหัส + ผลประเมินล่าสุด
+      try { r = await gs("start", sm[1], sm[2]); }
+      catch(e) { if (!/ไม่รู้จักคำสั่ง/.test(e.message)) throw e; }   // เซิร์ฟเวอร์รุ่นก่อนหน้า
+    }
+    if (r) {
+      st.B = r.boot; setLive(true, "เชื่อมต่อแล้ว");
+      if (r.auth && r.auth.ok) await finishLogin(r.auth);
+      else { store.del("cred"); render(); }
+    } else {
+      st.B = await gs("getBootstrap");
+      setLive(true, "เชื่อมต่อแล้ว");
+      if (sm) { await doLogin(sm[1], sm[2], true); if (!st.me) render(); }
+      else render();
+    }
   } catch(e) {
     setLive(false, "เชื่อมต่อไม่ได้");
     $("main").innerHTML = `<div class="card empty">เชื่อมต่อระบบไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วโหลดหน้าใหม่</div>`;
