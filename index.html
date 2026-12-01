@@ -303,6 +303,7 @@ label.fl em{font-style:normal;color:var(--bad);font-weight:500}
 .filter button{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:.94rem}
 .filter button[aria-pressed="true"]{background:var(--lane);border-color:var(--lane);color:#14202C;font-weight:700}
 .srow{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:12px 14px;margin-bottom:8px}
+.peng{font-size:.9rem;color:var(--muted);line-height:1.35;margin:2px 0 4px}
 .srow .score{text-align:right;flex:none}
 .srow .score b{display:block;font-family:"Bai Jamjuree";font-size:1.35rem;line-height:1.1}
 .srow .score span{font-size:.86rem;color:var(--muted)}
@@ -456,7 +457,7 @@ const store = {
 const st = {
   B: null, C: null, me: null, evals: [], ses: {}, adm: null, view: "home", trip: null, pid: null,
   editing: false, step: 0, draft: null, dirty: false, sumTrip: "all", chartTrip: "all",
-  peopleTab: "scorer", chartSort: "desc", sheetPid: null, busy: false, saving: false
+  peopleTab: "scorer", peopleSort: "order", chartSort: "desc", sheetPid: null, busy: false, saving: false
 };
 
 /* ===================== เรียกเซิร์ฟเวอร์ ===================== */
@@ -714,6 +715,12 @@ function tripCard(t){
   </button>`;
 }
 
+// นายช่างโครงการ + สังกัด เช่น "นายช่าง นายวิชาญ เดชคำฟู (สท.1)"
+function engLine(p){
+  if (p.eng) return "นายช่าง " + esc(p.eng) + (p.dept ? ` (${esc(p.dept)})` : "");
+  return p.dept ? "สังกัด " + esc(p.dept) : "";
+}
+
 /* ---------- รายการโครงการในทริป ---------- */
 function renderTrip(v){
   const t = trip(st.trip);
@@ -732,7 +739,7 @@ function renderTrip(v){
       return `<button class="card proj" data-pid="${esc(p.id)}">
         ${shield(p)}
         <div class="pbody"><div class="pname">${esc(p.name)}</div>
-          <div class="pmeta">${esc(p.dept)} · ${esc(p.eng)}</div>
+          ${engLine(p) ? `<div class="pmeta">${engLine(p)}</div>` : ""}
           <div class="pstat">${statusTag(p.id)} ${me ? `<span class="tag done">ท่านประเมินแล้ว${me.total != null ? " · " + me.total : ""}</span>`
               : (st.me.scorer && ses(p.id).count && !ses(p.id).me ? `<span class="tag">ไม่ได้ร่วมประเมิน</span>` : "")}
             <span>คณะฯ ${n}/${denom(p.id)}</span>${a != null ? `<span>เฉลี่ย <b class="num" style="color:var(--ink)">${fmt(a)}</b></span>` : ""}</div></div>
@@ -944,6 +951,7 @@ function renderAdmin(reset){
         ? `<button class="btn" data-a="close" style="background:var(--bad)" ${A.busy ? "disabled" : ""}>ปิดการประเมิน</button>`
         : `<button class="btn ok" data-a="open" ${A.busy || !A.members.length ? "disabled" : ""}>เปิดให้ประเมิน</button>`}
     </div>
+    ${s.status !== "pending" ? `<button class="btn ghost" data-a="pending" style="width:100%;margin-top:8px" ${A.busy ? "disabled" : ""}>↺ กลับเป็น "รอเปิดประเมิน"</button>` : ""}
     ${evalsFor(p.id).length ? `<div class="clearbox">
       <div><b>ล้างผลการประเมิน</b><span>มีผลประเมินในโครงการนี้ ${evalsFor(p.id).length} รายการ ล้างแล้วกรรมการประเมินใหม่ได้ รายชื่อผู้เข้าร่วมและสถานะยังอยู่เหมือนเดิม</span></div>
       <button class="btn danger" data-a="clear" ${A.busy ? "disabled" : ""}>ล้างผลการประเมิน</button></div>` : ""}`;
@@ -981,7 +989,8 @@ async function admClick(e){
     }
     return;
   }
-  const status = a === "open" ? "open" : a === "close" ? "closed" : ses(p.id).status;
+  const status = a === "open" ? "open" : a === "close" ? "closed" : a === "pending" ? "pending" : ses(p.id).status;
+  if (a === "pending" && !(await ask(`กรรมการจะบันทึก แก้ไข หรือล้างผลในโครงการนี้ไม่ได้ จนกว่าผู้ดูแลจะกด "เปิดให้ประเมิน" อีกครั้ง\nผลการประเมินที่บันทึกไว้แล้วและรายชื่อผู้เข้าร่วมยังอยู่ครบ`, {title: `โครงการ ${p.id} กลับเป็นรอเปิดประเมิน?`, ok: "กลับเป็นรอเปิดประเมิน"}))) return;
   if (a === "close" && !(await ask("กรรมการจะบันทึก แก้ไข หรือล้างผลในโครงการนี้ไม่ได้อีก จนกว่าผู้ดูแลจะเปิดใหม่", {title: "ปิดการประเมินโครงการนี้?", ok: "ปิดการประเมิน", danger: true}))) return;
   A.busy = true; renderAdmin(false);
   // เรียงชื่อตามลำดับในชีต
@@ -989,7 +998,7 @@ async function admClick(e){
   try {
     const r = await gs("setSession", st.me.code, p.id, status, ordered);
     st.evals = r.evals; st.ses = r.sessions; st.adm = null;
-    toast(a === "open" ? `เปิดให้ประเมินแล้ว · ผู้เข้าร่วม ${ordered.length} ท่าน` : a === "close" ? "ปิดการประเมินแล้ว" : "บันทึกรายชื่อแล้ว");
+    toast(a === "open" ? `เปิดให้ประเมินแล้ว · ผู้เข้าร่วม ${ordered.length} ท่าน` : a === "close" ? "ปิดการประเมินแล้ว" : a === "pending" ? "กลับเป็นรอเปิดประเมินแล้ว" : "บันทึกรายชื่อแล้ว");
     render(false);
   } catch(err) {
     A.busy = false; renderAdmin(false);
@@ -1051,6 +1060,7 @@ function renderSummary(v){
     ${P.length ? P.map(p => { const n = scored(p.id).length, a = avgTotal(p.id);
       return `<button class="card srow" data-sp="${esc(p.id)}">${shield(p, true)}
         <div class="pbody"><div class="pname" style="font-size:.95rem">${esc(p.name)}</div>
+          ${engLine(p) ? `<div class="peng">${engLine(p)}</div>` : ""}
           <div class="pmeta">${statusTag(p.id)} <span class="pill ${n >= denom(p.id) ? "full" : ""}">${n}/${denom(p.id)}</span> ${p.type ? `<span class="tag ${p.type}">${TYPE_TH[p.type]}</span>` : ""}</div></div>
         <div class="score"><b>${fmt(a)}</b><span>เฉลี่ยรวม</span></div></button>`; }).join("") : `<div class="card empty">ไม่มีโครงการ</div>`}`;
   v.querySelectorAll("[data-st]").forEach(b => b.addEventListener("click", () => { st.sumTrip = b.dataset.st; render(false); }));
@@ -1076,7 +1086,7 @@ function openSheet(pid){
     <div class="grab"></div><button class="x" aria-label="ปิด">✕</button>
     <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:12px">${shield(p)}
       <div><div style="font-family:'Bai Jamjuree';font-weight:700;line-height:1.4">${esc(p.name)}</div>
-      <div class="pmeta">${esc(p.dept)} · ${esc(p.province)} · ${esc(p.eng)}</div></div></div>
+      <div class="pmeta">${[esc(p.province), engLine(p)].filter(Boolean).join(" · ")}</div></div></div>
     <div class="card" style="padding:14px 16px">
       ${sc.length ? `<table class="tbl"><thead><tr><th>หัวข้อ</th><th class="r">เต็ม</th><th class="r">เฉลี่ย</th></tr></thead><tbody>
         ${st.B.criteria.map(c => `<tr><td>${esc(c.label)}</td><td class="r">${mx[c.key] ?? "–"}</td><td class="r">${fmt(sc.reduce((a, e) => a + (+e.scores[c.key] || 0), 0) / sc.length)}</td></tr>`).join("")}</tbody></table>
@@ -1110,6 +1120,11 @@ function renderPeople(v){
     ${see ? `<div class="seg"><button data-pt="scorer" aria-pressed="${st.peopleTab === "scorer"}">ผู้ให้คะแนน (${st.B.scorerCount})</button>
       <button data-pt="obs" aria-pressed="${st.peopleTab === "obs"}">บันทึกข้อสังเกต (${st.B.observerCount})</button></div>`
       : `<p class="muted" style="margin:-4px 2px 12px;font-size:.9rem">ท่านเห็นเฉพาะรายการของตนเอง ส่วนคะแนนของกรรมการท่านอื่นดูได้ที่หน้าโครงการและสรุปโครงการ</p>`}
+    <div class="sortlbl">เรียงโครงการในแต่ละท่าน</div>
+    <div class="seg sort3" role="group" aria-label="เรียงโครงการ">
+      <button data-ps="desc" aria-pressed="${st.peopleSort === "desc"}" aria-label="คะแนนมากไปน้อย">มาก → น้อย</button>
+      <button data-ps="asc" aria-pressed="${st.peopleSort === "asc"}" aria-label="คะแนนน้อยไปมาก">น้อย → มาก</button>
+      <button data-ps="order" aria-pressed="${st.peopleSort === "order"}">ลำดับโครงการ</button></div>
     ${list.length ? list.map(c => {
       const mine = st.evals.filter(e => e.evaluator === c.name);
       const sc = mine.filter(e => e.total != null);
@@ -1119,11 +1134,25 @@ function renderPeople(v){
         <div class="pbody"><div class="nm">${esc(c.name)}${st.me && c.name === st.me.name ? ` <span class="tag done">ท่าน</span>` : ""}</div><div class="ps">${esc([c.position, avg != null ? "เฉลี่ยที่ให้ " + fmt(avg) : ""].filter(Boolean).join(" · "))}</div>
           <div class="meter" style="margin:6px 0 0;height:6px"><i style="width:${mineP.length ? mine.length / mineP.length * 100 : 0}%"></i></div></div>
         <div class="cnt"><b>${mine.length}/${mineP.length}</b>โครงการ</div></summary>
-        <div class="list">${P.map(p => { const e = mine.find(x => x.projectId === p.id), mem = memberOf(c.name, p.id);
+        <div class="list">${sortByScore(P, mine).map(p => { const e = mine.find(x => x.projectId === p.id), mem = memberOf(c.name, p.id);
           return `<div class="li ${e ? "" : "miss"}">${shield(p, true, e ? "" : `style="opacity:.45"`)}<span class="t">${esc(p.name)}</span>
             <span class="s">${e ? (e.total != null ? e.total : "✓") : !c.scorer ? "ยังไม่บันทึก" : mem === false ? "ไม่ได้ร่วม" : mem === true ? "ยังไม่ประเมิน" : "รอเปิด"}</span></div>`; }).join("")}</div></details>`;
     }).join("") : `<div class="card empty">ไม่มีรายชื่อ</div>`}`;
   v.querySelectorAll("[data-pt]").forEach(b => b.addEventListener("click", () => { st.peopleTab = b.dataset.pt; render(false); }));
+  v.querySelectorAll("[data-ps]").forEach(b => b.addEventListener("click", () => {
+    // เปลี่ยนการเรียงโดยไม่หุบการ์ดที่เปิดอยู่
+    const open = [...document.querySelectorAll("details.pc[open] .nm")].map(x => x.textContent);
+    st.peopleSort = b.dataset.ps; render(false);
+    document.querySelectorAll("details.pc").forEach(d => { if (open.includes(d.querySelector(".nm").textContent)) d.open = true; });
+  }));
+}
+// เรียงโครงการของกรรมการหนึ่งท่าน: ตามลำดับโครงการ หรือตามคะแนน (โครงการที่ยังไม่มีคะแนนอยู่ท้าย เรียงตามลำดับโครงการ)
+function sortByScore(P, mine){
+  if (st.peopleSort === "order") return P;
+  const sc = id => { const e = mine.find(x => x.projectId === id); return e && e.total != null ? e.total : null; };
+  const dir = st.peopleSort === "asc" ? 1 : -1;
+  return P.map((p, i) => ({p, i, v: sc(p.id)})).sort((a, b) =>
+    (a.v == null) - (b.v == null) || (a.v != null && b.v != null ? (a.v - b.v) * dir : 0) || a.i - b.i).map(x => x.p);
 }
 
 /* ---------- ภาพรวม ---------- */
@@ -1153,7 +1182,7 @@ function renderDash(v){
   const link = (p, right) => `<button class="todo" data-go="${esc(p.id)}">${shield(p, true)}<span class="t">${esc(p.name)}</span>${right || ""}${ICON.chev}</button>`;
   const tallyRows = (arr, col) => arr.map(([k, c]) => `<span>${esc(k)}</span><b class="num">${c}</b><div class="bar"><i style="width:${c / nE * 100}%;background:var(--${col})"></i></div>`).join("");
   const bestCard = (x, lbl, col) => `<button class="card" data-go="${esc(x.p.id)}"><div class="lb" style="color:var(--${col})">${lbl}</div>
-    <div class="pn">${esc(x.p.id)} ${esc(x.p.name)}</div><div class="muted" style="font-size:.88rem">นายช่าง ${esc(x.p.eng)}</div><div class="big">${fmt(x.a)}</div></button>`;
+    <div class="pn">${esc(x.p.id)} ${esc(x.p.name)}</div><div class="muted" style="font-size:.88rem">${engLine(x.p)}</div><div class="big">${fmt(x.a)}</div></button>`;
 
   v.innerHTML = `<div data-inst>${installCard()}</div><h2 class="sec" style="margin-top:4px">ภาพรวมการประเมิน</h2>
     ${todo.length ? `<section class="card dpanel" style="margin:0 0 12px;border:2px solid var(--lane)"><h3>งานของท่าน · รอประเมิน ${todo.length} โครงการ</h3>${todo.map(p => link(p)).join("")}</section>` : ""}
@@ -1206,7 +1235,7 @@ function renderChart(v){
     <div class="card">${rows.length ? `<div style="padding:14px 16px 0"><div class="bands">
       <span><i class="b-red"></i>ต่ำกว่า 60.00</span><span><i class="b-orange"></i>60.00–69.99</span><span><i class="b-yellow"></i>70.00–79.99</span>
       <span><i class="b-lgreen"></i>80.00–89.99</span><span><i class="b-dgreen"></i>90.00–100</span></div></div><div class="bars">${rows.map(({p, a, n}, i) => `${st.chartSort === "trip" && (i === 0 || rows[i - 1].p.trip !== p.trip) ? `<div class="bgrp">ทริปที่ ${p.trip} · ${esc((trip(p.trip) || {}).name || "")}</div>` : ""}<div class="bar">${shield(p, true)}
-      <div style="min-width:0"><div class="nm">${esc(p.name)}</div><div class="eng">นายช่าง ${esc(p.eng)} · ประเมิน ${n} ท่าน</div>
+      <div style="min-width:0"><div class="nm">${esc(p.name)}</div><div class="eng">${[engLine(p), `ประเมิน ${n} ท่าน`].filter(Boolean).join(" · ")}</div>
       <div class="trow"><div class="track"><div class="fill ${band(a)}" style="width:${Math.max(0, Math.min(100, a))}%"></div></div><span class="v">${fmt(a)}</span></div></div></div>`).join("")}</div>`
       : `<div class="empty">ยังไม่มีโครงการที่ได้รับคะแนน</div>`}</div>`;
   v.querySelectorAll("[data-ct]").forEach(b => b.addEventListener("click", () => { st.chartTrip = b.dataset.ct; render(false); }));
