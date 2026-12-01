@@ -447,6 +447,7 @@ details.pc summary::-webkit-details-marker{display:none}
 <script>
 /* ===================== สถานะ ===================== */
 const POLL_MS = 15000;
+const APP_VER = 7;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = n => (n == null || isNaN(n)) ? "–" : (Math.round(n * 100) / 100).toLocaleString("th-TH", {maximumFractionDigits: 2});
@@ -1214,7 +1215,8 @@ function renderDash(v){
     ${nE && (tp.length || tc.length) ? `<section class="card dpanel"><h3>ข้อดีและข้อด้อยที่พบบ่อย</h3>
       <div class="muted" style="font-size:.9rem;margin:-6px 0 8px">นับจากผลประเมินทั้งหมด ${nE} รายการ</div>
       ${tp.length ? `<h4 style="margin:6px 0;color:var(--ok)">ข้อดี</h4><div class="tally">${tallyRows(tp, "ok")}</div>` : ""}
-      ${tc.length ? `<h4 style="margin:14px 0 6px;color:var(--bad)">ข้อด้อย</h4><div class="tally">${tallyRows(tc, "bad")}</div>` : ""}</section>` : ""}`;
+      ${tc.length ? `<h4 style="margin:14px 0 6px;color:var(--bad)">ข้อด้อย</h4><div class="tally">${tallyRows(tc, "bad")}</div>` : ""}</section>` : ""}
+    <p class="muted" style="text-align:center;font-size:.8rem;margin:18px 0 0">แอปเวอร์ชัน ${APP_VER}</p>`;
   v.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => { const p = proj(b.dataset.go); go("project", {pid: p.id, trip: p.trip}); }));
 }
 
