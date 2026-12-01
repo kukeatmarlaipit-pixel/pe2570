@@ -341,7 +341,9 @@ details.pc summary::-webkit-details-marker{display:none}
 .pc .cnt b{display:block;font-family:"Bai Jamjuree";font-size:1.15rem;color:var(--ink)}
 .pc .list{padding:0 14px 12px}
 .pc .li{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px dashed var(--line);font-size:.9rem}
-.pc .li .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc .li .t{flex:1;min-width:0}
+.pc .li .tn{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc .li .te{display:block;font-size:.84rem;line-height:1.35;color:var(--muted);margin-top:1px}
 .pc .li .s{font-family:"Bai Jamjuree";font-weight:700;white-space:nowrap}
 .pc .li.miss{color:var(--muted)}
 
@@ -1135,7 +1137,7 @@ function renderPeople(v){
           <div class="meter" style="margin:6px 0 0;height:6px"><i style="width:${mineP.length ? mine.length / mineP.length * 100 : 0}%"></i></div></div>
         <div class="cnt"><b>${mine.length}/${mineP.length}</b>โครงการ</div></summary>
         <div class="list">${sortByScore(P, mine).map(p => { const e = mine.find(x => x.projectId === p.id), mem = memberOf(c.name, p.id);
-          return `<div class="li ${e ? "" : "miss"}">${shield(p, true, e ? "" : `style="opacity:.45"`)}<span class="t">${esc(p.name)}</span>
+          return `<div class="li ${e ? "" : "miss"}">${shield(p, true, e ? "" : `style="opacity:.45"`)}<span class="t"><span class="tn">${esc(p.name)}</span>${engLine(p) ? `<span class="te">${engLine(p)}</span>` : ""}</span>
             <span class="s">${e ? (e.total != null ? e.total : "✓") : !c.scorer ? "ยังไม่บันทึก" : mem === false ? "ไม่ได้ร่วม" : mem === true ? "ยังไม่ประเมิน" : "รอเปิด"}</span></div>`; }).join("")}</div></details>`;
     }).join("") : `<div class="card empty">ไม่มีรายชื่อ</div>`}`;
   v.querySelectorAll("[data-pt]").forEach(b => b.addEventListener("click", () => { st.peopleTab = b.dataset.pt; render(false); }));
