@@ -622,7 +622,7 @@ img.avatar{object-fit:cover;background:var(--surface-2)}
 <script>
 /* ===================== สถานะ ===================== */
 const POLL_MS = 15000;
-const APP_VER = 14;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
+const APP_VER = 15;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = n => (n == null || isNaN(n)) ? "–" : (Math.round(n * 100) / 100).toLocaleString("th-TH", {maximumFractionDigits: 2});
@@ -907,6 +907,7 @@ async function finishLogin(r){
   st.view = "dash"; render(true);
   setTimeout(checkAlerts, 800);
   loadAvatars();
+  if (hasFeat("docs")) { restoreDocs(); setTimeout(() => loadDocs(), 1500); }   // เตรียมรายการเอกสารไว้เบื้องหลัง
   setTimeout(() => loadXlsx().catch(() => {}), 6000);   // เตรียมเครื่องมือ Excel ไว้เบื้องหลัง
 }
 
@@ -1841,11 +1842,31 @@ function closeSheet(){ st.sheetPid = null; const w = $("sheet"); if (w) w.remove
 function escClose(e){ if (e.key === "Escape") closeSheet(); }
 
 /* ---------- ดาวน์โหลดเอกสาร ---------- */
-async function loadDocs(){
-  st.docsErr = "";
-  try { st.docs = await gs("listDocs", st.me.code); } catch(e) { st.docsErr = e.message || "offline"; if (!st.docs) st.docs = null; }
-  if (st.view === "docs") render(false);
+// รายการเอกสาร: โหลดไว้ล่วงหน้าหลังเข้าสู่ระบบ และจำไว้ในเครื่อง เปิดหน้าเอกสารแล้วเห็นทันที
+// ทุกครั้งที่เปิดหน้า (ห่างกันเกิน 1 นาที) จะขอรายการล่าสุดจากเซิร์ฟเวอร์อีกครั้งเบื้องหลัง
+let docsReq = null;
+const docsKey = () => "docs:" + st.me.code;
+function setDocs(list){
+  st.docs = list; st.docsErr = "";
+  try { store.set(docsKey(), JSON.stringify(list), true); } catch(e) {}
 }
+function restoreDocs(){
+  try { const c = JSON.parse(store.get(docsKey()) || "null"); if (Array.isArray(c)) st.docs = c; } catch(e) {}
+}
+function loadDocs(force){
+  if (!st.me || !hasFeat("docs")) return Promise.resolve();
+  if (docsReq) return docsReq;
+  const me = st.me.code; st.docsTry = Date.now();
+  if (st.view === "docs") docsBusy(true);
+  docsReq = (async () => {
+    try { const list = await gs("listDocs", me); if (st.me && st.me.code === me) setDocs(list); }
+    catch(e) { if (!st.docs) st.docsErr = e.message || "offline"; else if (force) toast("โหลดรายการเอกสารไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ต"); }
+    finally { docsReq = null; }
+    if (st.view === "docs") render(false);
+  })();
+  return docsReq;
+}
+function docsBusy(on){ const b = $("docsReload"); if (b) { b.disabled = on; b.textContent = on ? "กำลังอัปเดต…" : "โหลดใหม่"; } }
 function renderDocs(v){
   const D = st.docs;
   v.innerHTML = `<div class="toolbar"><h2 class="sec">ดาวน์โหลดเอกสาร</h2><button class="smallbtn" id="docsReload">โหลดใหม่</button></div>
@@ -1861,15 +1882,16 @@ function renderDocs(v){
           ${st.me.admin ? `<button class="smallbtn" data-dhide="${esc(d.id)}" style="color:var(--bad)">ซ่อน</button>` : ""}</div></section>`).join("")
       : `<div class="empty">ยังไม่มีเอกสาร</div>`}
     ${st.me.admin ? `<p class="muted" style="font-size:.86rem">เพิ่มเอกสารได้อีกทาง: ใส่ชื่อและลิงก์ Google Drive ของไฟล์ในชีต "เอกสาร" · "ซ่อน" จะไม่ลบไฟล์ใน Drive</p>` : ""}`;
-  if (!D && !st.docsErr) loadDocs();
+  if (docsReq) docsBusy(true);
+  else if ((!D && !st.docsErr) || Date.now() - (st.docsTry || 0) > 60000) loadDocs();
   v.addEventListener("click", async e => {
     const b = e.target.closest("button"); if (!b) return;
-    if (b.id === "docsReload") { st.docs = null; render(false); }
+    if (b.id === "docsReload") { if (!st.docs) { st.docsErr = ""; render(false); } else loadDocs(true); }
     else if (b.dataset.dl) downloadDoc(b.dataset.dl, b);
     else if (b.dataset.dhide) {
       const d = D.find(x => x.id === b.dataset.dhide);
       if (!(await ask(`"${d.name}" จะไม่แสดงในแอป (ไฟล์ใน Google Drive ยังอยู่)`, {title: "ซ่อนเอกสารนี้?", ok: "ซ่อน", danger: true}))) return;
-      try { st.docs = await gs("removeDoc", st.me.code, d.id); toast("ซ่อนเอกสารแล้ว"); render(false); } catch(err) { toast(err.message || "ทำรายการไม่สำเร็จ"); }
+      try { setDocs(await gs("removeDoc", st.me.code, d.id)); toast("ซ่อนเอกสารแล้ว"); render(false); } catch(err) { toast(err.message || "ทำรายการไม่สำเร็จ"); }
     }
     else if (b.id === "docUp") uploadDoc();
   });
@@ -1887,7 +1909,7 @@ async function uploadDoc(){
   const file = $("docFile").files[0], name = ($("docName").value || "").trim(), b = $("docUp");
   if (!file) return; if (!name) { toast("กรุณาตั้งชื่อเอกสาร"); return; }
   b.disabled = true; b.textContent = "กำลังอัปโหลด…";
-  try { st.docs = await gsT(300000, "uploadDoc", st.me.code, {name, note: $("docNote").value, data: await b64Of(file)}); toast("เพิ่มเอกสารแล้ว"); render(false); }
+  try { setDocs(await gsT(300000, "uploadDoc", st.me.code, {name, note: $("docNote").value, data: await b64Of(file)})); toast("เพิ่มเอกสารแล้ว"); render(false); }
   catch(e) { b.disabled = false; b.textContent = "อัปโหลด"; toast(e.message && !/offline/.test(e.message) ? e.message : "อัปโหลดไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ต"); }
 }
 async function downloadDoc(id, btn){
@@ -2258,7 +2280,8 @@ $("fsbtn").addEventListener("click", () => {
 });
 $("logout").addEventListener("click", async () => {
   if (!(await ask(st.dirty ? "ผลการประเมินที่กรอกยังไม่ได้ส่งเข้าระบบ (เก็บไว้ในเครื่องนี้ เข้าสู่ระบบอีกครั้งจะกรอกต่อได้)\nครั้งต่อไปต้องกรอกชื่อผู้ประเมินและรหัสใหม่" : "ครั้งต่อไปต้องกรอกชื่อผู้ประเมินและรหัสใหม่", {title: "ออกจากระบบ?", ok: "ออกจากระบบ", danger: st.dirty}))) return;
-  st.restored = null; st.photos = {}; st.docs = null; st.av = {}; fullCache.clear(); st.me = null; st.C = null; st.evals = []; st.ses = {}; st.adm = null; st.dirty = false; st.draft = null; store.del("cred"); closeSheet(); st.view = "dash"; render(true);
+  if (st.me) store.del(docsKey());
+  st.restored = null; st.photos = {}; st.docs = null; st.docsTry = 0; st.av = {}; fullCache.clear(); st.me = null; st.C = null; st.evals = []; st.ses = {}; st.adm = null; st.dirty = false; st.draft = null; store.del("cred"); closeSheet(); st.view = "dash"; render(true);
 });
 document.querySelectorAll(".tabbar button").forEach(b => b.addEventListener("click", () => go(b.dataset.tab, {})));
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") refresh(); });
