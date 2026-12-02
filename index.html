@@ -369,6 +369,96 @@ details.pc summary{list-style:none;display:flex;align-items:center;gap:12px;padd
 details.pc summary::-webkit-details-marker{display:none}
 .avatar{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--contract-soft);color:var(--contract);
   font-family:"Bai Jamjuree";font-weight:700}
+img.avatar{object-fit:cover;background:var(--surface-2)}
+/* รูปโปรไฟล์ที่หน้าแรก */
+.me-av{display:flex;align-items:center;gap:12px}
+.me-av .avbtn{position:relative;padding:0;border:0;background:none;border-radius:50%;cursor:pointer}
+.me-av .avatar{width:58px;height:58px;font-size:1.3rem;border:3px solid var(--lane)}
+.me-av .avbtn em{position:absolute;right:-4px;bottom:-4px;width:24px;height:24px;border-radius:50%;background:var(--lane);color:#14202C;display:grid;place-items:center;font-style:normal;font-size:.8rem}
+/* พูดแทนพิมพ์ */
+.microw{display:flex;justify-content:flex-end;margin-top:4px}
+.mic{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink);font-weight:600;font-size:.9rem;cursor:pointer}
+.mic.on{background:#D63A2F;border-color:#D63A2F;color:#fff;animation:micp 1.2s infinite}
+@keyframes micp{50%{box-shadow:0 0 0 8px rgba(214,58,47,.18)}}
+/* กราฟใยแมงมุม */
+:root{--rp:#0E5BA6;--ra:#DD6C08}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--rp:#4A94DE;--ra:#E0802A}}
+:root[data-theme="dark"]{--rp:#4A94DE;--ra:#E0802A}
+.radar{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.radar svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
+.radar .lg{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:.86rem;color:var(--muted)}
+.radar .lg i{display:inline-block;width:20px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.radar .fd{font-size:.9rem;margin-top:8px;background:var(--surface-2);border-radius:12px;padding:8px 12px;line-height:1.55}
+.repbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+/* ใบสรุปผล */
+.rep-wrap{position:fixed;inset:0;z-index:55;background:rgba(8,14,22,.92);overflow:auto;padding:calc(12px + env(safe-area-inset-top)) 12px calc(20px + env(safe-area-inset-bottom))}
+.rep-bar{position:sticky;top:0;z-index:2;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding-bottom:10px}
+.rep-bar .btn{width:auto;padding:10px 16px;min-height:44px}
+.rep-scale{margin:0 auto;transform-origin:top left}
+.paper{width:794px;background:#fff;color:#14202C;font-family:Anuphan,Tahoma,sans-serif;font-size:14px;line-height:1.5;letter-spacing:0}
+.paper .ph{background:#0F2B52;color:#fff;padding:22px 30px 18px;position:relative}
+.paper .ph:after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,#F4B400 0 28px,transparent 28px 48px)}
+.paper .ph small{color:#C9D8EA;font-size:13px}
+.paper .ph h2{margin:4px 0;font-family:"Bai Jamjuree";font-size:26px;line-height:1.25}
+.paper .pb{padding:20px 30px 24px;display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}
+.paper h4{margin:0 0 6px;font-family:"Bai Jamjuree";font-size:15px;color:#0F2B52;border-bottom:2px solid #E3EAF4;padding-bottom:4px}
+.paper .big{font-family:"Bai Jamjuree";font-weight:700;font-size:68px;line-height:1}
+.paper .chip{display:inline-block;border-radius:8px;padding:2px 10px;font-weight:600;font-size:13px}
+.paper .bars .b{display:grid;grid-template-columns:7em 1fr 4.6em;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.paper .bars .t{height:9px;background:#E8EDF3;border-radius:5px;overflow:hidden}
+.paper .bars .t i{display:block;height:100%;background:#0E5BA6;border-radius:5px}
+.paper .bars .v{text-align:right;white-space:nowrap}
+.paper ul.tal{list-style:none;margin:0;padding:0;font-size:13px}
+.paper ul.tal li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dashed #E3EAF4}
+.paper ul.tal li span:last-child{white-space:nowrap;font-weight:600}
+.paper .ph2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.paper .ph2 figure{margin:0}
+.paper .ph2 .img{width:100%;height:190px;border-radius:6px;background:#E8EDF3 center/cover no-repeat}
+.paper .ph2 figcaption{font-size:12.5px;margin-top:3px}
+.paper .pf{grid-column:1/-1;font-size:12px;color:#566475;display:flex;justify-content:space-between;gap:10px;border-top:1px solid #E3EAF4;padding-top:8px}
+.paper .warnline{grid-column:1/-1;background:#FBF0D9;color:#7A4A00;border-radius:8px;padding:6px 10px;font-size:13px}
+/* โหมดนำเสนอ */
+.pres{position:fixed;inset:0;z-index:58;background:#14202C;color:#fff;overflow:auto;padding:calc(14px + env(safe-area-inset-top)) clamp(12px,2.4vw,32px) calc(18px + env(safe-area-inset-bottom))}
+.pres .top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.pres h2{margin:0;font-family:"Bai Jamjuree";font-size:clamp(1.2rem,2.6vw,2rem)}
+.pres .live{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:#FFD966}
+.pres .live i{width:12px;height:12px;border-radius:50%;background:#FF4D4D;animation:pls 1.6s infinite}
+@keyframes pls{70%{box-shadow:0 0 0 12px rgba(255,77,77,0)}0%{box-shadow:0 0 0 0 rgba(255,77,77,.6)}}
+.pres .tbtn{min-height:42px;padding:6px 14px;border-radius:10px;border:0;background:rgba(255,255,255,.12);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.pres .trips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.pres .trips button[aria-pressed="true"]{background:#F4B400;color:#14202C}
+.pres .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}
+.pres .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+.pres .tile{background:#1F2D3B;border-radius:16px;padding:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;transition:box-shadow .4s}
+.pres .tile.flash{box-shadow:0 0 0 3px #F4B400}
+.pres .tile.done{box-shadow:0 0 0 3px #5FC690}
+.pres .ring{width:86px;height:86px}
+.pres .ring circle{fill:none;stroke-width:9}
+.pres .ring .bgc{stroke:#2E3F50}
+.pres .ring .fg{stroke:#F4B400;stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}
+.pres .tile.done .ring .fg{stroke:#5FC690}
+.pres .ring text{fill:#fff;font-family:"Bai Jamjuree";font-weight:700;font-size:18px;text-anchor:middle;dominant-baseline:central}
+.pres .tile h3{margin:0;font-size:.95rem;line-height:1.3;font-family:Anuphan}
+.pres .tile .st{font-size:.8rem;color:#AFC0D2}
+.pres .av{font-family:"Bai Jamjuree";font-size:2rem;font-weight:700;line-height:1.1}
+.pres .av small{font-size:.8rem;color:#AFC0D2;font-weight:500;font-family:Anuphan}
+.pres .rank{background:#1F2D3B;border-radius:16px;padding:14px 16px}
+.pres .rank h3{margin:0 0 6px;font-family:"Bai Jamjuree";font-size:1.05rem}
+.pres .row{display:grid;grid-template-columns:30px minmax(0,1fr) 70px;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #2E3F50}
+.pres .pos{font-family:"Bai Jamjuree";font-weight:700;font-size:1.3rem;color:#F4B400}
+.pres .row .nm{font-size:.9rem;line-height:1.3}
+.pres .track{height:10px;border-radius:5px;background:#2E3F50;margin-top:6px;overflow:hidden}
+.pres .track i{display:block;height:100%;border-radius:5px;transition:width .8s}
+.pres .row .sc{font-family:"Bai Jamjuree";font-weight:700;font-size:1.4rem;text-align:right;white-space:nowrap}
+.pres .tick{margin-top:14px;background:#0b1118;border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:center;min-height:46px}
+.pres .tick b{background:#F4B400;color:#14202C;border-radius:6px;padding:0 8px;font-family:"Bai Jamjuree";white-space:nowrap}
+.pres .cele{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%) scale(.8);background:#fff;color:#14202C;border-radius:18px;padding:18px 26px;text-align:center;opacity:0;pointer-events:none;transition:.35s;box-shadow:0 10px 40px rgba(0,0,0,.4);z-index:3;max-width:90vw}
+.pres .cele.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.pres .cele b{display:block;font-family:"Bai Jamjuree";font-size:clamp(1.3rem,3vw,2rem);color:#17733D}
+.pres canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+@media (max-width:860px){.pres .grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.pres .tiles{grid-template-columns:minmax(0,1fr)}.pres .ring{width:72px;height:72px}}
+@media (prefers-reduced-motion: reduce){.mic.on,.pres .live i{animation:none}}
 .pc .nm{font-weight:600;line-height:1.3}
 .pc .ps{font-size:.88rem;color:var(--muted)}
 .pc .cnt{flex:none;text-align:right;font-size:.88rem;color:var(--muted)}
@@ -482,7 +572,7 @@ details.pc summary::-webkit-details-marker{display:none}
 <script>
 /* ===================== สถานะ ===================== */
 const POLL_MS = 15000;
-const APP_VER = 9;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
+const APP_VER = 10;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = n => (n == null || isNaN(n)) ? "–" : (Math.round(n * 100) / 100).toLocaleString("th-TH", {maximumFractionDigits: 2});
@@ -496,7 +586,7 @@ const st = {
   B: null, C: null, me: null, evals: [], ses: {}, adm: null, view: "home", trip: null, pid: null,
   editing: false, step: 0, draft: null, dirty: false, sumTrip: "all", chartTrip: "all",
   peopleTab: "scorer", peopleSort: "order", chartSort: "desc", sheetPid: null, busy: false, saving: false,
-  photos: {}, photosAt: {}, docs: null, docsErr: "", photoBusy: false
+  photos: {}, photosAt: {}, docs: null, docsErr: "", photoBusy: false, av: {}
 };
 
 /* ===================== เรียกเซิร์ฟเวอร์ ===================== */
@@ -766,7 +856,44 @@ async function finishLogin(r){
   setLive(true, "อัปเดต " + new Date().toLocaleTimeString("th-TH", {hour: "2-digit", minute: "2-digit"}));
   st.view = "dash"; render(true);
   setTimeout(checkAlerts, 800);
+  loadAvatars();
   setTimeout(() => loadXlsx().catch(() => {}), 6000);   // เตรียมเครื่องมือ Excel ไว้เบื้องหลัง
+}
+
+/* ---------- รูปโปรไฟล์ ---------- */
+// แสดงรูปเฉพาะคนที่ผู้ดูเห็นชื่อได้อยู่แล้ว (เซิร์ฟเวอร์ส่งมาเฉพาะรูปที่มีสิทธิ์เห็น)
+function avatarHtml(name, extra){
+  const src = st.av[name];
+  return src ? `<img class="avatar" src="${imgSrc(src)}" alt="">` : `<span class="avatar"${extra || ""}>${esc(initials(name))}</span>`;
+}
+async function loadAvatars(){
+  if (!hasFeat("avatars") || !st.me) return;
+  const k = "av:" + st.me.code;
+  try { const c = JSON.parse(store.get(k) || "null"); if (c && typeof c === "object") { st.av = c; avRefresh(); } } catch(e) {}
+  try { st.av = await gs("getAvatars", st.me.code); try { store.set(k, JSON.stringify(st.av), true); } catch(e) {} avRefresh(); } catch(e) {}
+}
+function avRefresh(){ if (st.view === "home" || st.view === "people") render(false); }
+async function pickAvatar(file){
+  if (!/^image\//.test(file.type || "image/")) { toast("กรุณาเลือกไฟล์รูปภาพ"); return; }
+  try {
+    const im = await loadImg(file), side = Math.min(im.naturalWidth, im.naturalHeight);
+    let data = "", q = .85;
+    for (const px of [320, 280, 240, 200]) {
+      const c = document.createElement("canvas"); c.width = c.height = px;
+      const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, px, px);
+      g.drawImage(im, (im.naturalWidth - side) / 2, (im.naturalHeight - side) / 2, side, side, 0, 0, px, px);   // ตัดกลางเป็นสี่เหลี่ยมจัตุรัส
+      data = c.toDataURL("image/jpeg", q).split(",")[1]; if (data.length <= 40000) break; q = .75;
+    }
+    toast("กำลังบันทึกรูปโปรไฟล์…");
+    st.av = await gs("setAvatar", st.me.code, data);
+    try { store.set("av:" + st.me.code, JSON.stringify(st.av), true); } catch(e) {}
+    toast("เปลี่ยนรูปโปรไฟล์แล้ว"); avRefresh();
+  } catch(e) { toast(e.message && !/offline|img/.test(e.message) ? e.message : "บันทึกรูปไม่สำเร็จ กรุณาลองอีกครั้ง"); }
+}
+async function removeAvatar(){
+  if (!(await ask("รูปโปรไฟล์จะกลับเป็นตัวอักษรย่อชื่อ", {title: "ลบรูปโปรไฟล์?", ok: "ลบรูป", danger: true}))) return;
+  try { st.av = await gs("removeAvatar", st.me.code); try { store.set("av:" + st.me.code, JSON.stringify(st.av), true); } catch(e) {} toast("ลบรูปโปรไฟล์แล้ว"); avRefresh(); }
+  catch(e) { toast("ทำรายการไม่สำเร็จ กรุณาลองอีกครั้ง"); }
 }
 
 /* ---------- หน้าแรก: ทริป ---------- */
@@ -775,7 +902,10 @@ function renderHome(v){
   const scoredCount = P.filter(p => scored(p.id).length > 0).length;
   v.innerHTML = `
     ${st.B.critWarn ? `<div class="banner">เกณฑ์คะแนนในชีตไม่ครบ: ${esc(st.B.critWarn)}</div>` : ""}
-    <div class="hello"><div><div class="muted" style="font-size:.9rem">สวัสดีครับ</div><h1>${esc(st.me.name)}</h1></div>
+    <div class="hello"><div class="me-av">${hasFeat("avatars") ? `<label class="avbtn" title="เปลี่ยนรูปโปรไฟล์">${avatarHtml(st.me.name)}<em aria-hidden="true">✎</em>
+        <input type="file" accept="image/*" id="avFile" aria-label="เปลี่ยนรูปโปรไฟล์" style="position:absolute;width:1px;height:1px;opacity:0"></label>` : ""}
+      <div><div class="muted" style="font-size:.9rem">สวัสดีครับ</div><h1>${esc(st.me.name)}</h1>
+      ${hasFeat("avatars") && st.av[st.me.name] ? `<button class="linkbtn" id="avDel" style="margin-top:4px;font-size:.8rem;padding:2px 10px;min-height:0">ลบรูปโปรไฟล์</button>` : ""}</div></div>
       <span class="role ${st.me.scorer ? "" : "obs"}">${st.me.admin ? "ผู้ดูแลระบบ" + (st.me.scorer ? " · ให้คะแนน" : "") : st.me.scorer ? "กรรมการผู้ให้คะแนน" : "บันทึกข้อดี ข้อด้อย และปัญหา"}</span></div>
     <div class="stats">
       <div class="card stat"><b class="num">${st.B.trips.length}</b><span>ทริป</span></div>
@@ -785,6 +915,8 @@ function renderHome(v){
     <h2 class="sec">ทริปประเมิน</h2>
     ${st.B.trips.length ? st.B.trips.map(tripCard).join("") : `<div class="card empty">ยังไม่มีทริปในชีต "ทริป"</div>`}`;
   v.querySelectorAll("[data-trip]").forEach(b => b.addEventListener("click", () => go("trip", {trip: +b.dataset.trip})));
+  const af = $("avFile"); if (af) af.addEventListener("change", () => { if (af.files[0]) pickAvatar(af.files[0]); af.value = ""; });
+  const ad = $("avDel"); if (ad) ad.addEventListener("click", removeAvatar);
 }
 function tripCard(t){
   const P = tripProjs(t.no);
@@ -938,6 +1070,7 @@ const draftTotal = () => st.B.criteria.reduce((a, c) => a + (st.draft.scores[c.k
 const hasProblem = () => st.draft.problems.some(x => x.trim());
 
 function renderWizard(){
+  if (rec) { try { rec.stop(); } catch(e) {} rec = null; }
   const p = proj(st.pid), steps = stepList(), cur = steps[st.step];
   const type = p.type;
   let body = "";
@@ -966,7 +1099,7 @@ function renderWizard(){
   } else if (cur === "prob") {
     body = `<h3>ปัญหาที่พบในโครงการ</h3><p class="hint">พิมพ์อย่างน้อย 1 ข้อ จึงจะไปขั้นตอนถัดไปได้</p>
       ${[0,1,2].map(i => `<label class="fl" for="pb${i}">ปัญหาที่ ${i+1} ${i === 0 ? "<em>(จำเป็น)</em>" : `<span class="muted" style="font-weight:500">(ถ้ามี)</span>`}</label>
-        <textarea class="field" id="pb${i}" data-pb="${i}" maxlength="1000" placeholder="${i === 0 ? "เช่น ระบบระบายน้ำชั่วคราวไม่เพียงพอ น้ำท่วมขังในพื้นที่ก่อสร้าง" : ""}">${esc(st.draft.problems[i])}</textarea>`).join("")}`;
+        ${micBtn("pb" + i)}<textarea class="field" id="pb${i}" data-pb="${i}" maxlength="1000" placeholder="${i === 0 ? "เช่น ระบบระบายน้ำชั่วคราวไม่เพียงพอ น้ำท่วมขังในพื้นที่ก่อสร้าง" : ""}">${esc(st.draft.problems[i])}</textarea>`).join("")}`;
   } else if (cur === "photo") {
     const ph = st.draft.photos;
     body = `<h3>รูปหน้างานที่มีปัญหา</h3><p class="hint">ไม่บังคับ · ใส่ได้ 2 รูป รูปละ 1 ข้อ ถ้าใส่รูปแล้วต้องเขียนคำอธิบายใต้รูป · ถ้าไม่มีรูปกด "ถัดไป" ได้เลย</p>
@@ -980,7 +1113,7 @@ function renderWizard(){
             <div class="row"><label class="linkbtn" style="cursor:pointer;position:relative">เปลี่ยนรูป<input type="file" accept="image/*" data-ph="${i}" style="position:absolute;width:1px;height:1px;opacity:0"></label>
               <button type="button" class="linkbtn" data-phdel="${i}" style="color:var(--bad);border-color:var(--bad)">ลบรูป</button></div>
             <label class="fl" for="cap${i}">คำอธิบายใต้รูป <em>(จำเป็น)</em></label>
-            <textarea class="field" id="cap${i}" data-cap="${i}" maxlength="300" placeholder="เช่น ท่อระบายน้ำชั่วคราวอุดตัน น้ำท่วมขังหน้างาน กม. 12+300">${esc(x.caption)}</textarea>
+            ${micBtn("cap" + i)}<textarea class="field" id="cap${i}" data-cap="${i}" maxlength="300" placeholder="เช่น ท่อระบายน้ำชั่วคราวอุดตัน น้ำท่วมขังหน้างาน กม. 12+300">${esc(x.caption)}</textarea>
             ${x.caption.trim() ? "" : `<div class="need">ใส่คำอธิบายก่อน จึงจะไปขั้นตอนถัดไปได้</div>`}`}</div>`).join("")}
       ${st.photoBusy ? `<div class="empty">กำลังย่อรูป…</div>` : ""}`;
   } else {
@@ -1043,6 +1176,7 @@ function bindMine(){
     else if (b.id === "next") { st.step++; if (st.dirty) saveLocal(); renderWizard(); $("mine").scrollIntoView({behavior: "smooth", block: "start"}); }
     else if (b.id === "prev") { st.step--; if (st.dirty) saveLocal(); renderWizard(); $("mine").scrollIntoView({behavior: "smooth", block: "start"}); }
     else if (b.id === "discardLocal") discardLocal();
+    else if (b.dataset.mic) micToggle(b);
     else if (b.dataset.phdel != null) { st.draft.photos[+b.dataset.phdel] = {mode: "none", caption: ""}; st.dirty = true; saveLocal(); renderWizard(); }
     else if (b.id === "reloadPhotos") { delete st.photos[st.pid]; loadPhotos(st.pid, true); }
     else if (b.id === "save") save();
@@ -1051,6 +1185,24 @@ function bindMine(){
     else if (b.id === "cancelEdit") { dropLocal(st.pid); st.editing = false; st.dirty = false; st.draft = null; $("mine").innerHTML = mineSummary(proj(st.pid), true); }
   });
 }
+/* ---------- พูดแทนพิมพ์ (ใช้ระบบรู้จำเสียงของเบราว์เซอร์ ภาษาไทย) ---------- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const micBtn = id => SR ? `<div class="microw"><button type="button" class="mic" data-mic="${id}" aria-pressed="false">🎤 พูดแทนพิมพ์</button></div>` : "";
+let rec = null;
+function micToggle(b){
+  if (rec) { const same = rec._id === b.dataset.mic; rec.stop(); if (same) return; }
+  const ta = $(b.dataset.mic); if (!ta) return;
+  const r = new SR(); r.lang = "th-TH"; r.interimResults = true; r.continuous = true; r._id = b.dataset.mic;
+  const base = ta.value ? ta.value.replace(/\s+$/, "") + " " : "";
+  let fin = "";
+  r.onresult = e => { let tmp = ""; for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) fin += t; else tmp += t; }
+    ta.value = (base + fin + tmp).slice(0, +ta.maxLength || 1000); ta.dispatchEvent(new Event("input", {bubbles: true})); };
+  r.onerror = e => { if (e.error === "not-allowed" || e.error === "service-not-allowed") toast("กรุณาอนุญาตให้แอปใช้ไมโครโฟน"); else if (e.error !== "aborted" && e.error !== "no-speech") toast("ฟังเสียงไม่สำเร็จ ลองอีกครั้ง"); };
+  r.onend = () => { if (rec === r) rec = null; const x = document.querySelector(`[data-mic="${r._id}"]`); if (x) { x.classList.remove("on"); x.setAttribute("aria-pressed", "false"); x.textContent = "🎤 พูดแทนพิมพ์"; } };
+  try { r.start(); rec = r; b.classList.add("on"); b.setAttribute("aria-pressed", "true"); b.textContent = "■ หยุดฟัง"; }
+  catch(e) { toast("เปิดไมโครโฟนไม่ได้"); }
+}
+
 /* ---------- รูป: ย่อในมือถือก่อนส่ง ---------- */
 function loadImg(file){
   return new Promise((ok, no) => { const u = URL.createObjectURL(file), im = new Image();
@@ -1171,8 +1323,211 @@ function renderOthers(){
       <details style="margin-top:8px"><summary class="muted" style="cursor:pointer;font-size:.9rem">ดูคะแนนเฉลี่ยรายหัวข้อ</summary>
       <table class="tbl" style="margin-top:6px"><tbody>${st.B.criteria.map(c => `<tr><td>${esc(c.label)}</td><td class="r">${fmt(sc.reduce((a, e) => a + (+e.scores[c.key] || 0), 0) / sc.length)} / ${mx[c.key] ?? "–"}</td></tr>`).join("")}</tbody></table></details>`;
   }
+  if (sc.length && p.type) h += radarBlock(p);
+  if (sc.length) h += `<div class="repbtn"><button class="btn" id="openReport" style="width:auto">📄 ใบสรุปผลโครงการ</button></div>`;
   h += tallyBlock(all);
   el.innerHTML = h;
+  const ob = $("openReport"); if (ob) ob.addEventListener("click", () => openReport(p));
+}
+/* ---------- กราฟใยแมงมุม: % ของคะแนนเต็มรายด้าน เทียบค่าเฉลี่ยทั้งทริป ---------- */
+const SHORT = {management: "บริหาร", material: "คุณภาพงาน", man: "บุคลากร", money: "งบประมาณ", machines: "เครื่องจักร"};
+const shortLabel = c => SHORT[c.key] || String(c.label).replace(/\s*\(.*\)\s*$/, "");
+function critPct(list){   // ค่าเฉลี่ย % ของคะแนนเต็ม ต่อหัวข้อ (ใช้คะแนนเต็มตามประเภทงานของแต่ละผล)
+  return st.B.criteria.map(c => { const xs = list.map(e => { const mx = c.max[e.type]; return mx ? (+e.scores[c.key] || 0) / mx * 100 : null; }).filter(x => x != null);
+    return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null; });
+}
+function radarData(p){
+  const mine = critPct(scored(p.id).filter(e => e.type));
+  const tripEv = tripProjs(p.trip).flatMap(x => scored(x.id).filter(e => e.type));
+  // ค่าเฉลี่ยทริป: เฉลี่ยของแต่ละโครงการก่อน แล้วเฉลี่ยข้ามโครงการ (ไม่ให้โครงการที่มีผู้ประเมินมากมีน้ำหนักเกิน)
+  const per = tripProjs(p.trip).map(x => critPct(scored(x.id).filter(e => e.type))).filter(a => a.some(v => v != null));
+  const avg = st.B.criteria.map((c, i) => { const xs = per.map(a => a[i]).filter(v => v != null); return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null; });
+  return {mine, avg, nProj: per.length, nEv: tripEv.length};
+}
+function radarSvg(mine, avg, opt){
+  opt = opt || {};
+  const C = st.B.criteria, n = C.length, W = opt.w || 480, H = opt.h || 330, cx = W / 2, cy = H / 2 + 8, r = Math.min(W, H) / 2 - (opt.pad || 62);
+  const pt = (i, k) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(a) * r * k, cy + Math.sin(a) * r * k]; };
+  const poly = ks => ks.map((k, i) => pt(i, Math.max(0, Math.min(1.05, (k || 0) / 100))).map(v => v.toFixed(1)).join(",")).join(" ");
+  const col = opt.print ? {p: "#0E5BA6", a: "#DD6C08", g: "#DCE2E9", t: "#566475", bg: "#fff"} : {p: "var(--rp)", a: "var(--ra)", g: "var(--line)", t: "var(--muted)", bg: "var(--surface)"};
+  let h = [25, 50, 75, 100].map(k => `<polygon points="${poly(Array(n).fill(k))}" fill="none" stroke="${col.g}"/>`).join("");
+  h += C.map((c, i) => { const [x, y] = pt(i, 1); return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${col.g}"/>`; }).join("");
+  if (avg.some(v => v != null)) h += `<polygon points="${poly(avg)}" fill="none" stroke="${col.a}" stroke-width="2" stroke-dasharray="6 4"/>`;
+  h += `<polygon points="${poly(mine)}" fill="${col.p}" fill-opacity=".18" stroke="${col.p}" stroke-width="2.5"/>`;
+  h += mine.map((k, i) => { const [x, y] = pt(i, Math.max(0, Math.min(1.05, (k || 0) / 100))); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="${col.p}" stroke="${col.bg}" stroke-width="2"/>`; }).join("");
+  h += C.map((c, i) => { const [x, y] = pt(i, 1.18); const anc = Math.abs(x - cx) < 6 ? "middle" : x > cx ? "start" : "end";
+    return `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="${anc}" font-size="${opt.fs || 13}" font-weight="600" fill="${col.t}">${esc(shortLabel(c))}${mine[i] != null ? " " + Math.round(mine[i]) + "%" : ""}</text>`; }).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="กราฟใยแมงมุมคะแนนรายด้าน">${h}</svg>`;
+}
+function radarFinding(mine, avg){
+  const C = st.B.criteria, xs = C.map((c, i) => ({c, v: mine[i], d: mine[i] != null && avg[i] != null ? mine[i] - avg[i] : null})).filter(x => x.v != null);
+  if (xs.length < 2) return "";
+  const s = [...xs].sort((a, b) => b.v - a.v), hi = s[0], lo = s[s.length - 1];
+  const cmp = d => d == null ? "" : ` (${d >= 0 ? "สูงกว่า" : "ต่ำกว่า"}ค่าเฉลี่ยทริป ${fmt(Math.abs(d))} จุด)`;
+  const nm = c => esc(String(c.label).replace(/\s*\(.*\)\s*$/, ""));
+  return `<b>ด้านที่ได้สูงสุด:</b> ${nm(hi.c)} ${fmt(hi.v)}% ของคะแนนเต็ม${cmp(hi.d)}<br><b>ด้านที่ได้ต่ำสุด:</b> ${nm(lo.c)} ${fmt(lo.v)}% ของคะแนนเต็ม${cmp(lo.d)}`;
+}
+function radarBlock(p){
+  const d = radarData(p);
+  return `<div class="radar"><h4 style="margin:0 0 4px;font-size:.95rem">คะแนนรายด้าน (% ของคะแนนเต็ม) เทียบค่าเฉลี่ยทริป</h4>
+    ${radarSvg(d.mine, d.avg)}
+    <div class="lg"><span><i style="background:var(--rp)"></i>โครงการนี้</span><span><i style="background:var(--ra)"></i>ค่าเฉลี่ยทริป (${d.nProj} โครงการ)</span></div>
+    ${radarFinding(d.mine, d.avg) ? `<div class="fd">${radarFinding(d.mine, d.avg)}</div>` : ""}</div>`;
+}
+
+/* ---------- ใบสรุปผลโครงการ (บันทึกเป็นรูป / PDF) ---------- */
+const BANDS = [[90, "#17733D", "#fff", "90–100"], [80, "#7CCB6B", "#14202C", "80–89.99"], [70, "#F2C200", "#14202C", "70–79.99"], [60, "#F0861F", "#14202C", "60–69.99"], [-1, "#D63A2F", "#fff", "ต่ำกว่า 60"]];
+const libs = {};
+function loadLib(url, test){
+  if (test()) return Promise.resolve();
+  return libs[url] || (libs[url] = new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = url;
+    sc.onload = ok; sc.onerror = () => { delete libs[url]; sc.remove(); no(new Error("lib")); }; document.head.appendChild(sc); }));
+}
+function reportHtml(p){
+  const sc = scored(p.id), avg = avgTotal(p.id), bd = BANDS.find(b => avg >= b[0]), d = radarData(p), all = evalsFor(p.id);
+  const ranked = tripProjs(p.trip).map(x => ({x, a: avgTotal(x.id)})).filter(x => x.a != null).sort((a, b) => b.a - a.a);
+  const rank = ranked.findIndex(r => r.x.id === p.id) + 1, mx = p.type ? maxOf(p.type) : {};
+  const n = all.length, tp = tally(all, "pros").slice(0, 5), tc = tally(all, "cons").slice(0, 5);
+  const probs = [...new Set(all.flatMap(e => (e.problems || []).map(x => String(x).trim()).filter(Boolean)))];
+  const ph = Array.isArray(st.photos[p.id]) ? st.photos[p.id].slice(0, 4) : [];
+  const t = trip(p.trip), now = new Date();
+  const crit = st.B.criteria.map(c => { const v = sc.length ? sc.reduce((a, e) => a + (+e.scores[c.key] || 0), 0) / sc.length : null; return {c, v, m: mx[c.key]}; });
+  return `<div class="paper"><div class="ph"><small>ใบสรุปผลการประเมินโครงการก่อสร้าง${t ? " · " + "ทริป " + t.no + " " + esc(t.name) : ""}</small>
+    <h2>${esc(p.id)} ${esc(p.name)}</h2><small>${engLine(p) || ""}${p.type ? " · " + TYPE_TH[p.type] : ""}${p.province ? " · " + esc(p.province) : ""}</small></div>
+    <div class="pb">
+      ${sc.length < denom(p.id) ? `<div class="warnline">ข้อมูลระหว่างการประเมิน: ลงคะแนนแล้ว ${sc.length} จาก ${denom(p.id)} ท่าน</div>` : ""}
+      <div><div style="display:flex;gap:16px;align-items:center"><span class="big">${fmt(avg)}</span>
+        <div><span class="chip" style="background:${bd[1]};color:${bd[2]}">ช่วงคะแนน ${bd[3]}</span>
+        <div style="font-size:13px;color:#566475;margin-top:4px">คะแนนเฉลี่ยจากกรรมการ ${sc.length} ท่าน${rank ? `<br>อันดับ ${rank} จาก ${ranked.length} โครงการในทริป` : ""}</div></div></div>
+        <h4 style="margin-top:14px">คะแนนเฉลี่ยรายด้าน</h4><div class="bars">${crit.map(x => `<div class="b"><span>${esc(shortLabel(x.c))}</span><span class="t"><i style="width:${x.m ? Math.min(100, x.v / x.m * 100) : 0}%"></i></span><span class="v">${fmt(x.v)}/${x.m ?? "–"}</span></div>`).join("")}</div></div>
+      <div><h4>เทียบค่าเฉลี่ยทริป</h4>${radarSvg(d.mine, d.avg, {print: true, w: 360, h: 250, pad: 52, fs: 12})}
+        <div style="font-size:12px;color:#566475;text-align:center"><span style="color:#0E5BA6;font-weight:700">━</span> โครงการนี้ &nbsp; <span style="color:#DD6C08;font-weight:700">┅</span> ค่าเฉลี่ยทริป (${d.nProj} โครงการ)</div></div>
+      <div><h4>ข้อดีที่ถูกเลือกมากที่สุด</h4>${tp.length ? `<ul class="tal">${tp.map(([k, c]) => `<li><span>${esc(k)}</span><span>${c}/${n} ท่าน</span></li>`).join("")}</ul>` : `<div style="color:#566475">–</div>`}</div>
+      <div><h4>ข้อด้อยที่พบบ่อย</h4>${tc.length ? `<ul class="tal">${tc.map(([k, c]) => `<li><span>${esc(k)}</span><span>${c}/${n} ท่าน</span></li>`).join("")}</ul>` : `<div style="color:#566475">–</div>`}</div>
+      <div style="grid-column:1/-1"><h4>ปัญหาที่พบ (${probs.length} ข้อ)</h4><ol style="margin:0;padding-left:22px;font-size:13px">${probs.slice(0, 10).map(x => `<li>${esc(x)}</li>`).join("")}</ol>${probs.length > 10 ? `<div style="font-size:12px;color:#566475">และอีก ${probs.length - 10} ข้อ (ดูทั้งหมดในแอป)</div>` : ""}</div>
+      ${ph.length ? `<div style="grid-column:1/-1"><h4>รูปปัญหาหน้างาน</h4><div class="ph2">${ph.map(x => `<figure><div class="img" role="img" aria-label="${esc(x.caption)}" style="background-image:url(${imgSrc(x.thumb)})"></div><figcaption>${esc(x.caption)}</figcaption></figure>`).join("")}</div></div>` : ""}
+      <div class="pf"><span>ข้อมูล ณ ${now.toLocaleDateString("th-TH", {day: "numeric", month: "short", year: "numeric"})} ${now.toLocaleTimeString("th-TH", {hour: "2-digit", minute: "2-digit"})} น.</span><span>${esc(st.B.title || "")}</span></div>
+    </div></div>`;
+}
+async function openReport(p){
+  if (hasFeat("photos") && !Array.isArray(st.photos[p.id])) { toast("กำลังเตรียมใบสรุปผล…"); await loadPhotos(p.id); }
+  const w = document.createElement("div"); w.className = "rep-wrap"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true"); w.setAttribute("aria-label", "ใบสรุปผลโครงการ");
+  w.innerHTML = `<div class="rep-bar"><button class="btn" data-r="png">บันทึกเป็นรูป</button><button class="btn" data-r="pdf">บันทึกเป็น PDF</button><button class="btn ghost" data-r="x" style="background:#fff;color:#14202C">ปิด</button></div>
+    <div class="rep-scale">${reportHtml(p)}</div>`;
+  document.body.appendChild(w);
+  const sc = w.querySelector(".rep-scale"), fit = () => { const k = Math.min(1, (w.clientWidth - 24) / 794); sc.style.transform = `scale(${k})`; sc.style.width = "794px"; sc.style.height = (sc.firstElementChild.offsetHeight * k) + "px"; };
+  fit(); const onR = () => fit(); addEventListener("resize", onR);
+  const close = () => { w.remove(); removeEventListener("resize", onR); document.removeEventListener("keydown", onK); };
+  const onK = e => { if (e.key === "Escape") close(); }; document.addEventListener("keydown", onK);
+  w.addEventListener("click", async e => {
+    const b = e.target.closest("[data-r]"); if (!b) return;
+    if (b.dataset.r === "x") return close();
+    const label = b.textContent; b.disabled = true; b.textContent = "กำลังสร้างไฟล์…";
+    try { await exportReport(p, b.dataset.r); }
+    catch(err) { toast(/lib/.test(err && err.message) ? "โหลดเครื่องมือสร้างไฟล์ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ต" : "สร้างไฟล์ไม่สำเร็จ กรุณาลองอีกครั้ง"); }
+    finally { b.disabled = false; b.textContent = label; }
+  });
+}
+async function exportReport(p, kind){
+  await loadLib("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js", () => !!window.html2canvas);
+  if (kind === "pdf") await loadLib("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js", () => !!(window.jspdf && window.jspdf.jsPDF));
+  if (document.fonts && document.fonts.ready) await document.fonts.ready;
+  // วาดจากสำเนาขนาดจริง (ไม่ย่อ) นอกจอ เพื่อให้ไฟล์คมชัดเท่ากันทุกเครื่อง
+  const box = document.createElement("div"); box.style.cssText = "position:fixed;left:-10000px;top:0;width:794px;z-index:-1";
+  box.innerHTML = reportHtml(p); document.body.appendChild(box);
+  try {
+    const canvas = await html2canvas(box.firstElementChild, {scale: 2, backgroundColor: "#ffffff", useCORS: true, logging: false});
+    const name = `ใบสรุปผล_${p.id}_${new Date().toISOString().slice(0, 10)}`;
+    if (kind === "png") { const blob = await new Promise(r => canvas.toBlob(r, "image/png")); await saveFile(blob, name + ".png"); return; }
+    const {jsPDF} = window.jspdf, pdf = new jsPDF({unit: "mm", format: "a4", orientation: "portrait"});
+    const pw = 210, ph = 297, ih = canvas.height * pw / canvas.width, img = canvas.toDataURL("image/jpeg", .92);
+    if (ih <= ph) pdf.addImage(img, "JPEG", 0, 0, pw, ih);
+    else { const k = ph / ih; pdf.addImage(img, "JPEG", (pw - pw * k) / 2, 0, pw * k, ph); }   // ยาวเกิน 1 หน้า: ย่อให้พอดีหน้าเดียว
+    await saveFile(pdf.output("blob"), name + ".pdf");
+  } finally { box.remove(); }
+}
+
+/* ---------- โหมดนำเสนอ (จอใหญ่ในห้องประชุม) ---------- */
+const PR = {on: false, trip: null, prev: null, wake: null, el: null};
+function presTrips(){ return st.B.trips.filter(t => tripProjs(t.no).length); }
+function openPres(tripNo){
+  const T = presTrips(); if (!T.length) { toast("ยังไม่มีโครงการ"); return; }
+  PR.trip = tripNo != null ? tripNo : (T.find(t => tripProjs(t.no).some(p => ses(p.id).status === "open")) || T[T.length - 1]).no;
+  PR.on = true; PR.prev = null;
+  const w = document.createElement("div"); w.className = "pres"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true"); w.setAttribute("aria-label", "โหมดนำเสนอ");
+  w.innerHTML = `<div class="top"><h2 id="prT"></h2><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="live"><i></i>LIVE <span id="prClock"></span></span>
+      <button class="tbtn" id="prFull">⛶ เต็มจอ</button><button class="tbtn" id="prX">ปิด</button></div></div>
+    <div class="trips" id="prTrips"></div><div class="grid"><div class="tiles" id="prTiles"></div><div class="rank"><h3>อันดับคะแนนเฉลี่ย</h3><div id="prRows"></div></div></div>
+    <div class="tick" id="prTick"><b>ล่าสุด</b><span>รอผลการประเมินใหม่…</span></div><div class="cele" id="prCele"><b></b><span></span></div><canvas id="prConf"></canvas>`;
+  document.body.appendChild(w); PR.el = w;
+  w.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+    if (b.id === "prX") closePres();
+    else if (b.id === "prFull") { try { document.fullscreenElement ? document.exitFullscreen() : w.requestFullscreen(); } catch(err) {} }
+    else if (b.dataset.pt) { PR.trip = +b.dataset.pt; PR.prev = null; presDraw(true); } });
+  PR.onK = e => { if (e.key === "Escape" && !document.fullscreenElement) closePres(); }; document.addEventListener("keydown", PR.onK);
+  try { if (navigator.wakeLock) navigator.wakeLock.request("screen").then(l => PR.wake = l).catch(() => {}); } catch(e) {}
+  PR.clock = setInterval(() => { const c = $("prClock"); if (c) c.textContent = new Date().toLocaleTimeString("th-TH", {hour: "2-digit", minute: "2-digit", second: "2-digit"}); }, 1000);
+  PR.poll = setInterval(() => { if (document.visibilityState === "visible") refresh(); }, 8000);   // ระหว่างนำเสนอ อัปเดตถี่ขึ้น
+  presDraw(true); refresh();
+}
+function closePres(){
+  if (!PR.on) return; PR.on = false; clearInterval(PR.clock); clearInterval(PR.poll);
+  try { if (document.fullscreenElement) document.exitFullscreen(); } catch(e) {}
+  try { if (PR.wake) PR.wake.release(); } catch(e) {} PR.wake = null;
+  document.removeEventListener("keydown", PR.onK); if (PR.el) PR.el.remove(); PR.el = null;
+}
+const RR = 37, RC = 2 * Math.PI * RR;
+function presDraw(full){
+  if (!PR.on || !PR.el) return;
+  const t = trip(PR.trip), P = tripProjs(PR.trip);
+  $("prT").textContent = `ทริป ${PR.trip}${t && t.name ? " " + t.name : ""} · สรุปผลสด`;
+  const T = presTrips();
+  $("prTrips").innerHTML = T.length > 1 ? T.map(x => `<button class="tbtn" data-pt="${x.no}" aria-pressed="${x.no === PR.trip}">ทริป ${x.no}</button>`).join("") : "";
+  const cur = P.map(p => { const s = ses(p.id), dn = s.count ? Math.min(scored(p.id).length, s.count) : scored(p.id).length; return {p, s, dn, den: s.count || 0, a: avgTotal(p.id)}; });
+  if (full || !$("prTiles").children.length || $("prTiles").children.length !== P.length) {
+    $("prTiles").innerHTML = cur.map((x, i) => `<div class="tile" id="prt${i}"><svg class="ring" viewBox="0 0 86 86"><circle class="bgc" cx="43" cy="43" r="${RR}"/><circle class="fg" cx="43" cy="43" r="${RR}" stroke-dasharray="${RC.toFixed(1)}" stroke-dashoffset="${RC.toFixed(1)}" transform="rotate(-90 43 43)"/><text x="43" y="43"></text></svg>
+      <div><h3>${esc(x.p.id)} ${esc(x.p.name)}</h3><div class="av"><span data-v="0">–</span> <small>คะแนนเฉลี่ย</small></div><div class="st"></div></div></div>`).join("");
+  }
+  cur.forEach((x, i) => { const el = $("prt" + i); if (!el) return;
+    el.querySelector(".fg").style.strokeDashoffset = x.den ? RC * (1 - x.dn / x.den) : RC;
+    el.querySelector("text").textContent = x.den ? `${x.dn}/${x.den}` : (x.dn ? String(x.dn) : "–");
+    el.querySelector(".st").textContent = {open: "เปิดประเมิน", closed: "ปิดการประเมินแล้ว", pending: "รอเปิดประเมิน"}[x.s.status] || "";
+    countUp(el.querySelector(".av span"), x.a);
+    el.classList.toggle("done", !!x.den && x.dn >= x.den); });
+  // อันดับ: สลับตำแหน่งแบบเคลื่อนไหว
+  const box = $("prRows"), old = {}; box.querySelectorAll(".row").forEach(r => old[r.dataset.id] = r.getBoundingClientRect().top);
+  const list = cur.filter(x => x.a != null).sort((a, b) => b.a - a.a);
+  box.innerHTML = list.length ? list.map((x, k) => `<div class="row" data-id="${esc(x.p.id)}"><span class="pos">${k + 1}</span><div><div class="nm">${esc(x.p.id)} ${esc(x.p.name)}</div>
+      <div class="track"><i style="width:${Math.max(0, Math.min(100, x.a))}%;background:${BANDS.find(b => x.a >= b[0])[1]}"></i></div></div><span class="sc">${fmt(x.a)}</span></div>`).join("")
+    : `<div style="color:#AFC0D2;padding:10px 0">ยังไม่มีคะแนนในทริปนี้</div>`;
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) box.querySelectorAll(".row").forEach(r => { const o = old[r.dataset.id]; if (o == null) return;
+    const d = o - r.getBoundingClientRect().top; if (d && r.animate) r.animate([{transform: `translateY(${d}px)`}, {transform: "none"}], {duration: 650, easing: "cubic-bezier(.2,.8,.2,1)"}); });
+  // ผลใหม่ / ครบทุกท่าน (เทียบกับรอบก่อน)
+  if (PR.prev) cur.forEach((x, i) => { const b4 = PR.prev[x.p.id]; if (!b4 || x.dn <= b4.dn) return;
+    const el = $("prt" + i); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+    $("prTick").innerHTML = `<b>${esc(x.p.id)}</b><span>มีผู้ส่งผลการประเมินเพิ่ม ${x.den ? `${x.dn}/${x.den} ท่าน` : `${x.dn} ท่าน`} · ค่าเฉลี่ย ${fmt(x.a)} · ${new Date().toLocaleTimeString("th-TH", {hour: "2-digit", minute: "2-digit"})} น.</span>`;
+    if (x.den && x.dn >= x.den && b4.dn < x.den) presCelebrate(x); });
+  PR.prev = Object.fromEntries(cur.map(x => [x.p.id, {dn: x.dn}]));
+}
+function countUp(el, v){
+  const from = parseFloat(el.dataset.v || "0"); el.dataset.v = v == null ? 0 : v;
+  if (v == null) { el.textContent = "–"; return; }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || Math.abs(v - from) < .005) { el.textContent = fmt(v); return; }
+  const t0 = performance.now(), step = t => { const k = Math.min(1, (t - t0) / 700), e = 1 - (1 - k) ** 3; el.textContent = fmt(from + (v - from) * e); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function presCelebrate(x){
+  const c = $("prCele"); if (!c) return;
+  c.querySelector("b").textContent = `ลงคะแนนครบ ${x.den}/${x.den} ท่าน`; c.querySelector("span").textContent = `${x.p.id} ${x.p.name} · เฉลี่ย ${fmt(x.a)}`;
+  c.classList.add("on"); setTimeout(() => c.classList.remove("on"), 3000);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cv = $("prConf"), g = cv.getContext("2d"), W = cv.width = cv.clientWidth, H = cv.height = cv.clientHeight;
+  const cols = ["#F4B400", "#5FC690", "#4A94DE", "#F39A45", "#ffffff"];
+  const ps = Array.from({length: 150}, () => ({x: W / 2, y: H * .42, vx: (Math.random() - .5) * 15, vy: -Math.random() * 13 - 3, r: Math.random() * 6 + 3, c: cols[Math.floor(Math.random() * 5)], a: Math.random() * 6}));
+  let n = 0; const fr = () => { g.clearRect(0, 0, W, H); ps.forEach(q => { q.x += q.vx; q.y += q.vy; q.vy += .35; q.vx *= .99; q.a += .2;
+    g.save(); g.translate(q.x, q.y); g.rotate(q.a); g.fillStyle = q.c; g.fillRect(-q.r, -q.r / 2, q.r * 2, q.r); g.restore(); });
+    if (++n < 130 && PR.on) requestAnimationFrame(fr); else g.clearRect(0, 0, W, H); };
+  requestAnimationFrame(fr);
 }
 function tallyBlock(all){
   const n = all.length, tp = tally(all, "pros"), tc = tally(all, "cons");
@@ -1481,7 +1836,7 @@ function renderPeople(v){
       const sc = mine.filter(e => e.total != null);
       const avg = sc.length ? sc.reduce((a, e) => a + e.total, 0) / sc.length : null;
       const mineP = c.scorer ? P.filter(p => memberOf(c.name, p.id) === true || mine.some(e => e.projectId === p.id)) : P;
-      return `<details class="card pc" ${see ? "" : "open"}><summary><span class="avatar">${esc(initials(c.name))}</span>
+      return `<details class="card pc" ${see ? "" : "open"}><summary>${avatarHtml(c.name)}
         <div class="pbody"><div class="nm">${esc(c.name)}${st.me && c.name === st.me.name ? ` <span class="tag done">ท่าน</span>` : ""}</div><div class="ps">${esc([c.position, avg != null ? "เฉลี่ยที่ให้ " + fmt(avg) : ""].filter(Boolean).join(" · "))}</div>
           <div class="meter" style="margin:6px 0 0;height:6px"><i style="width:${mineP.length ? mine.length / mineP.length * 100 : 0}%"></i></div></div>
         <div class="cnt"><b>${mine.length}/${mineP.length}</b>โครงการ</div></summary>
@@ -1538,7 +1893,8 @@ function renderDash(v){
   const bestCard = (x, lbl, col) => `<button class="card" data-go="${esc(x.p.id)}"><div class="lb" style="color:var(--${col})">${lbl}</div>
     <div class="pn">${esc(x.p.id)} ${esc(x.p.name)}</div><div class="muted" style="font-size:.88rem">${engLine(x.p)}</div><div class="big">${fmt(x.a)}</div></button>`;
 
-  v.innerHTML = `<div data-inst>${installCard()}</div><h2 class="sec" style="margin-top:4px">ภาพรวมการประเมิน</h2>
+  v.innerHTML = `<div data-inst>${installCard()}</div><div class="toolbar" style="margin-top:4px"><h2 class="sec" style="margin:0">ภาพรวมการประเมิน</h2>
+      <button class="smallbtn" id="openPres">📺 โหมดนำเสนอ</button></div>
     ${drafts.length ? `<section class="card dpanel" style="margin:0 0 12px;border:2px solid var(--warn)"><h3>กรอกค้างไว้ · ยังไม่ได้ส่งเข้าระบบ ${drafts.length} โครงการ</h3>${drafts.map(p => link(p, "", "เก็บในเครื่องเมื่อ " + hhmm(loadLocal(p.id).at))).join("")}</section>` : ""}
     ${todo.length ? `<section class="card dpanel" style="margin:0 0 12px;border:2px solid var(--lane)"><h3>งานของท่าน · รอประเมิน ${todo.length} โครงการ</h3>${todo.map(p => link(p)).join("")}</section>` : ""}
     <div class="kpis">
@@ -1571,6 +1927,7 @@ function renderDash(v){
       ${tc.length ? `<h4 style="margin:14px 0 6px;color:var(--bad)">ข้อด้อย</h4><div class="tally">${tallyRows(tc, "bad")}</div>` : ""}</section>` : ""}
     <p class="muted" style="text-align:center;font-size:.8rem;margin:18px 0 0">แอปเวอร์ชัน ${APP_VER}</p>`;
   v.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => { const p = proj(b.dataset.go); go("project", {pid: p.id, trip: p.trip}); }));
+  const op = $("openPres"); if (op) op.addEventListener("click", () => openPres());
 }
 
 /* ---------- กราฟ ---------- */
@@ -1646,7 +2003,7 @@ async function exportXlsx(){
 // เตือนครั้งเดียวต่อเหตุการณ์ (ถ้าเงื่อนไขหายไปแล้วกลับมาใหม่ จะเตือนอีกครั้ง)
 const AKEY = (pid, k) => `alert:${st.me.code}:${pid}:${k}`;
 function checkAlerts(){
-  if (!st.me || !st.B || st.dirty || st.saving || st.photoBusy || document.querySelector(".ask-wrap, .stamp-wrap, .pv-wrap")) return;
+  if (!st.me || !st.B || st.dirty || st.saving || st.photoBusy || document.querySelector(".ask-wrap, .stamp-wrap, .pv-wrap, .pres, .rep-wrap")) return;
   let next = null;
   projs().forEach(p => {
     const s = ses(p.id), r = remainingOf(p.id), on = {};
@@ -1685,6 +2042,7 @@ async function refresh(){
     st.evals = r.evals; st.ses = r.sessions;
     setLive(true, "อัปเดต " + new Date().toLocaleTimeString("th-TH", {hour: "2-digit", minute: "2-digit"}));
     if (changed) softRender();
+    if (PR.on) presDraw(false);
     checkAlerts();
   } catch(e) { setLive(false, "เชื่อมต่อไม่ได้ กำลังลองใหม่…"); }
   finally { st.busy = false; }
@@ -1718,7 +2076,7 @@ $("fsbtn").addEventListener("click", () => {
 });
 $("logout").addEventListener("click", async () => {
   if (!(await ask(st.dirty ? "ผลการประเมินที่กรอกยังไม่ได้ส่งเข้าระบบ (เก็บไว้ในเครื่องนี้ เข้าสู่ระบบอีกครั้งจะกรอกต่อได้)\nครั้งต่อไปต้องกรอกชื่อผู้ประเมินและรหัสใหม่" : "ครั้งต่อไปต้องกรอกชื่อผู้ประเมินและรหัสใหม่", {title: "ออกจากระบบ?", ok: "ออกจากระบบ", danger: st.dirty}))) return;
-  st.restored = null; st.photos = {}; st.docs = null; fullCache.clear(); st.me = null; st.C = null; st.evals = []; st.ses = {}; st.adm = null; st.dirty = false; st.draft = null; store.del("cred"); closeSheet(); st.view = "dash"; render(true);
+  st.restored = null; st.photos = {}; st.docs = null; st.av = {}; fullCache.clear(); st.me = null; st.C = null; st.evals = []; st.ses = {}; st.adm = null; st.dirty = false; st.draft = null; store.del("cred"); closeSheet(); st.view = "dash"; render(true);
 });
 document.querySelectorAll(".tabbar button").forEach(b => b.addEventListener("click", () => go(b.dataset.tab, {})));
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") refresh(); });
