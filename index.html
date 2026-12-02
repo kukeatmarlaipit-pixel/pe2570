@@ -240,6 +240,7 @@ textarea.field{min-height:78px;resize:vertical}
 label.fl{display:block;font-size:.94rem;font-weight:600;margin-top:12px}
 label.fl em{font-style:normal;color:var(--bad);font-weight:500}
 .navbtns{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:18px}
+.navbtns .btn{white-space:nowrap;padding-left:10px;padding-right:10px}
 .review dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:0;font-size:.93rem}
 .review dd{margin:0;font-family:"Bai Jamjuree";font-weight:700;text-align:right}
 .review h4{margin:16px 0 6px;font-size:.95rem}
@@ -269,6 +270,38 @@ label.fl em{font-style:normal;color:var(--bad);font-weight:500}
 .tbl th{color:var(--muted);font-weight:500;font-size:.92rem}
 .tbl .r{text-align:right;font-family:"Bai Jamjuree";font-variant-numeric:tabular-nums;white-space:nowrap}
 .tbl tr.me td{font-weight:600}
+.tbl tr.odd td{background:var(--warn-soft)}
+.tbl .oflag{color:var(--warn);font-weight:700;font-size:.82rem;display:block}
+.restore{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+/* รูปปัญหา */
+.pslot{border:1.5px dashed var(--line);border-radius:14px;padding:12px;margin-top:12px}
+.pslot h4{margin:0 0 8px;font-size:.98rem}
+.pslot img{display:block;width:100%;max-height:300px;object-fit:contain;border-radius:10px;background:#0b1118}
+.pslot .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.pick{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px;border-radius:12px;border:1.5px solid var(--line);
+  background:var(--surface-2);font-weight:600;font-size:1rem;cursor:pointer}
+.pick input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.need{color:var(--bad);font-size:.88rem;margin-top:4px}
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.pcard{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface-2);text-align:left;padding:0;display:flex;flex-direction:column}
+.pcard img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#0b1118}
+.pcard .cap{padding:8px 10px 2px;font-size:.88rem;line-height:1.4}
+.pcard .by{padding:0 10px 8px;font-size:.78rem;color:var(--muted)}
+.pv-wrap{position:fixed;inset:0;z-index:60;background:rgba(5,8,12,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+.pv-wrap img{max-width:100%;max-height:72vh;object-fit:contain;border-radius:8px}
+.pv-wrap .cap{color:#fff;margin-top:12px;font-size:1rem;line-height:1.5;text-align:center;max-width:640px}
+.pv-wrap .by{color:#AFC0D2;font-size:.85rem;margin-top:4px}
+.pv-wrap .x{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;width:44px;height:44px;font-size:1.2rem}
+/* เอกสาร */
+.doc{display:flex;gap:12px;align-items:center}
+.doc .ic{flex:none;width:46px;height:56px;border-radius:8px;background:#B4235A;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem}
+.doc .t{flex:1;min-width:0}
+.doc .t b{display:block;line-height:1.4}
+.doc .t span{font-size:.84rem;color:var(--muted)}
+.remain{margin:10px 2px 0;font-size:.92rem;line-height:1.5}
+.remain b{color:var(--warn)}
+.remain.ok b{color:var(--ok)}
+.todo .who{display:block;font-weight:500;font-size:.86rem;color:var(--muted);margin-top:2px}
 .tbl tr.tot td{font-weight:700;border-bottom:0}
 .tw{overflow-x:auto}
 .others{margin-top:16px;padding:16px 18px}
@@ -283,16 +316,17 @@ label.fl em{font-style:normal;color:var(--bad);font-weight:500}
   padding:12px 6px calc(10px + var(--safe-b));display:flex;justify-content:center}
 .tabbar::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;
   background:repeating-linear-gradient(90deg,var(--lane) 0 26px,transparent 26px 44px)}
-.tabbar-in{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:600px;width:100%}
+.tabbar-in{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;max-width:640px;width:100%}
 .tabbar button{--c:#2F7BD0;--c-lt:#7DB8F5;border:2px solid transparent;background:rgba(255,255,255,.06);border-radius:16px;
   padding:8px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;
-  font-size:.84rem;font-weight:700;line-height:1.25;color:#D5DEE8;white-space:nowrap;transition:background .15s,transform .15s}
+  font-size:.78rem;font-weight:700;line-height:1.25;color:#D5DEE8;white-space:nowrap;transition:background .15s,transform .15s}
 .tabbar button[data-tab="home"]{--c:#1F6FC5;--c-lt:#7DB8F5}
 .tabbar button[data-tab="dash"]{--c:#0E7490;--c-lt:#67D4EE}
 .tabbar button[data-tab="summary"]{--c:#18804C;--c-lt:#6BD9A0}
 .tabbar button[data-tab="people"]{--c:#C45A00;--c-lt:#FFAE62}
 .tabbar button[data-tab="chart"]{--c:#7B3FC4;--c-lt:#C9A2F5}
-.tabbar button svg{width:28px;height:28px;color:var(--c-lt)}
+.tabbar button[data-tab="docs"]{--c:#B4235A;--c-lt:#F7A1C2}
+.tabbar button svg{width:26px;height:26px;color:var(--c-lt)}
 .tabbar button[aria-current="page"]{background:var(--c);border-color:rgba(255,255,255,.85);color:#fff;transform:translateY(-3px);
   box-shadow:0 6px 14px rgba(0,0,0,.35)}
 .tabbar button[aria-current="page"] svg{color:#fff}
@@ -441,34 +475,38 @@ details.pc summary::-webkit-details-marker{display:none}
     <button data-tab="summary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>โครงการ</button>
     <button data-tab="people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4"/><path d="M16 5.2a3 3 0 010 5.6M18 14.8c1.6.7 2.6 2.4 3 5.2"/></svg>กรรมการ</button>
     <button data-tab="chart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M4 20h16"/><rect x="6" y="11" width="3" height="6"/><rect x="11" y="6" width="3" height="11"/><rect x="16" y="13" width="3" height="4"/></svg>กราฟ</button>
+    <button data-tab="docs" aria-label="ดาวน์โหลดเอกสาร"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M12 10v7M9 14l3 3 3-3"/></svg>เอกสาร</button>
   </div>
 </nav>
 
 <script>
 /* ===================== สถานะ ===================== */
 const POLL_MS = 15000;
-const APP_VER = 7;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
+const APP_VER = 9;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = n => (n == null || isNaN(n)) ? "–" : (Math.round(n * 100) / 100).toLocaleString("th-TH", {maximumFractionDigits: 2});
 const TYPE_TH = {contract: "จ้างเหมา", self: "ดำเนินการเอง"};
 const store = {
   get(k){ try { return localStorage.getItem("pe70:" + k); } catch(e){ return null; } },
-  set(k, v){ try { localStorage.setItem("pe70:" + k, v); } catch(e){} },
+  set(k, v, strict){ try { localStorage.setItem("pe70:" + k, v); } catch(e){ if (strict) throw e; } },
   del(k){ try { localStorage.removeItem("pe70:" + k); } catch(e){} }
 };
 const st = {
   B: null, C: null, me: null, evals: [], ses: {}, adm: null, view: "home", trip: null, pid: null,
   editing: false, step: 0, draft: null, dirty: false, sumTrip: "all", chartTrip: "all",
-  peopleTab: "scorer", peopleSort: "order", chartSort: "desc", sheetPid: null, busy: false, saving: false
+  peopleTab: "scorer", peopleSort: "order", chartSort: "desc", sheetPid: null, busy: false, saving: false,
+  photos: {}, photosAt: {}, docs: null, docsErr: "", photoBusy: false
 };
 
 /* ===================== เรียกเซิร์ฟเวอร์ ===================== */
 const API_URL = ((window.APP_CONFIG || {}).API_URL || "").trim();
-async function gs(fn, ...args){
+const gs = (fn, ...args) => gsT(30000, fn, ...args);
+// ms = เวลารอสูงสุด (ส่งรูป/ไฟล์ใช้เวลานานกว่าปกติ)
+async function gsT(ms, fn, ...args){
   if (!API_URL) throw new Error("offline");
   const ctl = typeof AbortController === "function" ? new AbortController() : null;
-  const timer = ctl ? setTimeout(() => ctl.abort(), 30000) : null;
+  const timer = ctl ? setTimeout(() => ctl.abort(), ms) : null;
   let r;
   try {
     // text/plain เพื่อไม่ให้เบราว์เซอร์ต้องขออนุญาตก่อนส่ง (Apps Script ไม่รองรับ)
@@ -516,10 +554,25 @@ function evalBlock(p){
   return s.status === "open" ? "" : (s.status === "closed" ? "โครงการนี้ปิดการประเมินแล้ว" : "โครงการนี้ยังไม่เปิดให้ประเมิน");
 }
 const canSee = () => !!(st.me && st.me.seeNames);
+const OUTLIER = 15;   // คะแนนรวมห่างจากค่ากลาง (มัธยฐาน) ของโครงการตั้งแต่เท่านี้ขึ้นไป ขึ้นเตือนให้ผู้ดูแลทวน
 const tripProjs = no => projs().filter(p => p.trip === no);
 const evalsFor = pid => st.evals.filter(e => e.projectId === pid);
 const scored = pid => evalsFor(pid).filter(e => e.scorer && e.scores && e.total != null);
 const myEval = pid => st.me ? st.evals.find(e => e.projectId === pid && e.evaluator === st.me.name) : null;
+// กรรมการที่อยู่ในรายชื่อแต่ยังไม่ลงคะแนน (names = null ถ้าผู้ดูไม่มีสิทธิ์เห็นชื่อ)
+function remainingOf(pid){
+  const s = ses(pid); if (!s.count) return null;
+  const sc = scored(pid);
+  if (s.members) { const done = sc.map(e => e.evaluator), names = s.members.filter(n => !done.includes(n)); return {n: names.length, names, total: s.count}; }
+  return {n: s.count - Math.min(sc.length, s.count), names: null, total: s.count};
+}
+// คะแนนที่ห่างจากค่ากลางของโครงการมาก (ต้องมีผู้ลงคะแนนอย่างน้อย 3 ท่าน)
+function outliersOf(pid){
+  const sc = scored(pid); if (sc.length < 3) return {median: null, list: []};
+  const t = sc.map(e => e.total).sort((a, b) => a - b), m = t.length;
+  const median = m % 2 ? t[(m - 1) / 2] : (t[m / 2 - 1] + t[m / 2]) / 2;
+  return {median, list: sc.filter(e => Math.abs(e.total - median) >= OUTLIER).map(e => ({e, d: e.total - median}))};
+}
 const avgTotal = pid => { const s = scored(pid); return s.length ? s.reduce((a, e) => a + e.total, 0) / s.length : null; };
 const order = name => (st.C || []).findIndex(c => c.name === name);
 function maxOf(type){ const m = {}; st.B.criteria.forEach(c => m[c.key] = c.max[type] || 0); return m; }
@@ -529,6 +582,7 @@ function tally(list, key){
   return Object.keys(m).sort((a, b) => m[b] - m[a]).map(k => [k, m[k]]);
 }
 const ICON = {
+  cam: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
   plane: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 13.5L3 11l1.5-1.5 7.5.5 4-4.5c1-1 2.6-1.3 3.2-.7.6.6.3 2.2-.7 3.2l-4.5 4 .5 7.5L13 21l-2.5-7.5z"/></svg>',
   car: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v2H3z"/><circle cx="7.5" cy="13" r=".8"/><circle cx="16.5" cy="13" r=".8"/></svg>',
   chev: '<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
@@ -546,6 +600,30 @@ function band(a){ return a < 60 ? "b-red" : a < 70 ? "b-orange" : a < 80 ? "b-ye
 const travelIcon = t => /เครื่องบิน|บิน/.test(t || "") ? ICON.plane : ICON.car;
 const travelShort = t => /เครื่องบิน|บิน/.test(t || "") ? "เครื่องบิน" : (t ? "รถยนต์" : "");
 const initials = n => { const s = String(n).replace(/^(นาย|นางสาว|นาง|ว่าที่\s*ร\.ต\.)\s*/, ""); return s.slice(0, 1); };
+
+/* ===================== ร่างที่กรอกค้างไว้ในเครื่อง (ยังไม่ส่งเข้าระบบ) ===================== */
+const DKEY = pid => `draft:${st.me.code}:${pid}`;
+function saveLocal(){
+  if (!st.draft || !st.me) return;
+  const d = st.draft;
+  const base = {pid: d.pid, scores: d.scores, pros: d.pros, prosOther: d.prosOther, cons: d.cons,
+    consOther: d.consOther, problems: d.problems, step: st.step, at: Date.now()};
+  try { store.set(DKEY(d.pid), JSON.stringify({...base, photos: d.photos || null}), true); }
+  catch(e) {   // พื้นที่ในเครื่องไม่พอเก็บรูป: เก็บส่วนอื่นไว้ก่อน รูปใหม่ต้องเลือกอีกครั้งถ้าแอปถูกปิด
+    try { store.set(DKEY(d.pid), JSON.stringify({...base, photos: d.photos ? d.photos.map(x => x.mode === "new" ? {mode: "lost", caption: x.caption} : x) : null}), true); } catch(e2) {}
+  }
+}
+function loadLocal(pid){
+  if (!st.me) return null;
+  let d = null; try { d = JSON.parse(store.get(DKEY(pid)) || "null"); } catch(e){ d = null; }
+  if (!d || !d.at) return null;
+  const e = myEval(pid);
+  // เก่ากว่า 7 วัน หรือมีการบันทึกเข้าระบบหลังจากร่างนี้ (เช่น จากเครื่องอื่น) → ไม่ใช้
+  if (Date.now() - d.at > 7 * 864e5 || (e && e.updatedAt && Date.parse(e.updatedAt) > d.at)) { store.del(DKEY(pid)); return null; }
+  return d;
+}
+function dropLocal(pid){ if (st.me) store.del(DKEY(pid)); st.restored = null; }
+const hhmm = t => new Date(t).toLocaleTimeString("th-TH", {hour: "2-digit", minute: "2-digit"});
 
 /* ===================== กล่องยืนยัน (ใช้แทน confirm ของเบราว์เซอร์ ซึ่งมือถือบางรุ่นบล็อก) ===================== */
 function ask(msg, opt = {}){
@@ -568,9 +646,12 @@ function ask(msg, opt = {}){
 /* ===================== นำทาง ===================== */
 async function go(view, params = {}, push = true){
   if ((st.dirty || (st.adm && st.adm.dirty)) && st.view === "project" && !(view === "project" && params.pid === st.pid)) {
-    if (!(await ask("มีข้อมูลที่ยังไม่บันทึก ถ้าออกจากหน้านี้ ข้อมูลที่กรอกไว้จะหายไป", {title: "ออกจากหน้านี้?", ok: "ออกจากหน้านี้", cancel: "อยู่ต่อ"}))) return;
+    const admOnly = !st.dirty;
+    if (!(await ask(admOnly ? "รายชื่อผู้เข้าร่วมที่เลือกไว้ยังไม่ได้บันทึก ถ้าออกจากหน้านี้ การเลือกจะหายไป"
+        : "ผลการประเมินยังไม่ได้ส่งเข้าระบบ\nข้อมูลที่กรอกเก็บไว้ในเครื่องนี้ กลับมาที่โครงการนี้จะกรอกต่อได้",
+        {title: "ออกจากหน้านี้?", ok: admOnly ? "ออกจากหน้านี้" : "ออกไปก่อน", cancel: "อยู่ต่อ"}))) return;
   }
-  st.dirty = false; st.editing = false; st.draft = null; st.adm = null; closeSheet();
+  st.dirty = false; st.editing = false; st.draft = null; st.restored = null; st.adm = null; closeSheet();
   st.view = view;
   if ("trip" in params) st.trip = params.trip;
   if ("pid" in params) st.pid = params.pid;
@@ -588,14 +669,16 @@ function render(anim){
   const m = $("main");
   const signed = !!st.me;
   $("tabbar").hidden = !signed; $("logout").hidden = !signed;
+  const dt = document.querySelector('.tabbar [data-tab="docs"]'); if (dt) dt.hidden = !hasFeat("docs");
+  $("tabbar").querySelector(".tabbar-in").style.gridTemplateColumns = `repeat(${hasFeat("docs") ? 6 : 5},1fr)`;
   $("back").hidden = !(signed && (st.view === "trip" || st.view === "project"));
-  const tabOf = {home: "home", trip: "home", project: "home", dash: "dash", summary: "summary", people: "people", chart: "chart"};
+  const tabOf = {home: "home", trip: "home", project: "home", dash: "dash", summary: "summary", people: "people", chart: "chart", docs: "docs"};
   document.querySelectorAll(".tabbar button").forEach(b => b.toggleAttribute("aria-current", b.dataset.tab === tabOf[st.view]));
   document.querySelectorAll(".tabbar button[aria-current]").forEach(b => b.setAttribute("aria-current", "page"));
   if (!st.B) { m.innerHTML = `<div class="empty">กำลังโหลด…</div>`; return; }
   $("bar-title").textContent = st.B.title;
   if (!signed) { renderLogin(m); return; }
-  const fn = {home: renderHome, trip: renderTrip, project: renderProject, dash: renderDash, summary: renderSummary, people: renderPeople, chart: renderChart}[st.view];
+  const fn = {home: renderHome, trip: renderTrip, project: renderProject, dash: renderDash, summary: renderSummary, people: renderPeople, chart: renderChart, docs: renderDocs}[st.view];
   m.innerHTML = `<div class="view" id="v"></div>`;
   if (!anim) $("v").style.animation = "none";
   fn($("v"));
@@ -682,6 +765,7 @@ async function finishLogin(r){
   store.set("cred", r.cred);
   setLive(true, "อัปเดต " + new Date().toLocaleTimeString("th-TH", {hour: "2-digit", minute: "2-digit"}));
   st.view = "dash"; render(true);
+  setTimeout(checkAlerts, 800);
   setTimeout(() => loadXlsx().catch(() => {}), 6000);   // เตรียมเครื่องมือ Excel ไว้เบื้องหลัง
 }
 
@@ -777,9 +861,11 @@ function renderProject(v){
     </section>
     ${st.me.admin ? `<section class="card adm" id="adm"></section>` : ""}
     <div id="mine"></div>
-    <section class="card others" id="others"></section>`;
+    <section class="card others" id="others"></section>
+    <section class="card" id="photos" style="margin-top:12px;padding:16px"></section>`;
   if (st.me.admin) renderAdmin(true);
   const block = evalBlock(p);
+  if (!block && myEval(p.id) && !st.editing && loadLocal(p.id)) st.editing = true;   // มีการแก้ไขที่กรอกค้างไว้
   if (block) {
     $("mine").innerHTML = myEval(p.id) ? mineSummary(p) : `<div class="card notice">${esc(block)}</div>`;
   } else if (myEval(p.id) && !st.editing) {
@@ -790,8 +876,39 @@ function renderProject(v){
   }
   bindMine();
   renderOthers();
+  if (!hasFeat("photos")) { $("photos").remove(); return; }
+  renderGallery();
+  $("photos").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.id === "reloadGallery") loadPhotos(st.pid, true);
+    else if (b.dataset.pv != null) { const L = st.photos[st.pid]; if (Array.isArray(L) && L[+b.dataset.pv]) viewPhoto(L[+b.dataset.pv]); }
+  });
+  loadPhotos(p.id);
 }
-function startDraft(p){
+function startDraft(p, fresh){
+  const ld = fresh ? null : loadLocal(p.id);
+  if (ld) {   // กู้คืนข้อมูลที่กรอกค้างไว้ในเครื่อง
+    const arr = (a, n) => { const x = Array.isArray(a) ? a.map(String) : []; while (x.length < n) x.push(""); return x.slice(0, n); };
+    st.draft = {pid: p.id, scores: ld.scores && typeof ld.scores === "object" ? {...ld.scores} : {},
+      pros: Array.isArray(ld.pros) ? [...ld.pros] : [], prosOther: arr(ld.prosOther, 2),
+      cons: Array.isArray(ld.cons) ? [...ld.cons] : [], consOther: arr(ld.consOther, 2), problems: arr(ld.problems, 3)};
+    st.photoLost = false;
+    if (st.me.scorer && hasFeat("photos")) {
+      if (Array.isArray(ld.photos) && ld.photos.length === 2) {
+        st.draft.photos = ld.photos.map(x => {
+          if (x && x.mode === "new" && x.data && x.thumb) return {mode: "new", data: x.data, thumb: x.thumb, caption: String(x.caption || "")};
+          if (x && x.mode === "keep" && x.fileId) return {mode: "keep", fileId: x.fileId, thumb: x.thumb, caption: String(x.caption || "")};
+          if (x && x.mode === "lost") st.photoLost = true;
+          return {mode: "none", caption: ""};
+        });
+      } else initPhotos(p);
+    }
+    st.step = Math.max(0, Math.min(+ld.step || 0, stepList().length - 1));
+    st.restored = ld.at; st.dirty = true;
+    return;
+  }
+  st.photoLost = false;
+  st.restored = null;
   const e = myEval(p.id);
   st.draft = {
     pid: p.id,
@@ -800,10 +917,23 @@ function startDraft(p){
     cons: e ? [...e.cons] : [], consOther: e ? [...e.consOther] : ["", ""],
     problems: e ? [...e.problems, "", "", ""].slice(0, 3) : ["", "", ""]
   };
+  if (st.me.scorer && hasFeat("photos")) initPhotos(p);
   st.step = 0;
 }
-const stepList = () => st.me.scorer ? ["score", "pc", "prob", "review"] : ["pc", "prob", "review"];
-const STEP_TH = {score: "ให้คะแนน", pc: "ข้อดี / ข้อด้อย", prob: "ปัญหาที่พบ", review: "ตรวจสอบและบันทึก"};
+// รูปปัญหาเริ่มต้นของร่าง: ประเมินครั้งแรก = ว่าง, แก้ไข = รูปเดิมของท่าน (ต้องรอโหลดก่อน → null)
+function initPhotos(p){
+  const none = () => ({mode: "none", caption: ""});
+  if (!myEval(p.id)) { st.draft.photos = [none(), none()]; return; }
+  const list = st.photos[p.id];
+  if (!Array.isArray(list)) { st.draft.photos = null; loadPhotos(p.id); return; }
+  st.draft.photos = [1, 2].map(n => { const x = list.find(y => y.mine && y.slot === n);
+    return x ? {mode: "keep", fileId: x.fileId, thumb: x.thumb, caption: x.caption} : none(); });
+}
+const hasFeat = f => !!(st.B && Array.isArray(st.B.features) && st.B.features.includes(f));   // เซิร์ฟเวอร์รุ่นเก่ายังไม่มีรูป/เอกสาร
+const stepList = () => st.me.scorer ? ["score", "pc", "prob", ...(hasFeat("photos") ? ["photo"] : []), "review"] : ["pc", "prob", "review"];
+const STEP_TH = {score: "ให้คะแนน", pc: "ข้อดี / ข้อด้อย", prob: "ปัญหาที่พบ", photo: "รูปปัญหา", review: "ตรวจสอบและบันทึก"};
+const imgSrc = b64 => b64 ? (String(b64).startsWith("data:") ? b64 : "data:image/jpeg;base64," + b64) : "";
+const photoOk = () => !st.draft.photos ? false : st.draft.photos.every(x => x.mode === "none" || x.caption.trim());
 const draftTotal = () => st.B.criteria.reduce((a, c) => a + (st.draft.scores[c.key] || 0), 0);
 const hasProblem = () => st.draft.problems.some(x => x.trim());
 
@@ -837,6 +967,22 @@ function renderWizard(){
     body = `<h3>ปัญหาที่พบในโครงการ</h3><p class="hint">พิมพ์อย่างน้อย 1 ข้อ จึงจะไปขั้นตอนถัดไปได้</p>
       ${[0,1,2].map(i => `<label class="fl" for="pb${i}">ปัญหาที่ ${i+1} ${i === 0 ? "<em>(จำเป็น)</em>" : `<span class="muted" style="font-weight:500">(ถ้ามี)</span>`}</label>
         <textarea class="field" id="pb${i}" data-pb="${i}" maxlength="1000" placeholder="${i === 0 ? "เช่น ระบบระบายน้ำชั่วคราวไม่เพียงพอ น้ำท่วมขังในพื้นที่ก่อสร้าง" : ""}">${esc(st.draft.problems[i])}</textarea>`).join("")}`;
+  } else if (cur === "photo") {
+    const ph = st.draft.photos;
+    body = `<h3>รูปหน้างานที่มีปัญหา</h3><p class="hint">ไม่บังคับ · ใส่ได้ 2 รูป รูปละ 1 ข้อ ถ้าใส่รูปแล้วต้องเขียนคำอธิบายใต้รูป · ถ้าไม่มีรูปกด "ถัดไป" ได้เลย</p>
+      ${st.photoLost ? `<div class="banner">รูปที่เลือกไว้ก่อนหน้าไม่ได้เก็บในเครื่อง (พื้นที่ไม่พอ) กรุณาเลือกรูปใหม่</div>` : ""}
+      ${!ph ? (st.photos[st.pid] === "error"
+          ? `<div class="banner">โหลดรูปเดิมไม่สำเร็จ · กด "ถัดไป" เพื่อบันทึกโดยไม่เปลี่ยนรูปเดิม หรือ <button class="linkbtn" id="reloadPhotos">ลองอีกครั้ง</button></div>`
+          : `<div class="empty">กำลังโหลดรูปเดิมของท่าน…</div>`)
+        : ph.map((x, i) => `<div class="pslot"><h4>รูปที่ ${i + 1} <span class="muted" style="font-weight:500">(ถ้ามี)</span></h4>
+          ${x.mode === "none" ? `<label class="pick">${ICON.cam} ถ่ายรูป / เลือกรูป<input type="file" accept="image/*" data-ph="${i}"></label>`
+          : `<img src="${imgSrc(x.mode === "new" ? x.data : x.thumb)}" alt="รูปที่ ${i + 1}">
+            <div class="row"><label class="linkbtn" style="cursor:pointer;position:relative">เปลี่ยนรูป<input type="file" accept="image/*" data-ph="${i}" style="position:absolute;width:1px;height:1px;opacity:0"></label>
+              <button type="button" class="linkbtn" data-phdel="${i}" style="color:var(--bad);border-color:var(--bad)">ลบรูป</button></div>
+            <label class="fl" for="cap${i}">คำอธิบายใต้รูป <em>(จำเป็น)</em></label>
+            <textarea class="field" id="cap${i}" data-cap="${i}" maxlength="300" placeholder="เช่น ท่อระบายน้ำชั่วคราวอุดตัน น้ำท่วมขังหน้างาน กม. 12+300">${esc(x.caption)}</textarea>
+            ${x.caption.trim() ? "" : `<div class="need">ใส่คำอธิบายก่อน จึงจะไปขั้นตอนถัดไปได้</div>`}`}</div>`).join("")}
+      ${st.photoBusy ? `<div class="empty">กำลังย่อรูป…</div>` : ""}`;
   } else {
     const mx = type ? maxOf(type) : {};
     const list = (arr, other) => { const a = [...arr]; other.forEach(o => { if (o.trim()) a.push("อื่น ๆ: " + o.trim()); }); return a.length ? `<ul>${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<div class="muted" style="font-size:.9rem">ไม่ได้ระบุ</div>`; };
@@ -846,11 +992,16 @@ function renderWizard(){
       <h4>ข้อดี</h4>${list(st.draft.pros, st.draft.prosOther)}
       <h4>ข้อด้อย</h4>${list(st.draft.cons, st.draft.consOther)}
       <h4>ปัญหาที่พบ</h4><ol style="margin:0;padding-left:20px;font-size:.93rem">${st.draft.problems.filter(x => x.trim()).map(x => `<li>${esc(x)}</li>`).join("")}</ol>
+      ${st.me.scorer && st.draft.photos ? `<h4>รูปปัญหา</h4>${st.draft.photos.some(x => x.mode !== "none")
+        ? `<div class="pgrid">${st.draft.photos.filter(x => x.mode !== "none").map(x => `<div class="pcard"><img src="${imgSrc(x.thumb)}" alt=""><div class="cap">${esc(x.caption)}</div></div>`).join("")}</div>`
+        : `<div class="muted" style="font-size:.9rem">ไม่มีรูป</div>`}` : ""}
     </div>`;
   }
   const last = st.step === steps.length - 1;
-  const nextDisabled = (cur === "score" && !type) || (cur === "prob" && !hasProblem());
+  const nextDisabled = (cur === "score" && !type) || (cur === "prob" && !hasProblem()) || (cur === "photo" && ((st.draft.photos ? !photoOk() : st.photos[st.pid] !== "error") || st.photoBusy));
   $("mine").innerHTML = `<section class="card wiz form" data-type="${type || ""}">
+    ${st.restored ? `<div class="banner restore"><span>กู้คืนข้อมูลที่กรอกค้างไว้ (เก็บในเครื่องเมื่อ ${hhmm(st.restored)}) <b>ยังไม่ได้ส่งเข้าระบบ</b></span>
+      <button class="linkbtn" id="discardLocal">เริ่มกรอกใหม่</button></div>` : ""}
     <div class="steps">${steps.map((s, i) => `<div class="${i < st.step ? "on" : ""} ${i === st.step ? "cur" : ""}"><i></i><span>${STEP_TH[s]}</span></div>`).join("")}</div>
     ${body}
     <div class="navbtns">
@@ -868,6 +1019,18 @@ function bindMine(){
     if (t.matches("input[type=range]")) setScore(t.dataset.k, +t.value);
     else if (t.dataset.oth) { st.draft[t.dataset.oth + "Other"][+t.dataset.i] = t.value; st.dirty = true; }
     else if (t.dataset.pb) { st.draft.problems[+t.dataset.pb] = t.value; st.dirty = true; const n = $("next"); if (n) n.disabled = !hasProblem(); }
+    else if (t.dataset.cap) {
+      const x = st.draft.photos[+t.dataset.cap]; x.caption = t.value; st.dirty = true;
+      const need = t.nextElementSibling;
+      if (!x.caption.trim() && !(need && need.classList.contains("need"))) t.insertAdjacentHTML("afterend", `<div class="need">ใส่คำอธิบายก่อน จึงจะไปขั้นตอนถัดไปได้</div>`);
+      if (x.caption.trim() && need && need.classList.contains("need")) need.remove();
+      const n = $("next"); if (n) n.disabled = !photoOk() || st.photoBusy;
+    }
+    saveLocal();
+  });
+  m.addEventListener("change", e => {
+    const t = e.target;
+    if (t.dataset && t.dataset.ph != null && t.files && t.files[0]) pickPhoto(+t.dataset.ph, t.files[0]);
   });
   m.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
@@ -875,20 +1038,101 @@ function bindMine(){
     else if (b.dataset.pc) {
       const arr = b.dataset.pc === "pro" ? st.draft.pros : st.draft.cons, v = b.dataset.v, i = arr.indexOf(v);
       if (i >= 0) arr.splice(i, 1); else arr.push(v);
-      b.setAttribute("aria-pressed", String(i < 0)); st.dirty = true;
+      b.setAttribute("aria-pressed", String(i < 0)); st.dirty = true; saveLocal();
     }
-    else if (b.id === "next") { st.step++; renderWizard(); $("mine").scrollIntoView({behavior: "smooth", block: "start"}); }
-    else if (b.id === "prev") { st.step--; renderWizard(); $("mine").scrollIntoView({behavior: "smooth", block: "start"}); }
+    else if (b.id === "next") { st.step++; if (st.dirty) saveLocal(); renderWizard(); $("mine").scrollIntoView({behavior: "smooth", block: "start"}); }
+    else if (b.id === "prev") { st.step--; if (st.dirty) saveLocal(); renderWizard(); $("mine").scrollIntoView({behavior: "smooth", block: "start"}); }
+    else if (b.id === "discardLocal") discardLocal();
+    else if (b.dataset.phdel != null) { st.draft.photos[+b.dataset.phdel] = {mode: "none", caption: ""}; st.dirty = true; saveLocal(); renderWizard(); }
+    else if (b.id === "reloadPhotos") { delete st.photos[st.pid]; loadPhotos(st.pid, true); }
     else if (b.id === "save") save();
     else if (b.id === "editMine") { st.editing = true; startDraft(proj(st.pid)); renderWizard(); }
     else if (b.id === "clearMine") clearMine();
-    else if (b.id === "cancelEdit") { st.editing = false; st.dirty = false; st.draft = null; $("mine").innerHTML = mineSummary(proj(st.pid), true); }
+    else if (b.id === "cancelEdit") { dropLocal(st.pid); st.editing = false; st.dirty = false; st.draft = null; $("mine").innerHTML = mineSummary(proj(st.pid), true); }
   });
+}
+/* ---------- รูป: ย่อในมือถือก่อนส่ง ---------- */
+function loadImg(file){
+  return new Promise((ok, no) => { const u = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { URL.revokeObjectURL(u); ok(im); }; im.onerror = () => { URL.revokeObjectURL(u); no(new Error("img")); }; im.src = u; });
+}
+function jpeg(im, maxSide, q){
+  const r = Math.min(1, maxSide / Math.max(im.naturalWidth, im.naturalHeight));
+  const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(im.naturalWidth * r)); c.height = Math.max(1, Math.round(im.naturalHeight * r));
+  const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+  return c.toDataURL("image/jpeg", q).split(",")[1];
+}
+async function pickPhoto(i, file){
+  if (!/^image\//.test(file.type || "image/")) { toast("กรุณาเลือกไฟล์รูปภาพ"); return; }
+  st.photoBusy = true; renderWizard();
+  try {
+    const im = await loadImg(file);
+    let data = jpeg(im, 1600, .8); if (data.length > 2400000) data = jpeg(im, 1280, .7);
+    let thumb = "", q = .7;
+    for (const side of [480, 400, 320, 240]) { thumb = jpeg(im, side, q); if (thumb.length <= 40000) break; q = .6; }
+    const old = st.draft.photos[i] || {};
+    st.draft.photos[i] = {mode: "new", data, thumb, caption: old.caption || ""};
+    st.photoLost = false; st.dirty = true; saveLocal();
+  } catch(e) { toast("เปิดรูปนี้ไม่ได้ กรุณาเลือกรูปอื่น"); }
+  finally { st.photoBusy = false; renderWizard(); }
+}
+// โหลดรายการรูปของโครงการ (เก็บไว้ 1 นาที; ระหว่างโหลดใหม่ยังแสดงรายการเดิม)
+const photoReq = new Set();
+async function loadPhotos(pid, force){
+  const cur = st.photos[pid];
+  if (photoReq.has(pid) || (Array.isArray(cur) && !force && Date.now() - (st.photosAt[pid] || 0) < 60000)) return;
+  photoReq.add(pid);
+  const here = () => st.view === "project" && st.pid === pid;
+  if (!Array.isArray(cur)) { st.photos[pid] = "loading"; if (here()) { renderGallery(); photoStepRefresh(pid); } }
+  try { st.photos[pid] = await gsT(60000, "getPhotos", st.me.code, pid); st.photosAt[pid] = Date.now(); }
+  catch(e) { st.photos[pid] = Array.isArray(cur) ? cur : "error"; if (force) toast("โหลดรูปไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ต"); }
+  finally { photoReq.delete(pid); }
+  if (!here()) return;
+  renderGallery();
+  if (st.draft && st.draft.pid === pid && st.draft.photos === null) { if (Array.isArray(st.photos[pid])) initPhotos(proj(pid)); photoStepRefresh(pid); }
+  else if ($("mine") && !$("mine").querySelector(".steps") && myEval(pid)) { const p = proj(pid); $("mine").innerHTML = mineSummary(p, !evalBlock(p) && !st.editing); }
+}
+// วาดขั้นตอนรูปใหม่ เฉพาะเมื่อกำลังอยู่ที่ขั้นตอนรูป (ไม่รบกวนการพิมพ์ในขั้นตอนอื่น)
+function photoStepRefresh(pid){
+  if (st.draft && st.draft.pid === pid && $("mine") && $("mine").querySelector(".steps") && stepList()[st.step] === "photo") renderWizard();
+}
+function renderGallery(){
+  const el = $("photos"); if (!el) return;
+  const list = st.photos[st.pid];
+  const head = `<div class="toolbar" style="margin:0"><h3 style="margin:0">รูปปัญหาหน้างาน${Array.isArray(list) ? ` <small>${list.length} รูป</small>` : ""}</h3>
+    <button class="smallbtn" id="reloadGallery">โหลดใหม่</button></div>`;
+  if (list === "error") { el.innerHTML = head + `<p class="muted">โหลดรูปไม่สำเร็จ</p>`; return; }
+  if (!Array.isArray(list)) { el.innerHTML = head + `<p class="muted">กำลังโหลด…</p>`; return; }
+  el.innerHTML = head + (list.length ? `<div class="pgrid">${list.map((x, k) => `<button class="pcard" data-pv="${k}">
+      <img src="${imgSrc(x.thumb)}" alt="${esc(x.caption)}" loading="lazy"><div class="cap">${esc(x.caption)}</div>
+      <div class="by">${esc(x.evaluator)}${x.mine ? " (ท่าน)" : ""}${x.at ? " · " + new Date(x.at).toLocaleDateString("th-TH", {day: "numeric", month: "short"}) : ""}</div></button>`).join("")}</div>`
+    : `<p class="muted" style="margin:8px 0 0">ยังไม่มีรูปปัญหาในโครงการนี้</p>`);
+}
+const fullCache = new Map();
+async function viewPhoto(x){
+  const w = document.createElement("div"); w.className = "pv-wrap"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true");
+  w.innerHTML = `<button class="x" aria-label="ปิด">✕</button><img src="${imgSrc(x.thumb)}" alt="${esc(x.caption)}">
+    <div class="cap">${esc(x.caption)}</div><div class="by">${esc(x.evaluator)} · กำลังโหลดรูปเต็ม…</div>`;
+  const close = () => { w.remove(); document.removeEventListener("keydown", esc1); };
+  const esc1 = e => { if (e.key === "Escape") close(); };
+  w.addEventListener("click", e => { if (e.target === w || e.target.closest(".x")) close(); });
+  document.addEventListener("keydown", esc1);
+  document.body.appendChild(w);
+  try {
+    let src = fullCache.get(x.fileId);
+    if (!src) { const r = await gsT(60000, "getPhoto", st.me.code, x.fileId); src = "data:" + r.mime + ";base64," + r.data; fullCache.set(x.fileId, src); }
+    if (w.isConnected) { w.querySelector("img").src = src; w.querySelector(".by").textContent = x.evaluator; }
+  } catch(e) { if (w.isConnected) w.querySelector(".by").textContent = x.evaluator + " · โหลดรูปเต็มไม่สำเร็จ (แสดงรูปย่อ)"; }
+}
+
+async function discardLocal(){
+  if (!(await ask("ข้อมูลที่กรอกค้างไว้ในเครื่องจะถูกลบ แล้วเริ่มกรอกใหม่", {title: "เริ่มกรอกใหม่?", ok: "เริ่มกรอกใหม่", danger: true}))) return;
+  const p = proj(st.pid); dropLocal(p.id); st.dirty = false; startDraft(p, true); renderWizard();
 }
 function setScore(k, val){
   const p = proj(st.pid), max = maxOf(p.type)[k] || 0;
   val = Math.max(0, Math.min(max, Math.round(val)));
-  st.draft.scores[k] = val; st.dirty = true;
+  st.draft.scores[k] = val; st.dirty = true; saveLocal();
   $("v-" + k).textContent = val;
   const r = document.querySelector(`input[type=range][data-k="${CSS.escape(k)}"]`);
   r.value = val; r.style.setProperty("--p", (max ? val / max * 100 : 0) + "%");
@@ -904,6 +1148,11 @@ function mineSummary(p, canEdit){
     ${items.length ? `<div style="margin-top:12px;display:flex;flex-direction:column;gap:6px">${items.map(([c, x]) =>
       `<div style="font-size:.92rem;display:flex;gap:8px"><span style="color:var(--${c});font-weight:700">${c === "ok" ? "+" : "−"}</span><span>${esc(x)}</span></div>`).join("")}</div>` : ""}
     <div style="margin-top:12px;font-size:.92rem"><b>ปัญหาที่พบ</b><ol style="margin:4px 0 0;padding-left:20px">${e.problems.filter(Boolean).map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>
+    ${st.me.scorer ? (() => { const L = st.photos[p.id]; if (!Array.isArray(L)) return "";
+      const mine = L.filter(x => x.mine).sort((a, b) => a.slot - b.slot);
+      return `<div style="margin-top:12px;font-size:.92rem"><b>รูปปัญหา</b>${mine.length
+        ? `<div class="pgrid">${mine.map(x => `<div class="pcard"><img src="${imgSrc(x.thumb)}" alt=""><div class="cap">${esc(x.caption)}</div></div>`).join("")}</div>`
+        : ` <span class="muted">ไม่มีรูป</span>`}</div>`; })() : ""}
   </section>`;
 }
 function renderOthers(){
@@ -914,8 +1163,10 @@ function renderOthers(){
   if (!all.length) { el.innerHTML = h + `<p class="muted" style="margin:0">ยังไม่มีผู้ประเมินโครงการนี้</p>`; return; }
   if (sc.length) {
     const mx = p.type ? maxOf(p.type) : {};
+    const od = st.me.admin ? outliersOf(p.id) : {list: []}, odd = new Map(od.list.map(x => [x.e, x.d]));
+    if (od.list.length) h += `<div class="banner">⚠ มีคะแนนที่ห่างจากค่ากลางของโครงการ (${fmt(od.median)}) ตั้งแต่ ${OUTLIER} คะแนนขึ้นไป ${od.list.length} ท่าน ควรทวนกับกรรมการก่อนปิดการประเมิน (เผื่อกดผิด)</div>`;
     h += `<div class="tw"><table class="tbl"><thead><tr><th>กรรมการ</th><th class="r">รวม</th></tr></thead><tbody>
-      ${sc.map(e => `<tr class="${st.me && e.evaluator === st.me.name ? "me" : ""}"><td>${esc(e.evaluator)}${st.me && e.evaluator === st.me.name ? " (ท่าน)" : ""}</td><td class="r">${e.total}</td></tr>`).join("")}
+      ${sc.map(e => `<tr class="${st.me && e.evaluator === st.me.name ? "me" : ""}${odd.has(e) ? " odd" : ""}"><td>${esc(e.evaluator)}${st.me && e.evaluator === st.me.name ? " (ท่าน)" : ""}${odd.has(e) ? `<span class="oflag">⚠ ${odd.get(e) > 0 ? "สูง" : "ต่ำ"}กว่าค่ากลาง ${fmt(Math.abs(odd.get(e)))} คะแนน</span>` : ""}</td><td class="r">${e.total}</td></tr>`).join("")}
       <tr class="tot"><td>เฉลี่ยรวม</td><td class="r">${fmt(avgTotal(p.id))}</td></tr></tbody></table></div>
       <details style="margin-top:8px"><summary class="muted" style="cursor:pointer;font-size:.9rem">ดูคะแนนเฉลี่ยรายหัวข้อ</summary>
       <table class="tbl" style="margin-top:6px"><tbody>${st.B.criteria.map(c => `<tr><td>${esc(c.label)}</td><td class="r">${fmt(sc.reduce((a, e) => a + (+e.scores[c.key] || 0), 0) / sc.length)} / ${mx[c.key] ?? "–"}</td></tr>`).join("")}</tbody></table></details>`;
@@ -954,11 +1205,17 @@ function renderAdmin(reset){
         ? `<button class="btn" data-a="close" style="background:var(--bad)" ${A.busy ? "disabled" : ""}>ปิดการประเมิน</button>`
         : `<button class="btn ok" data-a="open" ${A.busy || !A.members.length ? "disabled" : ""}>เปิดให้ประเมิน</button>`}
     </div>
+    ${s.status === "open" ? remainLine(p.id) : ""}
     ${s.status !== "pending" ? `<button class="btn ghost" data-a="pending" style="width:100%;margin-top:8px" ${A.busy ? "disabled" : ""}>↺ กลับเป็น "รอเปิดประเมิน"</button>` : ""}
     ${evalsFor(p.id).length ? `<div class="clearbox">
       <div><b>ล้างผลการประเมิน</b><span>มีผลประเมินในโครงการนี้ ${evalsFor(p.id).length} รายการ ล้างแล้วกรรมการประเมินใหม่ได้ รายชื่อผู้เข้าร่วมและสถานะยังอยู่เหมือนเดิม</span></div>
       <button class="btn danger" data-a="clear" ${A.busy ? "disabled" : ""}>ล้างผลการประเมิน</button></div>` : ""}`;
   if (!el.dataset.bound) { el.dataset.bound = "1"; el.addEventListener("click", admClick); }
+}
+function remainLine(pid){
+  const r = remainingOf(pid); if (!r) return "";
+  if (!r.n) return `<div class="remain ok"><b>✓ ลงคะแนนครบ ${r.total}/${r.total} ท่านแล้ว</b></div>`;
+  return `<div class="remain"><b>ยังไม่ลงคะแนน ${r.n} จาก ${r.total} ท่าน</b>${r.names ? `: ${r.names.map(esc).join(", ")}` : ""}</div>`;
 }
 async function admClick(e){
   const b = e.target.closest("button"); if (!b || !st.adm) return;
@@ -994,7 +1251,20 @@ async function admClick(e){
   }
   const status = a === "open" ? "open" : a === "close" ? "closed" : a === "pending" ? "pending" : ses(p.id).status;
   if (a === "pending" && !(await ask(`กรรมการจะบันทึก แก้ไข หรือล้างผลในโครงการนี้ไม่ได้ จนกว่าผู้ดูแลจะกด "เปิดให้ประเมิน" อีกครั้ง\nผลการประเมินที่บันทึกไว้แล้วและรายชื่อผู้เข้าร่วมยังอยู่ครบ`, {title: `โครงการ ${p.id} กลับเป็นรอเปิดประเมิน?`, ok: "กลับเป็นรอเปิดประเมิน"}))) return;
-  if (a === "close" && !(await ask("กรรมการจะบันทึก แก้ไข หรือล้างผลในโครงการนี้ไม่ได้อีก จนกว่าผู้ดูแลจะเปิดใหม่", {title: "ปิดการประเมินโครงการนี้?", ok: "ปิดการประเมิน", danger: true}))) return;
+  if (a === "close") {
+    // ดึงข้อมูลล่าสุดก่อน เพื่อให้รายชื่อผู้ที่ยังไม่ลงคะแนนตรงกับในระบบ
+    A.busy = true; renderAdmin(false);
+    let fresh = true;
+    try { const r = await gs("getState", st.me.code); st.evals = r.evals; st.ses = r.sessions; } catch(err) { fresh = false; }
+    A.busy = false; renderAdmin(false); renderOthers();
+    const r = remainingOf(p.id) || {n: 0, names: null, total: 0}, od = outliersOf(p.id);
+    let msg = r.n ? `ยังไม่ลงคะแนน ${r.n} จาก ${r.total} ท่าน${r.names ? ":\n" + r.names.map(n => "• " + n).join("\n") : ""}`
+                  : `กรรมการลงคะแนนครบ ${r.total}/${r.total} ท่านแล้ว`;
+    if (od.list.length) msg += `\n\n⚠ คะแนนห่างจากค่ากลาง (${fmt(od.median)}) ตั้งแต่ ${OUTLIER} คะแนน:\n` + od.list.map(x => `• ${x.e.evaluator} ${x.e.total} คะแนน`).join("\n");
+    msg += "\n\nปิดแล้วกรรมการจะบันทึก แก้ไข หรือล้างผลในโครงการนี้ไม่ได้อีก จนกว่าผู้ดูแลจะเปิดใหม่";
+    if (!fresh) msg += "\n(เชื่อมต่อไม่ได้ ข้อมูลนี้อาจไม่ใช่ล่าสุด)";
+    if (!(await ask(msg, {title: `ปิดการประเมินโครงการ ${p.id}?`, ok: r.n ? "ปิดทั้งที่ยังไม่ครบ" : "ปิดการประเมิน", danger: true}))) return;
+  }
   A.busy = true; renderAdmin(false);
   // เรียงชื่อตามลำดับในชีต
   const ordered = scorers().map(c => c.name).filter(n => A.members.includes(n));
@@ -1015,7 +1285,7 @@ async function clearMine(){
   const btn = $("clearMine"); if (btn) btn.disabled = true;
   try {
     const r = await gs("clearMyEval", st.me.code, p.id);
-    st.evals = r.evals; st.ses = r.sessions; st.draft = null; st.editing = false; st.dirty = false;
+    st.evals = r.evals; st.ses = r.sessions; dropLocal(p.id); st.draft = null; st.editing = false; st.dirty = false; delete st.photos[p.id];
     toast("ล้างผลของท่านแล้ว เริ่มประเมินใหม่ได้เลย");
     render(false);
   } catch(err) {
@@ -1028,24 +1298,31 @@ async function save(){
   if (st.saving) return;
   const p = proj(st.pid);
   if (!hasProblem()) { toast("กรุณาระบุปัญหาที่พบอย่างน้อย 1 ข้อ"); return; }
+  if (st.me.scorer && st.draft.photos && !photoOk()) { toast("กรุณาใส่คำอธิบายใต้รูปให้ครบ"); return; }
   st.saving = true; renderWizard();
   const payload = {projectId: p.id, scores: st.draft.scores, pros: st.draft.pros, prosOther: st.draft.prosOther,
     cons: st.draft.cons, consOther: st.draft.consOther, problems: st.draft.problems};
+  if (st.me.scorer && st.draft.photos) payload.photos = st.draft.photos.map(x =>
+    x.mode === "new" ? {mode: "new", data: x.data, thumb: x.thumb, caption: x.caption.trim()}
+    : x.mode === "keep" ? {mode: "keep", fileId: x.fileId, caption: x.caption.trim()} : {mode: "none"});
+  const withPics = !!(payload.photos && payload.photos.some(x => x.mode === "new"));
   try {
-    const r = await gs("saveEval", st.me.code, payload); st.evals = r.evals; st.ses = r.sessions;
+    const r = await gsT(withPics ? 180000 : 30000, "saveEval", st.me.code, payload); st.evals = r.evals; st.ses = r.sessions;
+    dropLocal(p.id);   // ส่งเข้าระบบสำเร็จแล้วจึงลบร่างในเครื่อง
+    if (payload.photos) { delete st.photos[p.id]; setTimeout(() => loadPhotos(p.id), 50); }
     st.dirty = false; st.editing = false; st.saving = false; st.draft = null;
     const e = myEval(p.id);
     const w = document.createElement("div"); w.className = "stamp-wrap";
     w.innerHTML = `<div class="stamp"><div class="ring"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <b>บันทึกแล้ว</b><div class="muted">โครงการ ${esc(p.id)}${e && e.total != null ? ` · คะแนนรวม ${e.total}` : ""}</div></div>`;
     document.body.appendChild(w);
-    setTimeout(() => w.remove(), 1500);
+    setTimeout(() => { w.remove(); checkAlerts(); }, 1500);
     w.addEventListener("click", () => w.remove());
     render(false);
   } catch(err) {
     st.saving = false; renderWizard();
     const m = err && err.message || "";
-    toast(m && !/offline|Failed|Network/i.test(m) ? m : "บันทึกไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง");
+    toast(m && !/offline|Failed|Network/i.test(m) ? m : "บันทึกไม่สำเร็จ ข้อมูลที่กรอกยังเก็บในเครื่อง กรุณาตรวจสอบอินเทอร์เน็ตแล้วกดบันทึกอีกครั้ง");
   }
 }
 
@@ -1114,6 +1391,77 @@ function openSheet(pid){
 function closeSheet(){ st.sheetPid = null; const w = $("sheet"); if (w) w.remove(); document.removeEventListener("keydown", escClose); }
 function escClose(e){ if (e.key === "Escape") closeSheet(); }
 
+/* ---------- ดาวน์โหลดเอกสาร ---------- */
+async function loadDocs(){
+  st.docsErr = "";
+  try { st.docs = await gs("listDocs", st.me.code); } catch(e) { st.docsErr = e.message || "offline"; if (!st.docs) st.docs = null; }
+  if (st.view === "docs") render(false);
+}
+function renderDocs(v){
+  const D = st.docs;
+  v.innerHTML = `<div class="toolbar"><h2 class="sec">ดาวน์โหลดเอกสาร</h2><button class="smallbtn" id="docsReload">โหลดใหม่</button></div>
+    ${st.me.admin ? `<section class="card" style="margin-bottom:12px"><h3 style="margin:0 0 6px">เพิ่มเอกสาร PDF <small>(ผู้ดูแล)</small></h3>
+      <label class="pick" style="position:relative">${ICON.dl} เลือกไฟล์ PDF (ไม่เกิน 15 MB)<input type="file" accept="application/pdf,.pdf" id="docFile"></label>
+      <div id="docForm"></div></section>` : ""}
+    ${st.docsErr && !D ? `<div class="banner">โหลดรายการเอกสารไม่สำเร็จ ${/offline/.test(st.docsErr) ? "กรุณาตรวจสอบอินเทอร์เน็ต" : esc(st.docsErr)}</div>` : ""}
+    ${!D ? (st.docsErr ? "" : `<div class="empty">กำลังโหลด…</div>`)
+      : D.length ? D.map(d => `<section class="card doc" style="margin-bottom:10px"><div class="ic">PDF</div>
+          <div class="t"><b>${esc(d.name)}</b><span>${[d.note && esc(d.note), d.kb ? (d.kb >= 1024 ? fmt(d.kb / 1024) + " MB" : d.kb + " KB") : "",
+            d.at ? new Date(d.at).toLocaleDateString("th-TH", {day: "numeric", month: "short", year: "2-digit"}) : ""].filter(Boolean).join(" · ")}</span></div>
+          <div style="display:flex;flex-direction:column;gap:6px"><button class="smallbtn" data-dl="${esc(d.id)}">${ICON.dl} ดาวน์โหลด</button>
+          ${st.me.admin ? `<button class="smallbtn" data-dhide="${esc(d.id)}" style="color:var(--bad)">ซ่อน</button>` : ""}</div></section>`).join("")
+      : `<div class="empty">ยังไม่มีเอกสาร</div>`}
+    ${st.me.admin ? `<p class="muted" style="font-size:.86rem">เพิ่มเอกสารได้อีกทาง: ใส่ชื่อและลิงก์ Google Drive ของไฟล์ในชีต "เอกสาร" · "ซ่อน" จะไม่ลบไฟล์ใน Drive</p>` : ""}`;
+  if (!D && !st.docsErr) loadDocs();
+  v.addEventListener("click", async e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.id === "docsReload") { st.docs = null; render(false); }
+    else if (b.dataset.dl) downloadDoc(b.dataset.dl, b);
+    else if (b.dataset.dhide) {
+      const d = D.find(x => x.id === b.dataset.dhide);
+      if (!(await ask(`"${d.name}" จะไม่แสดงในแอป (ไฟล์ใน Google Drive ยังอยู่)`, {title: "ซ่อนเอกสารนี้?", ok: "ซ่อน", danger: true}))) return;
+      try { st.docs = await gs("removeDoc", st.me.code, d.id); toast("ซ่อนเอกสารแล้ว"); render(false); } catch(err) { toast(err.message || "ทำรายการไม่สำเร็จ"); }
+    }
+    else if (b.id === "docUp") uploadDoc();
+  });
+  const f = $("docFile");
+  if (f) f.addEventListener("change", () => {
+    const file = f.files[0]; if (!file) return;
+    if (file.size > 15 * 1024 * 1024) { toast("ไฟล์ต้องไม่เกิน 15 MB"); f.value = ""; return; }
+    $("docForm").innerHTML = `<label class="fl" for="docName">ชื่อเอกสาร</label><input class="field" id="docName" maxlength="200" value="${esc(file.name.replace(/\.pdf$/i, ""))}">
+      <label class="fl" for="docNote">หมายเหตุ (ถ้ามี)</label><input class="field" id="docNote" maxlength="300">
+      <button class="btn ok" id="docUp" style="margin-top:12px">อัปโหลด</button>`;
+  });
+}
+const b64Of = file => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = no; r.readAsDataURL(file); });
+async function uploadDoc(){
+  const file = $("docFile").files[0], name = ($("docName").value || "").trim(), b = $("docUp");
+  if (!file) return; if (!name) { toast("กรุณาตั้งชื่อเอกสาร"); return; }
+  b.disabled = true; b.textContent = "กำลังอัปโหลด…";
+  try { st.docs = await gsT(300000, "uploadDoc", st.me.code, {name, note: $("docNote").value, data: await b64Of(file)}); toast("เพิ่มเอกสารแล้ว"); render(false); }
+  catch(e) { b.disabled = false; b.textContent = "อัปโหลด"; toast(e.message && !/offline/.test(e.message) ? e.message : "อัปโหลดไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ต"); }
+}
+async function downloadDoc(id, btn){
+  const t = btn.innerHTML; btn.disabled = true; btn.textContent = "กำลังโหลด…";
+  try {
+    const r = await gsT(300000, "getDoc", st.me.code, id);
+    const bin = atob(r.data), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    await saveFile(new Blob([u8], {type: r.mime || "application/pdf"}), r.name || "เอกสาร.pdf");
+  } catch(e) { if (e && e.name !== "AbortError") toast(e.message && !/offline/.test(e.message) ? e.message : "ดาวน์โหลดไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ต"); }
+  finally { btn.disabled = false; btn.innerHTML = t; }
+}
+async function saveFile(blob, name){
+  const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (ios && navigator.canShare) {   // iPhone: เปิดหน้าแชร์ → "บันทึกไปยังไฟล์"
+    const f = new File([blob], name, {type: blob.type});
+    if (navigator.canShare({files: [f]})) { await navigator.share({files: [f], title: name}); return; }
+  }
+  const u = URL.createObjectURL(blob), a = document.createElement("a");
+  a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 60000);
+  toast("ดาวน์โหลดแล้ว: " + name);
+}
+
 /* ---------- สรุปรายกรรมการ ---------- */
 function renderPeople(v){
   const see = canSee();
@@ -1181,13 +1529,17 @@ function renderDash(v){
   const weakKey = withPct.length > 1 ? [...withPct].sort((a, b) => a.pct - b.pct)[0].c.key : null;
   const todo = P.filter(p => !myEval(p.id) && !evalBlock(p) && (st.me.scorer ? ses(p.id).me : ses(p.id).status === "open"));
   const adminOpen = st.me.admin ? P.filter(p => ses(p.id).status === "open" && scored(p.id).length < ses(p.id).count) : [];
+  const adminDone = st.me.admin ? P.filter(p => ses(p.id).status === "open" && (remainingOf(p.id) || {n: 1}).n === 0) : [];
+  const drafts = P.filter(p => !evalBlock(p) && loadLocal(p.id));
   const nE = st.evals.length, tp = tally(st.evals, "pros").slice(0, 5), tc = tally(st.evals, "cons").slice(0, 5);
-  const link = (p, right) => `<button class="todo" data-go="${esc(p.id)}">${shield(p, true)}<span class="t">${esc(p.name)}</span>${right || ""}${ICON.chev}</button>`;
+  const link = (p, right, sub) => `<button class="todo" data-go="${esc(p.id)}">${shield(p, true)}<span class="t">${esc(p.name)}${sub ? `<span class="who">${sub}</span>` : ""}</span>${right || ""}${ICON.chev}</button>`;
+  const leftOf = p => { const r = remainingOf(p.id); return r && r.names && r.n <= 3 ? "ยังไม่ลงคะแนน: " + r.names.map(esc).join(", ") : ""; };
   const tallyRows = (arr, col) => arr.map(([k, c]) => `<span>${esc(k)}</span><b class="num">${c}</b><div class="bar"><i style="width:${c / nE * 100}%;background:var(--${col})"></i></div>`).join("");
   const bestCard = (x, lbl, col) => `<button class="card" data-go="${esc(x.p.id)}"><div class="lb" style="color:var(--${col})">${lbl}</div>
     <div class="pn">${esc(x.p.id)} ${esc(x.p.name)}</div><div class="muted" style="font-size:.88rem">${engLine(x.p)}</div><div class="big">${fmt(x.a)}</div></button>`;
 
   v.innerHTML = `<div data-inst>${installCard()}</div><h2 class="sec" style="margin-top:4px">ภาพรวมการประเมิน</h2>
+    ${drafts.length ? `<section class="card dpanel" style="margin:0 0 12px;border:2px solid var(--warn)"><h3>กรอกค้างไว้ · ยังไม่ได้ส่งเข้าระบบ ${drafts.length} โครงการ</h3>${drafts.map(p => link(p, "", "เก็บในเครื่องเมื่อ " + hhmm(loadLocal(p.id).at))).join("")}</section>` : ""}
     ${todo.length ? `<section class="card dpanel" style="margin:0 0 12px;border:2px solid var(--lane)"><h3>งานของท่าน · รอประเมิน ${todo.length} โครงการ</h3>${todo.map(p => link(p)).join("")}</section>` : ""}
     <div class="kpis">
       <div class="card kpi hero"><div class="lb">คะแนนเฉลี่ยทุกโครงการ</div>
@@ -1202,7 +1554,8 @@ function renderDash(v){
     <section class="card dpanel"><h3>จำนวนโครงการตามช่วงคะแนน</h3>
       <div class="bandrow">${bands.map(b => `<div class="bandc" style="border-top-color:${BC[b.c]}"><b>${b.n}</b><span>${b.l}</span></div>`).join("")}</div></section>
     ${best ? `<div class="bw">${bestCard(best, "คะแนนสูงสุด", "ok")}${worst ? bestCard(worst, "คะแนนต่ำสุด", "bad") : ""}</div>` : ""}
-    ${adminOpen.length ? `<section class="card dpanel"><h3>เปิดอยู่ แต่ยังประเมินไม่ครบ</h3>${adminOpen.map(p => link(p, `<span class="pill">${scored(p.id).length}/${ses(p.id).count}</span>`)).join("")}</section>` : ""}
+    ${adminDone.length ? `<section class="card dpanel" style="border:2px solid var(--ok)"><h3>ลงคะแนนครบแล้ว · รอปิดการประเมิน</h3>${adminDone.map(p => link(p, `<span class="pill">${ses(p.id).count}/${ses(p.id).count}</span>`)).join("")}</section>` : ""}
+    ${adminOpen.length ? `<section class="card dpanel"><h3>เปิดอยู่ แต่ยังประเมินไม่ครบ</h3>${adminOpen.map(p => link(p, `<span class="pill">${Math.min(scored(p.id).length, ses(p.id).count)}/${ses(p.id).count}</span>`, leftOf(p))).join("")}</section>` : ""}
     <section class="card dpanel"><h3>ความคืบหน้ารายทริป</h3>
       ${st.B.trips.map(t => { const ps = tripProjs(t.no); let e = 0, g = 0; ps.forEach(p => { const c = ses(p.id).count; if (c) { e += c; g += Math.min(scored(p.id).length, c); } });
         const as = ps.map(p => avgTotal(p.id)).filter(x => x != null);
@@ -1287,6 +1640,41 @@ async function exportXlsx(){
   catch(e) { toast("ดาวน์โหลดจากหน้านี้ไม่ได้ ให้ดาวน์โหลดจาก Google Sheet แทน"); }
 }
 
+/* ===================== แจ้งเตือนในแอป ===================== */
+// ผู้ดูแล: เมื่อเหลือกรรมการที่ยังไม่ลงคะแนน 3 ท่านสุดท้าย และเมื่อลงคะแนนครบทุกท่าน
+// กรรมการ: เมื่อท่านเป็นหนึ่งใน 3 ท่านสุดท้ายที่ยังไม่ลงคะแนน
+// เตือนครั้งเดียวต่อเหตุการณ์ (ถ้าเงื่อนไขหายไปแล้วกลับมาใหม่ จะเตือนอีกครั้ง)
+const AKEY = (pid, k) => `alert:${st.me.code}:${pid}:${k}`;
+function checkAlerts(){
+  if (!st.me || !st.B || st.dirty || st.saving || st.photoBusy || document.querySelector(".ask-wrap, .stamp-wrap, .pv-wrap")) return;
+  let next = null;
+  projs().forEach(p => {
+    const s = ses(p.id), r = remainingOf(p.id), on = {};
+    if (s.status === "open" && r) {
+      const done = r.total - r.n;
+      if (st.me.admin) { if (r.n === 0) on.done = 1; else if (r.n <= 3 && done >= 1) on.last = 1; }
+      else if (st.me.scorer && s.me && !myEval(p.id) && r.n <= 3 && done >= 1) on.mine = 1;
+    }
+    ["done", "last", "mine"].forEach(k => {
+      if (!on[k]) store.del(AKEY(p.id, k));
+      else if (!next && !store.get(AKEY(p.id, k))) next = {p, k, r};
+    });
+  });
+  if (!next) return;
+  store.set(AKEY(next.p.id, next.k), "1");
+  popAlert(next.p, next.k, next.r);
+}
+async function popAlert(p, k, r){
+  try { if (navigator.vibrate) navigator.vibrate([120, 60, 120]); } catch(e){}
+  const list = r.names && r.names.length ? ":\n" + r.names.map(n => "• " + n).join("\n") : "";
+  const M = {
+    last: [`โครงการ ${p.id} เหลือ ${r.n} ท่านสุดท้าย`, `${p.name}\nยังไม่ลงคะแนน ${r.n} จาก ${r.total} ท่าน${list}`, "ไปที่โครงการ"],
+    done: [`โครงการ ${p.id} ลงคะแนนครบแล้ว`, `${p.name}\nกรรมการลงคะแนนครบ ${r.total}/${r.total} ท่าน\nตรวจทานคะแนนแล้วกดปิดการประเมินได้ที่หน้าโครงการ`, "ไปที่โครงการ"],
+    mine: [`รอผลการประเมินของท่าน`, `โครงการ ${p.id} ${p.name}\nเหลือกรรมการที่ยังไม่ลงคะแนน ${r.n} ท่าน (รวมท่าน)`, "ไปให้คะแนน"]
+  }[k];
+  if (await ask(M[1], {title: M[0], ok: M[2], cancel: "ปิด"})) go("project", {pid: p.id, trip: p.trip});
+}
+
 /* ===================== อัปเดตอัตโนมัติ ===================== */
 async function refresh(){
   if (st.busy || !st.me) return;
@@ -1297,6 +1685,7 @@ async function refresh(){
     st.evals = r.evals; st.ses = r.sessions;
     setLive(true, "อัปเดต " + new Date().toLocaleTimeString("th-TH", {hour: "2-digit", minute: "2-digit"}));
     if (changed) softRender();
+    checkAlerts();
   } catch(e) { setLive(false, "เชื่อมต่อไม่ได้ กำลังลองใหม่…"); }
   finally { st.busy = false; }
 }
@@ -1328,20 +1717,20 @@ $("fsbtn").addEventListener("click", () => {
   toast(["ตัวอักษรขนาดปกติ", "ตัวอักษรใหญ่", "ตัวอักษรใหญ่พิเศษ"][v - 1]);
 });
 $("logout").addEventListener("click", async () => {
-  if (!(await ask(st.dirty ? "มีข้อมูลที่ยังไม่บันทึก ถ้าออกจากระบบ ข้อมูลที่กรอกไว้จะหายไป" : "ครั้งต่อไปต้องกรอกชื่อผู้ประเมินและรหัสใหม่", {title: "ออกจากระบบ?", ok: "ออกจากระบบ", danger: st.dirty}))) return;
-  st.me = null; st.C = null; st.evals = []; st.ses = {}; st.adm = null; st.dirty = false; st.draft = null; store.del("cred"); closeSheet(); st.view = "dash"; render(true);
+  if (!(await ask(st.dirty ? "ผลการประเมินที่กรอกยังไม่ได้ส่งเข้าระบบ (เก็บไว้ในเครื่องนี้ เข้าสู่ระบบอีกครั้งจะกรอกต่อได้)\nครั้งต่อไปต้องกรอกชื่อผู้ประเมินและรหัสใหม่" : "ครั้งต่อไปต้องกรอกชื่อผู้ประเมินและรหัสใหม่", {title: "ออกจากระบบ?", ok: "ออกจากระบบ", danger: st.dirty}))) return;
+  st.restored = null; st.photos = {}; st.docs = null; fullCache.clear(); st.me = null; st.C = null; st.evals = []; st.ses = {}; st.adm = null; st.dirty = false; st.draft = null; store.del("cred"); closeSheet(); st.view = "dash"; render(true);
 });
 document.querySelectorAll(".tabbar button").forEach(b => b.addEventListener("click", () => go(b.dataset.tab, {})));
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") refresh(); });
 setInterval(() => { if (document.visibilityState === "visible") refresh(); }, POLL_MS);
-window.addEventListener("beforeunload", e => { if (st.dirty) { e.preventDefault(); e.returnValue = ""; } });
+window.addEventListener("beforeunload", e => { if (st.adm && st.adm.dirty) { e.preventDefault(); e.returnValue = ""; } });   // ผลประเมินที่กรอกค้างเก็บในเครื่องแล้ว
 // ปุ่มย้อนกลับของมือถือ
 window.addEventListener("popstate", e => {
   const s = e.state; if (!st.me) return;
   if (document.querySelector(".ask-wrap")) return;
   if ($("sheet")) { closeSheet(); try { history.pushState({v: st.view, t: st.trip, p: st.pid}, ""); } catch(_){} return; }
   if (!s) { if (st.view !== "dash") { st.view = "dash"; st.dirty = false; st.editing = false; render(true); } return; }
-  st.view = s.v || "dash"; st.trip = s.t ?? null; st.pid = s.p ?? null; st.dirty = false; st.editing = false; st.draft = null; st.adm = null; render(true);
+  st.view = s.v || "dash"; st.trip = s.t ?? null; st.pid = s.p ?? null; st.dirty = false; st.editing = false; st.draft = null; st.restored = null; st.adm = null; render(true);
 });
 
 /* ===================== ติดตั้งแอป ===================== */
