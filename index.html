@@ -429,7 +429,42 @@ img.avatar{object-fit:cover;background:var(--surface-2)}
 .paper .ph2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .paper .ph2 figure{margin:0}
 .paper .ph2 .img{width:100%;height:190px;border-radius:6px;background:#E8EDF3 center/cover no-repeat}
-.paper .ph2 figcaption{font-size:12.5px;margin-top:3px}
+.paper .ph2 figcaption{font-size:12.5px;margin-top:3px;overflow-wrap:anywhere;word-break:break-word}
+.paper .ph2 figcaption .by{font-size:12px;font-weight:600;color:#0F2B52}
+.paper .ph2 figcaption .by b{font-weight:700}
+.paper .more{font-size:12.5px;color:#566475;margin-top:8px}
+.rep-pages{display:flex;flex-direction:column;gap:16px}
+.paper.pa{height:1123px;overflow:hidden;display:flex;flex-direction:column}
+.paper.pa .ph{padding:16px 30px 14px}
+.paper.pa .ph h2{font-size:20px}
+.paper.pa .pb{display:block;flex:1;padding:18px 30px 0}
+.paper.pa .ph2{gap:14px 18px}
+.paper.pa .ph2 .img{height:200px}
+.paper.pa .pf,.paper.cp .pf{padding:10px 30px 16px}
+.paper.cp{height:1123px;overflow:hidden;display:flex;flex-direction:column}
+.paper.cp .pb{display:block;flex:1;padding:16px 30px 0}
+.paper.cp.cont .ph{padding:16px 30px 14px}
+.paper.cp.cont .ph h2{font-size:20px}
+.paper .cstat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.paper .cstat div{min-width:0;border:1px solid #E3EAF4;border-radius:8px;padding:8px 12px}
+.paper .cstat small{display:block;font-size:12px;color:#566475}
+.paper .cstat b{display:block;font-family:"Bai Jamjuree";font-size:24px;line-height:1.25}
+.paper .cstat span{display:block;font-size:11.5px;line-height:1.35;color:#566475;max-height:2.7em;overflow:hidden}
+.paper .cleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;margin:0 0 10px;color:#3A4756}
+.paper .cleg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.paper .chd,.paper .crow{display:grid;grid-template-columns:34px 44px 1fr 190px 52px;gap:10px;align-items:center}
+.paper .chd{font-size:11.5px;color:#566475;border-bottom:2px solid #E3EAF4;padding:0 0 4px}
+.paper .crow{padding:7px 0;border-bottom:1px solid #EDF1F6}
+.paper .crow .rk{text-align:center;font-weight:700;color:#3A4756}
+.paper .crow .cid{color:#fff;background:#0E5BA6;border-radius:6px;text-align:center;font-weight:700;font-size:13px;padding:3px 0}
+.paper .crow .cid.self{background:#DD6C08}
+.paper .crow .nm{font-size:13.5px;font-weight:600;line-height:1.35}
+.paper .crow .sub{font-size:11.5px;color:#566475;line-height:1.35}
+.paper .crow .sub em{font-style:normal;color:#9A5A00;font-weight:600}
+.paper .crow .tk{height:12px;background:#E8EDF3;border-radius:6px;overflow:hidden}
+.paper .crow .tk i{display:block;height:100%;border-radius:6px}
+.paper .crow .sc{text-align:right;font-family:"Bai Jamjuree";font-weight:700;font-size:17px}
+.paper .cgrp{font-weight:700;color:#0F2B52;background:#F1F5FA;border-radius:6px;padding:5px 10px;margin:10px 0 2px;font-size:13px}
 .paper .pf{grid-column:1/-1;font-size:12px;color:#566475;display:flex;justify-content:space-between;gap:10px;border-top:1px solid #E3EAF4;padding-top:8px}
 .paper .warnline{grid-column:1/-1;background:#FBF0D9;color:#7A4A00;border-radius:8px;padding:6px 10px;font-size:13px}
 /* โหมดนำเสนอ */
@@ -587,7 +622,7 @@ img.avatar{object-fit:cover;background:var(--surface-2)}
 <script>
 /* ===================== สถานะ ===================== */
 const POLL_MS = 15000;
-const APP_VER = 12;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
+const APP_VER = 14;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = n => (n == null || isNaN(n)) ? "–" : (Math.round(n * 100) / 100).toLocaleString("th-TH", {maximumFractionDigits: 2});
@@ -1399,14 +1434,17 @@ function loadLib(url, test){
   return libs[url] || (libs[url] = new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = url;
     sc.onload = ok; sc.onerror = () => { delete libs[url]; sc.remove(); no(new Error("lib")); }; document.head.appendChild(sc); }));
 }
+const PH_FIRST = 4, PH_PER = 6;   // หน้าแรกแสดงรูป 4 รูป หน้าถัดไปหน้าละ 6 รูป
 function reportHtml(p){
   const sc = scored(p.id), avg = avgTotal(p.id), bd = BANDS.find(b => avg >= b[0]), d = radarData(p), all = evalsFor(p.id);
   const ranked = tripProjs(p.trip).map(x => ({x, a: avgTotal(x.id)})).filter(x => x.a != null).sort((a, b) => b.a - a.a);
   const rank = ranked.findIndex(r => r.x.id === p.id) + 1, mx = p.type ? maxOf(p.type) : {};
   const n = all.length, tp = tally(all, "pros").slice(0, 5), tc = tally(all, "cons").slice(0, 5);
   const probs = [...new Set(all.flatMap(e => (e.problems || []).map(x => String(x).trim()).filter(Boolean)))];
-  const ph = Array.isArray(st.photos[p.id]) ? st.photos[p.id].slice(0, 4) : [];
-  const t = trip(p.trip), now = new Date();
+  const allPh = Array.isArray(st.photos[p.id]) ? st.photos[p.id] : [], ph = allPh.slice(0, PH_FIRST);
+  const rest = allPh.slice(PH_FIRST);
+  const fig = (x, i) => `<figure><div class="img" role="img" aria-label="${esc(x.caption)}" style="background-image:url(${imgSrc(x.thumb)})"></div><figcaption><div class="by">${allPh.length > PH_FIRST ? `<b>รูปที่ ${i + 1}</b> · ` : ""}ผู้แจ้ง ${esc(x.evaluator || "–")}</div>${esc(x.caption)}</figcaption></figure>`;
+  const t = trip(p.trip), now = new Date(), stamp = `${now.toLocaleDateString("th-TH", {day: "numeric", month: "short", year: "numeric"})} ${now.toLocaleTimeString("th-TH", {hour: "2-digit", minute: "2-digit"})} น.`;
   const crit = st.B.criteria.map(c => { const v = sc.length ? sc.reduce((a, e) => a + (+e.scores[c.key] || 0), 0) / sc.length : null; return {c, v, m: mx[c.key]}; });
   return `<div class="paper"><div class="ph"><small>ใบสรุปผลการประเมินโครงการก่อสร้าง${t ? " · " + "ทริป " + t.no + " " + esc(t.name) : ""}</small>
     <h2>${esc(p.id)} ${esc(p.name)}</h2><small>${engLine(p) || ""}${p.type ? " · " + TYPE_TH[p.type] : ""}${p.province ? " · " + esc(p.province) : ""}</small></div>
@@ -1421,16 +1459,41 @@ function reportHtml(p){
       <div><h4>ข้อดีที่ถูกเลือกมากที่สุด</h4>${tp.length ? `<ul class="tal">${tp.map(([k, c]) => `<li><span>${esc(k)}</span><span>${c}/${n} ท่าน</span></li>`).join("")}</ul>` : `<div style="color:#566475">–</div>`}</div>
       <div><h4>ข้อด้อยที่พบบ่อย</h4>${tc.length ? `<ul class="tal">${tc.map(([k, c]) => `<li><span>${esc(k)}</span><span>${c}/${n} ท่าน</span></li>`).join("")}</ul>` : `<div style="color:#566475">–</div>`}</div>
       <div style="grid-column:1/-1"><h4>ปัญหาที่พบ (${probs.length} ข้อ)</h4><ol style="margin:0;padding-left:22px;font-size:13px">${probs.slice(0, 10).map(x => `<li>${esc(x)}</li>`).join("")}</ol>${probs.length > 10 ? `<div style="font-size:12px;color:#566475">และอีก ${probs.length - 10} ข้อ (ดูทั้งหมดในแอป)</div>` : ""}</div>
-      ${ph.length ? `<div style="grid-column:1/-1"><h4>รูปปัญหาหน้างาน</h4><div class="ph2">${ph.map(x => `<figure><div class="img" role="img" aria-label="${esc(x.caption)}" style="background-image:url(${imgSrc(x.thumb)})"></div><figcaption>${esc(x.caption)}</figcaption></figure>`).join("")}</div></div>` : ""}
-      <div class="pf"><span>ข้อมูล ณ ${now.toLocaleDateString("th-TH", {day: "numeric", month: "short", year: "numeric"})} ${now.toLocaleTimeString("th-TH", {hour: "2-digit", minute: "2-digit"})} น.</span><span>${esc(st.B.title || "")}</span></div>
-    </div></div>`;
+      ${ph.length ? `<div style="grid-column:1/-1"><h4>รูปปัญหาหน้างาน</h4><div class="ph2">${ph.map(fig).join("")}</div>${rest.length ? `<div class="more">รูปปัญหาทั้งหมด ${allPh.length} รูป · รูปที่ ${PH_FIRST + 1}–${allPh.length} อยู่ในหน้าถัดไป</div>` : ""}</div>` : ""}
+      <div class="pf"><span>ข้อมูล ณ ${stamp}</span><span>${esc(st.B.title || "")}</span><span class="pgno"></span></div>
+    </div></div>${rest.length ? `<div class="paper pa" data-total="${allPh.length}"><div class="ph"><small>รูปปัญหาหน้างาน (ต่อ)${t ? " · ทริป " + t.no + " " + esc(t.name) : ""}</small><h2>${esc(p.id)} ${esc(p.name)}</h2></div>
+    <div class="pb"><h4 class="pgr"></h4><div class="ph2">${rest.map((x, j) => fig(x, PH_FIRST + j)).join("")}</div></div>
+    <div class="pf"><span>ข้อมูล ณ ${stamp}</span><span>${esc(st.B.title || "")}</span><span class="pgno"></span></div></div>` : ""}`;
+}
+// แบ่งรูปปัญหาที่เหลือลงหน้า A4 ถัดไป (หน้าละไม่เกิน 6 รูป) โดยวัดความสูงจริง เพื่อไม่ให้คำอธิบายยาวๆ ถูกตัด
+// ต้องเรียกหลังจากใส่ใบสรุปลงในหน้าเว็บแล้ว
+function paginateReport(root){
+  const src = root.querySelector(".paper.pa");
+  if (src) {
+    const figs = [...src.querySelectorAll(".ph2 figure")], total = src.dataset.total;
+    const blank = src.cloneNode(true); blank.querySelector(".ph2").innerHTML = "";
+    let page = null, grid = null, from = 0, count = 0;
+    const label = () => { if (page) page.querySelector(".pgr").textContent = `รูปที่ ${from + 1}${count > 1 ? "–" + (from + count) : ""} จากทั้งหมด ${total} รูป`; };
+    const newPage = idx => { label(); const pg = blank.cloneNode(true); (page || src).after(pg); page = pg; grid = pg.querySelector(".ph2"); from = idx; count = 0; };
+    for (let i = 0; i < figs.length; i += 2) {
+      const pair = figs.slice(i, i + 2), idx = PH_FIRST + i;
+      if (!page || count >= PH_PER) newPage(idx);
+      pair.forEach(f => grid.appendChild(f));
+      if (count && page.scrollHeight > page.clientHeight + 1) { pair.forEach(f => f.remove()); newPage(idx); pair.forEach(f => grid.appendChild(f)); }
+      count += pair.length;
+    }
+    label(); src.remove();
+  }
+  numberPages(root);
 }
 async function openReport(p){
   if (hasFeat("photos") && !Array.isArray(st.photos[p.id])) { toast("กำลังเตรียมใบสรุปผล…"); await loadPhotos(p.id); }
   const w = document.createElement("div"); w.className = "rep-wrap"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true"); w.setAttribute("aria-label", "ใบสรุปผลโครงการ");
   w.innerHTML = `<div class="rep-bar"><button class="btn" data-r="png">บันทึกเป็นรูป</button><button class="btn" data-r="pdf">บันทึกเป็น PDF</button><button class="btn ghost" data-r="x" style="background:#fff;color:#14202C">ปิด</button></div>
-    <div class="rep-scale">${reportHtml(p)}</div>`;
+    <div class="rep-scale"><div class="rep-pages">${reportHtml(p)}</div></div>`;
   document.body.appendChild(w);
+  if (document.fonts && document.fonts.ready) await document.fonts.ready;
+  paginateReport(w.querySelector(".rep-pages"));
   const sc = w.querySelector(".rep-scale"), fit = () => { const k = Math.min(1, (w.clientWidth - 24) / 794); sc.style.transform = `scale(${k})`; sc.style.width = "794px"; sc.style.height = (sc.firstElementChild.offsetHeight * k) + "px"; };
   fit(); const onR = () => fit(); addEventListener("resize", onR);
   const close = () => { w.remove(); removeEventListener("resize", onR); document.removeEventListener("keydown", onK); };
@@ -1452,14 +1515,24 @@ async function exportReport(p, kind){
   const box = document.createElement("div"); box.style.cssText = "position:fixed;left:-10000px;top:0;width:794px;z-index:-1";
   box.innerHTML = reportHtml(p); document.body.appendChild(box);
   try {
-    const canvas = await html2canvas(box.firstElementChild, {scale: 2, backgroundColor: "#ffffff", useCORS: true, logging: false});
-    const name = `ใบสรุปผล_${p.id}_${new Date().toISOString().slice(0, 10)}`;
-    if (kind === "png") { const blob = await new Promise(r => canvas.toBlob(r, "image/png")); await saveFile(blob, name + ".png"); return; }
-    const {jsPDF} = window.jspdf, pdf = new jsPDF({unit: "mm", format: "a4", orientation: "portrait"});
-    const pw = 210, ph = 297, ih = canvas.height * pw / canvas.width, img = canvas.toDataURL("image/jpeg", .92);
-    if (ih <= ph) pdf.addImage(img, "JPEG", 0, 0, pw, ih);
-    else { const k = ph / ih; pdf.addImage(img, "JPEG", (pw - pw * k) / 2, 0, pw * k, ph); }   // ยาวเกิน 1 หน้า: ย่อให้พอดีหน้าเดียว
-    await saveFile(pdf.output("blob"), name + ".pdf");
+    paginateReport(box);
+    const papers = [...box.querySelectorAll(".paper")], name = `ใบสรุปผล_${p.id}_${new Date().toISOString().slice(0, 10)}`;
+    if (kind === "pdf") { await saveFile(await papersPdf(papers), name + ".pdf"); return; }
+    // รูป PNG: ต่อทุกหน้าเป็นภาพยาวภาพเดียว ลดความละเอียดลงเมื่อหลายหน้า เพื่อไม่ให้เกินขนาดภาพที่มือถือรองรับ
+    const H = papers.reduce((a, el) => a + el.offsetHeight, 0) + 16 * (papers.length - 1);
+    const scale = Math.max(1, Math.min(2, Math.sqrt(15e6 / (794 * H)), 16000 / H));
+    const shots = [];
+    for (const el of papers) shots.push(await html2canvas(el, {scale, backgroundColor: "#ffffff", useCORS: true, logging: false}));
+    {
+      let canvas = shots[0];
+      if (shots.length > 1) {
+        const gap = Math.round(16 * scale); canvas = document.createElement("canvas");
+        canvas.width = Math.max(...shots.map(c => c.width)); canvas.height = shots.reduce((a, c) => a + c.height, 0) + gap * (shots.length - 1);
+        const g = canvas.getContext("2d"); g.fillStyle = "#C9D2DD"; g.fillRect(0, 0, canvas.width, canvas.height);
+        let y = 0; for (const c of shots) { g.drawImage(c, 0, y); y += c.height + gap; }
+      }
+      const blob = await new Promise(r => canvas.toBlob(r, "image/png")); await saveFile(blob, name + ".png");
+    }
   } finally { box.remove(); }
 }
 
@@ -1952,13 +2025,18 @@ function renderDash(v){
 }
 
 /* ---------- กราฟ ---------- */
-function renderChart(v){
+function chartRows(){
   const rows = projs().filter(p => (st.chartTrip === "all" || p.trip === +st.chartTrip) && avgTotal(p.id) != null)
     .map(p => ({p, a: avgTotal(p.id), n: scored(p.id).length}));
   if (st.chartSort === "desc") rows.sort((x, y) => y.a - x.a);
   else if (st.chartSort === "asc") rows.sort((x, y) => x.a - y.a);
   else rows.sort((x, y) => x.p.trip - y.p.trip || x.p.order - y.p.order);
-  v.innerHTML = `<h2 class="sec" style="margin-top:4px">คะแนนเฉลี่ยรวมรายโครงการ</h2>
+  return rows;
+}
+function renderChart(v){
+  const rows = chartRows();
+  v.innerHTML = `<div class="toolbar"><h2 class="sec" style="margin-top:4px">คะแนนเฉลี่ยรวมรายโครงการ</h2>
+      <button class="smallbtn" id="chartPdf"${rows.length ? "" : " disabled"}>${ICON.dl} PDF</button></div>
     ${tripFilter(st.chartTrip, "ct")}
     <div class="sortlbl">เรียงลำดับ</div>
     <div class="seg sort3" role="group" aria-label="เรียงลำดับ">
@@ -1975,6 +2053,89 @@ function renderChart(v){
       : `<div class="empty">ยังไม่มีโครงการที่ได้รับคะแนน</div>`}</div>`;
   v.querySelectorAll("select[data-ct]").forEach(sl => sl.addEventListener("change", () => { st.chartTrip = sl.value; render(false); }));
   v.querySelectorAll("[data-cs]").forEach(b => b.addEventListener("click", () => { st.chartSort = b.dataset.cs; render(false); }));
+  $("chartPdf").addEventListener("click", async e => {
+    const b = e.currentTarget, label = b.innerHTML; b.disabled = true; b.textContent = "กำลังสร้าง PDF…";
+    try { await exportChartPdf(); }
+    catch(err) { toast(/lib/.test(err && err.message) ? "โหลดเครื่องมือสร้างไฟล์ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ต" : "สร้างไฟล์ไม่สำเร็จ กรุณาลองอีกครั้ง"); }
+    finally { b.disabled = false; b.innerHTML = label; }
+  });
+}
+/* ---------- PDF สรุปคะแนนเฉลี่ยรวมรายโครงการ (ตามทริปและการเรียงที่เลือกอยู่บนจอ) ---------- */
+function chartPdfHtml(){
+  const rows = chartRows(), all = projs().filter(p => st.chartTrip === "all" || p.trip === +st.chartTrip);
+  const t = st.chartTrip === "all" ? null : trip(+st.chartTrip), now = new Date();
+  const stamp = `${now.toLocaleDateString("th-TH", {day: "numeric", month: "short", year: "numeric"})} ${now.toLocaleTimeString("th-TH", {hour: "2-digit", minute: "2-digit"})} น.`;
+  const scope = t ? `ทริป ${t.no} · ${esc(t.name)}` : "ทุกทริป";
+  const sortTh = {desc: "คะแนนมากไปน้อย", asc: "คะแนนน้อยไปมาก", trip: "ตามทริปและลำดับโครงการ"}[st.chartSort] || "";
+  const byScore = rows.slice().sort((x, y) => y.a - x.a), rankOf = new Map();
+  byScore.forEach((r, i) => rankOf.set(r.p.id, i && Math.round(r.a * 100) === Math.round(byScore[i - 1].a * 100) ? rankOf.get(byScore[i - 1].p.id) : i + 1));
+  const mean = rows.reduce((x, r) => x + r.a, 0) / rows.length, hi = byScore[0], lo = byScore[byScore.length - 1];
+  const bandOf = a => BANDS.find(b => a >= b[0]), f2 = a => (Math.round(a * 100) / 100).toFixed(2);
+  const tie = x => { const ids = rows.filter(r => f2(r.a) === f2(x.a)).map(r => r.p.id); return ids.length > 1 ? `${ids.length} โครงการเท่ากัน: ${ids.map(esc).join(", ")}` : `${esc(x.p.id)} ${esc(x.p.name)}`; };
+  const cnt = BANDS.map(b => rows.filter(r => bandOf(r.a) === b).length);
+  const pending = rows.filter(r => r.n < denom(r.p.id)).length;
+  const head = `<small>สรุปผลการประเมินโครงการก่อสร้าง · ${scope}</small><h2>คะแนนเฉลี่ยรวมรายโครงการ</h2>`;
+  const items = rows.map(({p, a, n}, i) => `${st.chartSort === "trip" && (i === 0 || rows[i - 1].p.trip !== p.trip) ? `<div class="cgrp">ทริปที่ ${p.trip} · ${esc((trip(p.trip) || {}).name || "")}</div>` : ""}<div class="crow">
+      <span class="rk">${rankOf.get(p.id)}</span><span class="cid${p.type === "self" ? " self" : ""}">${esc(p.id)}</span>
+      <div style="min-width:0"><div class="nm">${esc(p.name)}</div><div class="sub">${[engLine(p), p.type ? TYPE_TH[p.type] : "", `ประเมิน ${n}/${denom(p.id)} ท่าน`].filter(Boolean).join(" · ")}${n < denom(p.id) ? ` · <em>ระหว่างประเมิน</em>` : ""}</div></div>
+      <div class="tk"><i style="width:${Math.max(0, Math.min(100, a))}%;background:${bandOf(a)[1]}"></i></div><span class="sc">${f2(a)}</span></div>`).join("");
+  return `<div class="paper cp"><div class="ph">${head}<small>เรียงตาม${sortTh} · ข้อมูล ณ ${stamp}</small></div>
+    <div class="pb"><div class="cfirst">
+      <div class="cstat"><div><small>โครงการที่มีคะแนน</small><b>${rows.length}</b><span>จาก ${all.length} โครงการ${pending ? ` · ระหว่างประเมิน ${pending}` : ""}</span></div>
+        <div><small>คะแนนเฉลี่ย</small><b>${f2(mean)}</b><span>เฉลี่ยจาก ${rows.length} โครงการ</span></div>
+        <div><small>สูงสุด</small><b>${f2(hi.a)}</b><span>${tie(hi)}</span></div>
+        <div><small>ต่ำสุด</small><b>${f2(lo.a)}</b><span>${tie(lo)}</span></div></div>
+      <div class="cleg">${BANDS.slice().reverse().map((b, k) => `<span><i style="background:${b[1]}"></i>${b[3]} : ${cnt[BANDS.length - 1 - k]} โครงการ</span>`).join("")}</div>
+      </div>
+      <div class="chd"><span style="text-align:center">อันดับ</span><span style="text-align:center">รหัส</span><span>โครงการ</span><span>คะแนน (เต็ม 100)</span><span style="text-align:right">เฉลี่ยรวม</span></div>
+      <div class="pl">${items}</div></div>
+    <div class="pf"><span>ข้อมูล ณ ${stamp}</span><span>${esc(st.B.title || "")}</span><span class="pgno"></span></div></div>`;
+}
+// แบ่งรายการโครงการลงหน้า A4 หลายหน้า ตามความสูงจริง หัวกลุ่มทริปไม่ถูกทิ้งไว้ท้ายหน้า
+function paginateList(root){
+  const src = root.querySelector(".paper.cp"); if (!src) return;
+  const items = [...src.querySelector(".pl").children];
+  const blank = src.cloneNode(true); blank.classList.add("cont"); blank.querySelector(".pl").innerHTML = ""; blank.querySelector(".cfirst").remove();
+  blank.querySelector(".ph").innerHTML = blank.querySelector(".ph").innerHTML.replace(/<small>เรียงตาม[\s\S]*?<\/small>/, "").replace("</h2>", " (ต่อ)</h2>");
+  let page = src, list = src.querySelector(".pl"), n = 0; list.innerHTML = "";
+  for (const it of items) {
+    list.appendChild(it);
+    if (n && page.scrollHeight > page.clientHeight + 1) {
+      it.remove(); const carry = [it];
+      if (list.lastElementChild && list.lastElementChild.classList.contains("cgrp")) carry.unshift(list.lastElementChild);
+      const pg = blank.cloneNode(true); page.after(pg); page = pg; list = pg.querySelector(".pl"); n = 0;
+      carry.forEach(x => list.appendChild(x));
+    }
+    n++;
+  }
+}
+function numberPages(root){
+  const papers = root.querySelectorAll(".paper");
+  papers.forEach((el, k) => { const n = el.querySelector(".pgno"); if (n) n.textContent = papers.length > 1 ? `หน้า ${k + 1}/${papers.length}` : ""; });
+}
+async function papersPdf(papers){
+  const {jsPDF} = window.jspdf, pdf = new jsPDF({unit: "mm", format: "a4", orientation: "portrait"}), pw = 210, ph = 297;
+  for (let i = 0; i < papers.length; i++) {
+    const canvas = await html2canvas(papers[i], {scale: 2, backgroundColor: "#ffffff", useCORS: true, logging: false});
+    if (i) pdf.addPage();
+    const ih = canvas.height * pw / canvas.width, img = canvas.toDataURL("image/jpeg", .92);
+    if (ih <= ph) pdf.addImage(img, "JPEG", 0, 0, pw, ih);
+    else { const k = ph / ih; pdf.addImage(img, "JPEG", (pw - pw * k) / 2, 0, pw * k, ph); }   // ยาวเกิน A4: ย่อให้พอดีหน้า
+  }
+  return pdf.output("blob");
+}
+async function exportChartPdf(){
+  if (!chartRows().length) { toast("ยังไม่มีโครงการที่ได้รับคะแนน"); return; }
+  await loadLib("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js", () => !!window.html2canvas);
+  await loadLib("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js", () => !!(window.jspdf && window.jspdf.jsPDF));
+  if (document.fonts && document.fonts.ready) await document.fonts.ready;
+  const box = document.createElement("div"); box.style.cssText = "position:fixed;left:-10000px;top:0;width:794px;z-index:-1";
+  box.innerHTML = chartPdfHtml(); document.body.appendChild(box);
+  try {
+    paginateList(box); numberPages(box);
+    const tag = st.chartTrip === "all" ? "ทุกทริป" : "ทริป" + st.chartTrip;
+    await saveFile(await papersPdf([...box.querySelectorAll(".paper")]), `สรุปคะแนนรายโครงการ_${tag}_${new Date().toISOString().slice(0, 10)}.pdf`);
+  } finally { box.remove(); }
 }
 
 /* ---------- ส่งออก Excel ---------- */
