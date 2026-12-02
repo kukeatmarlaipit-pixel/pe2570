@@ -337,6 +337,21 @@ label.fl em{font-style:normal;color:var(--bad);font-weight:500}
 .filter button{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:.94rem}
 .filter button[aria-pressed="true"]{background:var(--lane);border-color:var(--lane);color:#14202C;font-weight:700}
 .srow{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:12px 14px;margin-bottom:8px}
+.scard{margin-bottom:10px;padding:0;overflow:hidden}
+.scard .srow{margin:0;background:none;border:0;border-radius:0;box-shadow:none;color:inherit;font:inherit;cursor:pointer}
+/* ปุ่มใบสรุปผล: กรอบเด่นแยกจากการ์ด */
+.repcta{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:10px;border:1.5px solid var(--lane);
+  background:color-mix(in srgb,var(--lane) 16%,var(--surface));color:var(--ink);font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.repcta svg{flex:none;width:18px;height:18px;color:var(--warn)}
+.repcta:active{transform:scale(.98)}
+.scard .repcta{margin:0 0 12px 14px}
+/* เลือกทริปแบบดรอปดาวน์ */
+.tsel{display:flex;align-items:center;gap:10px;margin:0 2px 12px}
+.tsel span{color:var(--on-bg-muted);font-size:.95rem;flex:none}
+.tsel select{flex:1;min-width:0;max-width:440px;appearance:none;-webkit-appearance:none;min-height:46px;padding:8px 40px 8px 14px;border-radius:12px;border:1.5px solid var(--line);
+  background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23889' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;
+  color:var(--ink);font:inherit;font-size:1rem;font-weight:600;cursor:pointer}
+.tsel select:focus-visible{outline:3px solid var(--lane);outline-offset:2px}
 .peng{font-size:.9rem;color:var(--muted);line-height:1.35;margin:2px 0 4px}
 .srow .score{text-align:right;flex:none}
 .srow .score b{display:block;font-family:"Bai Jamjuree";font-size:1.35rem;line-height:1.1}
@@ -572,7 +587,7 @@ img.avatar{object-fit:cover;background:var(--surface-2)}
 <script>
 /* ===================== สถานะ ===================== */
 const POLL_MS = 15000;
-const APP_VER = 10;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
+const APP_VER = 12;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = n => (n == null || isNaN(n)) ? "–" : (Math.round(n * 100) / 100).toLocaleString("th-TH", {maximumFractionDigits: 2});
@@ -1324,10 +1339,10 @@ function renderOthers(){
       <table class="tbl" style="margin-top:6px"><tbody>${st.B.criteria.map(c => `<tr><td>${esc(c.label)}</td><td class="r">${fmt(sc.reduce((a, e) => a + (+e.scores[c.key] || 0), 0) / sc.length)} / ${mx[c.key] ?? "–"}</td></tr>`).join("")}</tbody></table></details>`;
   }
   if (sc.length && p.type) h += radarBlock(p);
-  if (sc.length) h += `<div class="repbtn"><button class="btn" id="openReport" style="width:auto">📄 ใบสรุปผลโครงการ</button></div>`;
+  if (sc.length) h += `<div class="repbtn">${repBtn(p.id)}</div>`;
   h += tallyBlock(all);
   el.innerHTML = h;
-  const ob = $("openReport"); if (ob) ob.addEventListener("click", () => openReport(p));
+  el.querySelectorAll("[data-rep]").forEach(b => b.addEventListener("click", () => openReport(p)));
 }
 /* ---------- กราฟใยแมงมุม: % ของคะแนนเต็มรายด้าน เทียบค่าเฉลี่ยทั้งทริป ---------- */
 const SHORT = {management: "บริหาร", material: "คุณภาพงาน", man: "บุคลากร", money: "งบประมาณ", machines: "เครื่องจักร"};
@@ -1376,6 +1391,7 @@ function radarBlock(p){
 }
 
 /* ---------- ใบสรุปผลโครงการ (บันทึกเป็นรูป / PDF) ---------- */
+const repBtn = pid => `<button type="button" class="repcta" data-rep="${esc(pid)}" aria-label="ใบสรุปผลโครงการ ${esc(pid)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M12 10v7M9 14l3 3 3-3"/></svg>ใบสรุปผล</button>`;
 const BANDS = [[90, "#17733D", "#fff", "90–100"], [80, "#7CCB6B", "#14202C", "80–89.99"], [70, "#F2C200", "#14202C", "70–79.99"], [60, "#F0861F", "#14202C", "60–69.99"], [-1, "#D63A2F", "#fff", "ต่ำกว่า 60"]];
 const libs = {};
 function loadLib(url, test){
@@ -1683,9 +1699,9 @@ async function save(){
 
 /* ---------- สรุปรายโครงการ ---------- */
 function tripFilter(cur, attr){
-  return `<div class="filter" role="group" aria-label="เลือกทริป">
-    <button data-${attr}="all" aria-pressed="${cur === "all"}">ทุกทริป</button>
-    ${st.B.trips.map(t => `<button data-${attr}="${t.no}" aria-pressed="${String(cur) === String(t.no)}">ทริป ${t.no} · ${esc(t.name)}</button>`).join("")}</div>`;
+  return `<label class="tsel"><span>ทริป</span><select data-${attr} aria-label="เลือกทริป">
+    <option value="all"${cur === "all" ? " selected" : ""}>ทุกทริป</option>
+    ${st.B.trips.map(t => `<option value="${t.no}"${String(cur) === String(t.no) ? " selected" : ""}>ทริป ${t.no} · ${esc(t.name)}</option>`).join("")}</select></label>`;
 }
 function renderSummary(v){
   const P = projs().filter(p => st.sumTrip === "all" || p.trip === +st.sumTrip);
@@ -1693,13 +1709,15 @@ function renderSummary(v){
       <button class="smallbtn" id="xlsx">${ICON.dl} Excel</button></div>
     ${tripFilter(st.sumTrip, "st")}
     ${P.length ? P.map(p => { const n = scored(p.id).length, a = avgTotal(p.id);
-      return `<button class="card srow" data-sp="${esc(p.id)}">${shield(p, true)}
+      return `<div class="card scard"><button class="srow" data-sp="${esc(p.id)}">${shield(p, true)}
         <div class="pbody"><div class="pname" style="font-size:.95rem">${esc(p.name)}</div>
           ${engLine(p) ? `<div class="peng">${engLine(p)}</div>` : ""}
           <div class="pmeta">${statusTag(p.id)} <span class="pill ${n >= denom(p.id) ? "full" : ""}">${n}/${denom(p.id)}</span> ${p.type ? `<span class="tag ${p.type}">${TYPE_TH[p.type]}</span>` : ""}</div></div>
-        <div class="score"><b>${fmt(a)}</b><span>เฉลี่ยรวม</span></div></button>`; }).join("") : `<div class="card empty">ไม่มีโครงการ</div>`}`;
-  v.querySelectorAll("[data-st]").forEach(b => b.addEventListener("click", () => { st.sumTrip = b.dataset.st; render(false); }));
+        <div class="score"><b>${fmt(a)}</b><span>เฉลี่ยรวม</span></div></button>
+        ${n ? repBtn(p.id) : ""}</div>`; }).join("") : `<div class="card empty">ไม่มีโครงการ</div>`}`;
+  v.querySelectorAll("select[data-st]").forEach(sl => sl.addEventListener("change", () => { st.sumTrip = sl.value; render(false); }));
   v.querySelectorAll("[data-sp]").forEach(b => b.addEventListener("click", () => openSheet(b.dataset.sp)));
+  v.querySelectorAll("[data-rep]").forEach(b => b.addEventListener("click", () => openReport(proj(b.dataset.rep))));
   $("xlsx").addEventListener("click", exportXlsx);
   if (st.sheetPid) openSheet(st.sheetPid);
 }
@@ -1708,7 +1726,9 @@ function openSheet(pid){
   let w = $("sheet");
   if (!w) {
     w = document.createElement("div"); w.className = "sheet-wrap"; w.id = "sheet";
-    w.addEventListener("click", e => { if (e.target === w || e.target.closest(".x")) closeSheet(); });
+    w.addEventListener("click", e => {
+      const rb = e.target.closest("[data-rep]"); if (rb) { const pid = rb.dataset.rep; closeSheet(); openReport(proj(pid)); return; }
+      if (e.target === w || e.target.closest(".x")) closeSheet(); });
     document.body.appendChild(w);
     document.addEventListener("keydown", escClose);
   }
@@ -1725,7 +1745,8 @@ function openSheet(pid){
     <div class="card" style="padding:14px 16px">
       ${sc.length ? `<table class="tbl"><thead><tr><th>หัวข้อ</th><th class="r">เต็ม</th><th class="r">เฉลี่ย</th></tr></thead><tbody>
         ${st.B.criteria.map(c => `<tr><td>${esc(c.label)}</td><td class="r">${mx[c.key] ?? "–"}</td><td class="r">${fmt(sc.reduce((a, e) => a + (+e.scores[c.key] || 0), 0) / sc.length)}</td></tr>`).join("")}</tbody></table>
-        <div class="totalbar"><span>คะแนนเฉลี่ยรวม (${sc.length} ท่าน)</span><span><b>${fmt(avgTotal(pid))}</b> <small>/ 100</small></span></div>`
+        <div class="totalbar"><span>คะแนนเฉลี่ยรวม (${sc.length} ท่าน)</span><span><b>${fmt(avgTotal(pid))}</b> <small>/ 100</small></span></div>
+        <div style="margin-top:12px">${repBtn(pid)}</div>`
         : `<div class="empty" style="padding:10px">ยังไม่มีคะแนน</div>`}
     </div>
     <div style="margin:10px 2px 0">${statusTag(pid)} <span class="muted" style="font-size:.94rem">ผู้เข้าร่วมประเมิน ${ses(pid).count || "ยังไม่ได้กำหนด"}${ses(pid).count ? " ท่าน" : ""}</span></div>
@@ -1952,7 +1973,7 @@ function renderChart(v){
       <div style="min-width:0"><div class="nm">${esc(p.name)}</div><div class="eng">${[engLine(p), `ประเมิน ${n} ท่าน`].filter(Boolean).join(" · ")}</div>
       <div class="trow"><div class="track"><div class="fill ${band(a)}" style="width:${Math.max(0, Math.min(100, a))}%"></div></div><span class="v">${fmt(a)}</span></div></div></div>`).join("")}</div>`
       : `<div class="empty">ยังไม่มีโครงการที่ได้รับคะแนน</div>`}</div>`;
-  v.querySelectorAll("[data-ct]").forEach(b => b.addEventListener("click", () => { st.chartTrip = b.dataset.ct; render(false); }));
+  v.querySelectorAll("select[data-ct]").forEach(sl => sl.addEventListener("change", () => { st.chartTrip = sl.value; render(false); }));
   v.querySelectorAll("[data-cs]").forEach(b => b.addEventListener("click", () => { st.chartSort = b.dataset.cs; render(false); }));
 }
 
