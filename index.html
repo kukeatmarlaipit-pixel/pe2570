@@ -119,6 +119,19 @@ main h2.sec,main .toolbar h2,.hello h1{color:var(--on-bg)}
   border-radius:8px 8px 50% 50% / 8px 8px 36% 36%;box-shadow:0 0 0 1.5px var(--sign)}
 .shield.sm{min-width:38px;height:40px;font-size:.94rem}
 .shield{position:relative}
+/* ---------- ป้ายหมายเลขทางหลวง (พื้นขาว กรอบดำ ตราครุฑ ตัวเลขดำ) วางเหนือรหัสโครงการ ---------- */
+.idcol{flex:none;display:flex;flex-direction:column;align-items:center;gap:7px}
+.hwsign{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:46px;height:46px;
+  background:#fff;border:2px solid #111;border-radius:10px;box-shadow:0 0 0 1.5px #fff;color:#111}
+.hwsign i{display:block;width:15px;height:17px;background:url(data:image/png;base64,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) center/contain no-repeat}
+.hwsign b{font:700 16px/1 "Arial Narrow",Arial,Helvetica,sans-serif;letter-spacing:-.02em}
+.hwsign.d4 b{font-size:12.5px}
+.hwsign.sm{width:38px;height:38px;border-radius:8px}
+.hwsign.sm i{width:12px;height:13px}
+.hwsign.sm b{font-size:13.5px}
+.hwsign.sm.d4 b{font-size:10.5px}
+.hwsign .more{position:absolute;right:-8px;top:-8px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#111;color:#fff;
+  font:700 10.5px/18px Arial,sans-serif;text-align:center;border:1.5px solid #fff}
 .shield.self{background:var(--self);box-shadow:0 0 0 1.5px var(--self)}
 .shield .wt{position:absolute;right:-9px;bottom:-6px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
   font-family:Anuphan;font-size:.78rem;font-weight:700;line-height:1;background:#fff;color:var(--sign);border:2px solid var(--sign)}
@@ -670,7 +683,7 @@ img.avatar{object-fit:cover;background:var(--surface-2)}
 <script>
 /* ===================== สถานะ ===================== */
 const POLL_MS = 15000;
-const APP_VER = 19;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
+const APP_VER = 20;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = n => (n == null || isNaN(n)) ? "–" : (Math.round(n * 100) / 100).toLocaleString("th-TH", {maximumFractionDigits: 2});
@@ -797,6 +810,13 @@ function shield(p, sm, extra){
   const lt = t === "self" ? "ด" : t === "contract" ? "จ" : "";
   return `<span class="shield${sm ? " sm" : ""}${t === "self" ? " self" : ""}" ${extra || ""} title="${t ? TYPE_TH[t] : ""}">${esc(p.id)}${lt ? `<b class="wt" aria-label="${TYPE_TH[t]}">${lt}</b>` : ""}</span>`;
 }
+// หมายเลขทางหลวงของโครงการ (ตัวเลขเท่านั้น เช่น "118", "304, 306" → 304 และ 306) ทางแนวใหม่ไม่มีป้าย
+const hwNums = p => [...new Set((p.hw || []).flatMap(l => String(l).match(/\d+/g) || []))];
+function hwSign(p, sm){
+  const n = hwNums(p); if (!n.length) return "";
+  return `<span class="hwsign${sm ? " sm" : ""}${n[0].length >= 4 ? " d4" : ""}" role="img" aria-label="ทางหลวงหมายเลข ${n.join(", ")}" title="ทางหลวงหมายเลข ${n.join(", ")}"><i></i><b>${esc(n[0])}</b>${n.length > 1 ? `<span class="more">+${n.length - 1}</span>` : ""}</span>`;
+}
+const idCol = (p, sm) => { const h = hwSign(p, sm); return h ? `<span class="idcol">${h}${shield(p, sm)}</span>` : shield(p, sm); };
 function band(a){ return a < 60 ? "b-red" : a < 70 ? "b-orange" : a < 80 ? "b-yellow" : a < 90 ? "b-lgreen" : "b-dgreen"; }
 const travelIcon = t => /เครื่องบิน|บิน/.test(t || "") ? ICON.plane : ICON.car;
 const travelShort = t => /เครื่องบิน|บิน/.test(t || "") ? "เครื่องบิน" : (t ? "รถยนต์" : "");
@@ -1082,7 +1102,7 @@ function renderTrip(v){
     ${P.length ? P.map(p => {
       const me = myEval(p.id), n = scored(p.id).length, a = avgTotal(p.id);
       return `<button class="card proj" data-pid="${esc(p.id)}">
-        ${shield(p)}
+        ${idCol(p)}
         <div class="pbody"><div class="pname">${esc(p.name)}</div>
           ${engLine(p) ? `<div class="pmeta">${engLine(p)}</div>` : ""}
           ${hwLine(p) ? `<div class="pmeta hwl">${hwLine(p)}</div>` : ""}
@@ -1904,7 +1924,7 @@ function renderSummary(v){
       <button class="smallbtn" id="xlsx">${ICON.dl} Excel</button></div>
     ${tripFilter(st.sumTrip, "st")}
     ${P.length ? P.map(p => { const n = scored(p.id).length, a = avgTotal(p.id);
-      return `<div class="card scard"><button class="srow" data-sp="${esc(p.id)}">${shield(p, true)}
+      return `<div class="card scard"><button class="srow" data-sp="${esc(p.id)}">${idCol(p, true)}
         <div class="pbody"><div class="pname" style="font-size:.95rem">${esc(p.name)}</div>
           ${engLine(p) ? `<div class="peng">${engLine(p)}</div>` : ""}
           <div class="pmeta">${statusTag(p.id)} <span class="pill ${n >= denom(p.id) ? "full" : ""}">${n}/${denom(p.id)}</span> ${p.type ? `<span class="tag ${p.type}">${TYPE_TH[p.type]}</span>` : ""}</div></div>
