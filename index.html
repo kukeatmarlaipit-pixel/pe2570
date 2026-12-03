@@ -194,6 +194,7 @@ main h2.sec,main .toolbar h2,.hello h1{color:var(--on-bg)}
 .pbody{flex:1;min-width:0}
 .pname{font-weight:600;line-height:1.4}
 .pmeta{font-size:.92rem;color:var(--muted);margin-top:2px}
+.pmeta.hwl{font-size:.86rem}
 .pstat{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;font-size:.92rem;color:var(--muted);align-items:center}
 .chev{flex:none;color:var(--muted)}
 
@@ -669,7 +670,7 @@ img.avatar{object-fit:cover;background:var(--surface-2)}
 <script>
 /* ===================== สถานะ ===================== */
 const POLL_MS = 15000;
-const APP_VER = 18;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
+const APP_VER = 19;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = n => (n == null || isNaN(n)) ? "–" : (Math.round(n * 100) / 100).toLocaleString("th-TH", {maximumFractionDigits: 2});
@@ -1052,6 +1053,19 @@ function engLine(p){
   return p.dept ? "สังกัด " + esc(p.dept) : "";
 }
 
+// ทางหลวง + ช่วง กม. เช่น "ทล.118 กม. 101+000.000 – 109+000.000" (หลายทางหลวง = หลายรายการ)
+function hwSegs(p){
+  const H = p.hw || [], F = p.kmFrom || [], T = p.kmTo || [], n = Math.max(H.length, F.length, T.length), out = [];
+  for (let i = 0; i < n; i++) {
+    const h = H[i] || "", f = F[i] || "", t = T[i] || "";
+    const lab = !h ? "" : /^\d/.test(h) ? "ทล." + h : h.replace(/^\((.*)\)$/, "$1");
+    const km = f || t ? `กม. ${f || "?"}${t ? " – " + t : ""}` : "";
+    const seg = [lab, km].filter(Boolean).join(" ");
+    if (seg) out.push(seg);
+  }
+  return out;
+}
+const hwLine = p => hwSegs(p).map(esc).join(" · ");
 /* ---------- รายการโครงการในทริป ---------- */
 function renderTrip(v){
   const t = trip(st.trip);
@@ -1071,6 +1085,7 @@ function renderTrip(v){
         ${shield(p)}
         <div class="pbody"><div class="pname">${esc(p.name)}</div>
           ${engLine(p) ? `<div class="pmeta">${engLine(p)}</div>` : ""}
+          ${hwLine(p) ? `<div class="pmeta hwl">${hwLine(p)}</div>` : ""}
           <div class="pstat">${statusTag(p.id)} ${me ? `<span class="tag done">ท่านประเมินแล้ว${me.total != null ? " · " + me.total : ""}</span>`
               : (st.me.scorer && ses(p.id).count && !ses(p.id).me ? `<span class="tag">ไม่ได้ร่วมประเมิน</span>` : "")}
             <span>คณะฯ ${n}/${denom(p.id)}</span>${a != null ? `<span>เฉลี่ย <b class="num" style="color:var(--ink)">${fmt(a)}</b></span>` : ""}</div></div>
@@ -1095,6 +1110,8 @@ function renderProject(v){
         <dt>สังกัด</dt><dd>${esc(p.dept)}</dd>
         <dt>จังหวัด</dt><dd>${esc(p.province)}</dd>
         <dt>นายช่างโครงการ</dt><dd>${esc(p.eng)}</dd>
+        ${hwSegs(p).length ? `<dt>ทางหลวง / กม.</dt><dd>${hwSegs(p).map(x => `<div>${esc(x)}</div>`).join("")}</dd>` : ""}
+        ${p.contractor ? `<dt>ผู้รับจ้าง</dt><dd>${esc(p.contractor)}</dd>` : ""}
         ${p.progress != null ? `<dt>ผลงาน</dt><dd><div class="prog"><div class="meter"><i style="width:${Math.min(100, p.progress)}%"></i></div><b class="num">${fmt(p.progress)}%</b></div></dd>` : ""}
       </dl>
       <div class="acts">
@@ -1548,7 +1565,8 @@ function reportHtml(p){
   const t = trip(p.trip), now = new Date(), stamp = `${now.toLocaleDateString("th-TH", {day: "numeric", month: "short", year: "numeric"})} ${now.toLocaleTimeString("th-TH", {hour: "2-digit", minute: "2-digit"})} น.`;
   const crit = st.B.criteria.map(c => { const v = sc.length ? sc.reduce((a, e) => a + (+e.scores[c.key] || 0), 0) / sc.length : null; return {c, v, m: mx[c.key]}; });
   return `<div class="paper"><div class="ph"><small>ใบสรุปผลการประเมินโครงการก่อสร้าง${t ? " · " + "ทริป " + t.no + " " + esc(t.name) : ""}</small>
-    <h2>${esc(p.id)} ${esc(p.name)}</h2><small>${engLine(p) || ""}${p.type ? " · " + TYPE_TH[p.type] : ""}${p.province ? " · " + esc(p.province) : ""}</small></div>
+    <h2>${esc(p.id)} ${esc(p.name)}</h2><small>${engLine(p) || ""}${p.type ? " · " + TYPE_TH[p.type] : ""}${p.province ? " · " + esc(p.province) : ""}</small>
+    ${hwLine(p) || p.contractor ? `<small style="display:block;margin-top:3px">${[hwLine(p), p.contractor ? "ผู้รับจ้าง " + esc(p.contractor) : ""].filter(Boolean).join(" · ")}</small>` : ""}</div>
     <div class="pb">
       ${sc.length < denom(p.id) ? `<div class="warnline">ข้อมูลระหว่างการประเมิน: ลงคะแนนแล้ว ${sc.length} จาก ${denom(p.id)} ท่าน</div>` : ""}
       <div><div style="display:flex;gap:16px;align-items:center"><span class="big">${fmt(avg)}</span>
@@ -1918,7 +1936,8 @@ function openSheet(pid){
     <div class="grab"></div><button class="x" aria-label="ปิด">✕</button>
     <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:12px">${shield(p)}
       <div><div style="font-family:'Bai Jamjuree';font-weight:700;line-height:1.4">${esc(p.name)}</div>
-      <div class="pmeta">${[esc(p.province), engLine(p)].filter(Boolean).join(" · ")}</div></div></div>
+      <div class="pmeta">${[esc(p.province), engLine(p)].filter(Boolean).join(" · ")}</div>
+      ${hwLine(p) ? `<div class="pmeta">${hwLine(p)}</div>` : ""}${p.contractor ? `<div class="pmeta">ผู้รับจ้าง ${esc(p.contractor)}</div>` : ""}</div></div>
     <div class="card" style="padding:14px 16px">
       ${sc.length ? `<table class="tbl"><thead><tr><th>หัวข้อ</th><th class="r">เต็ม</th><th class="r">เฉลี่ย</th></tr></thead><tbody>
         ${st.B.criteria.map(c => `<tr><td>${esc(c.label)}</td><td class="r">${mx[c.key] ?? "–"}</td><td class="r">${fmt(sc.reduce((a, e) => a + (+e.scores[c.key] || 0), 0) / sc.length)}</td></tr>`).join("")}</tbody></table>
@@ -2352,12 +2371,12 @@ async function exportXlsx(){
   const X = XLSX, wb = X.utils.book_new(), C = st.B.criteria, P = projs(), r2 = n => n == null ? "" : Math.round(n * 100) / 100;
   const add = (name, aoa, w) => { const s = X.utils.aoa_to_sheet(aoa); s["!cols"] = w.map(x => ({wch: x})); X.utils.book_append_sheet(wb, s, name); };
   const tl = (l, k) => tally(l, k).map(([a, b]) => `${a} (${b})`).join("\n");
-  add("สรุปรายโครงการ", [["ทริปที่", "รหัสโครงการ", "โครงการ", "สังกัด", "จังหวัด", "ประเภทงาน", "ประเมินแล้ว", ...C.map(c => "เฉลี่ย " + c.label), "คะแนนเฉลี่ยรวม", "ความยุ่งยากเฉลี่ย (1–5 ดาว)", "ข้อดี (จำนวนผู้เลือก)", "ข้อด้อย (จำนวนผู้เลือก)", "ยังไม่ประเมิน"],
+  add("สรุปรายโครงการ", [["ทริปที่", "รหัสโครงการ", "โครงการ", "สังกัด", "จังหวัด", "ประเภทงาน", "หมายเลขทางหลวง", "กม.เริ่มต้น", "กม.สิ้นสุด", "ผู้รับจ้าง", "ประเมินแล้ว", ...C.map(c => "เฉลี่ย " + c.label), "คะแนนเฉลี่ยรวม", "ความยุ่งยากเฉลี่ย (1–5 ดาว)", "ข้อดี (จำนวนผู้เลือก)", "ข้อด้อย (จำนวนผู้เลือก)", "ยังไม่ประเมิน"],
     ...P.map(p => { const sc = scored(p.id), all = evalsFor(p.id), dn = all.map(e => e.evaluator);
-      return [p.trip, p.id, p.name, p.dept, p.province, TYPE_TH[p.type] || "", `${sc.length}/${denom(p.id)}`,
+      return [p.trip, p.id, p.name, p.dept, p.province, TYPE_TH[p.type] || "", (p.hw || []).join("\n"), (p.kmFrom || []).join("\n"), (p.kmTo || []).join("\n"), p.contractor || "", `${sc.length}/${denom(p.id)}`,
         ...C.map(c => sc.length ? r2(sc.reduce((a, e) => a + (+e.scores[c.key] || 0), 0) / sc.length) : ""),
         r2(avgTotal(p.id)), r2(avgCx(p.id)), tl(all, "pros"), tl(all, "cons"), canSee() ? (ses(p.id).count ? ses(p.id).members : scorers().map(c => c.name)).filter(n => !dn.includes(n)).join(", ") : ""]; })],
-    [7, 11, 55, 8, 12, 12, 11, ...C.map(() => 14), 14, 14, 45, 45, 50]);
+    [7, 11, 55, 8, 12, 12, 14, 14, 14, 40, 11, ...C.map(() => 14), 14, 14, 45, 45, 50]);
   add("สรุปรายกรรมการ", [["ชื่อกรรมการ", "ตำแหน่ง", "ให้คะแนน", "จำนวนโครงการ", ...P.map(p => p.id), "คะแนนเฉลี่ยที่ให้"],
     ...st.C.map(c => { const m = st.evals.filter(e => e.evaluator === c.name), sc = m.filter(e => e.total != null);
       return [c.name, c.position, c.scorer ? "ใช่" : "ไม่", `${m.length}/${P.length}`,
