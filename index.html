@@ -64,6 +64,31 @@ button{cursor:pointer}
   background:repeating-linear-gradient(90deg,var(--lane) 0 26px,transparent 26px 44px)}
 .appbar-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;min-height:40px}
 .appbar .back{width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center;flex:none}
+.appbar .bell{position:relative}
+.appbar .bell .nb{position:absolute;top:-3px;right:-3px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#E5484D;color:#fff;font:700 .72rem/19px "Bai Jamjuree",sans-serif;text-align:center;box-shadow:0 0 0 2px var(--asphalt,#14202C)}
+.appbar .bell.ring svg{animation:ring 1.2s ease-in-out 2}
+@keyframes ring{0%,100%{transform:rotate(0)}15%{transform:rotate(14deg)}30%{transform:rotate(-12deg)}45%{transform:rotate(8deg)}60%{transform:rotate(-5deg)}75%{transform:rotate(2deg)}}
+.np-wrap{position:fixed;inset:0;z-index:80;background:rgba(10,18,28,.35)}
+.np{position:absolute;top:calc(env(safe-area-inset-top) + 58px);right:max(10px,calc(50% - 370px));width:min(400px,calc(100% - 20px));max-height:min(70vh,560px);overflow:auto;
+  background:var(--surface);color:var(--ink);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.35);border:1px solid var(--line)}
+.np h3{margin:0;padding:14px 16px 10px;font-size:1.05rem;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface)}
+.np .it{display:flex;gap:12px;width:100%;text-align:left;padding:12px 16px;border:0;border-bottom:1px solid var(--line);background:transparent;color:inherit;font:inherit;cursor:pointer}
+.np .it.unread{background:color-mix(in srgb,var(--lane) 12%,var(--surface))}
+.np .it .ic{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:.72rem}
+.np .it .ic.doc{background:#B4235A}
+.np .it .ic.last{background:#D97706}
+.np .it b{display:block;font-size:.95rem;line-height:1.35}
+.np .it span{display:block;font-size:.86rem;color:var(--muted);line-height:1.4}
+.np .it small{display:block;font-size:.78rem;color:var(--muted);margin-top:2px}
+.np .empty{padding:26px 16px}
+.newb{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:6px;background:#D62828;color:#FFFFFF;font:800 .78rem/1.4 "Bai Jamjuree",sans-serif;letter-spacing:.05em;vertical-align:2px;
+  -webkit-text-fill-color:#FFFFFF;opacity:1;animation:newpulse 1.2s ease-in-out infinite}
+/* กระพริบด้วยวงแสงรอบป้าย ตัวป้ายแดง-อักษรขาวชัดตลอดเวลา */
+@keyframes newpulse{0%,100%{background:#D62828;box-shadow:0 0 0 0 rgba(214,40,40,.75)}50%{background:#F03A3A;box-shadow:0 0 0 6px rgba(214,40,40,0)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.tabbar button.hasnew{position:relative}
+.tabbar button.hasnew::after{content:"";position:absolute;top:6px;right:calc(50% - 20px);width:9px;height:9px;border-radius:50%;background:#E5484D;box-shadow:0 0 0 2px var(--asphalt,#14202C);animation:blink 1.1s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.newb,.tabbar button.hasnew::after,.appbar .bell.ring svg{animation:none}}
 .appbar .ttl{flex:1;min-width:0}
 .appbar .ttl b{display:block;font-family:"Bai Jamjuree";font-weight:700;font-size:1.06rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .appbar .ttl small{display:block;color:#AFC0D2;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -202,6 +227,22 @@ main h2.sec,main .toolbar h2,.hello h1{color:var(--on-bg)}
 .wiz h3{font-family:"Bai Jamjuree";font-size:1.12rem;margin:0 0 4px}
 .wiz .hint{font-size:.94rem;color:var(--muted);margin:0 0 12px}
 .crit{padding:12px 0;border-bottom:1px solid var(--line)}
+/* ระดับความยุ่งยาก/ซับซ้อน 1–5 ดาว: ยังไม่ได้ = ดาวขาว, ให้แล้ว = ดาวทอง */
+.cxin{margin-top:14px;padding:14px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface-2)}
+.cxin .r1{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.cxin .lbl{font-weight:600}
+.cxin .r1 small{color:var(--muted);font-size:.82rem}
+.starrow{display:flex;gap:6px;margin:10px 0 4px}
+.starrow .star{flex:none;width:48px;height:48px;padding:3px;border:0;background:transparent;border-radius:10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.starrow .star svg{width:100%;height:100%;fill:#FFFFFF;stroke:#A9B4C2;stroke-width:1.3;stroke-linejoin:round;transition:fill .15s,transform .15s}
+.starrow .star.on svg{fill:#F5B301;stroke:#C88A00}
+.starrow .star:active svg{transform:scale(.9)}
+.starrow .star:focus-visible{outline:3px solid var(--lane);outline-offset:1px}
+.cxlbl{font-weight:600;font-size:.95rem}
+.cxm{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;vertical-align:middle}
+.cxm svg{flex:none;display:block}
+.cxm b{font-family:"Bai Jamjuree";font-weight:700;font-size:.9em}
+.cxstar{color:#E0A100;font-size:.9em}
 .crit:last-of-type{border-bottom:0}
 .crit.heavy{background:var(--accent-soft);margin:0 -10px;padding:12px 10px;border-radius:var(--r-md);border-bottom:0}
 .crit .r1{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
@@ -433,6 +474,8 @@ img.avatar{object-fit:cover;background:var(--surface-2)}
 .paper .ph2 figcaption .by{font-size:12px;font-weight:600;color:#0F2B52}
 .paper .ph2 figcaption .by b{font-weight:700}
 .paper .more{font-size:12.5px;color:#566475;margin-top:8px}
+.paper .cxr{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;margin-top:10px;font-size:13px;font-weight:600}
+.paper .cxr small{flex-basis:100%;font-size:12px;font-weight:400;color:#566475}
 .rep-pages{display:flex;flex-direction:column;gap:16px}
 .paper.pa{height:1123px;overflow:hidden;display:flex;flex-direction:column}
 .paper.pa .ph{padding:16px 30px 14px}
@@ -600,6 +643,10 @@ img.avatar{object-fit:cover;background:var(--surface-2)}
     <div class="ttl"><b id="bar-title">การประเมินโครงการก่อสร้าง</b>
       <small><span class="live" id="live"><i></i><span>กำลังเชื่อมต่อ…</span></span></small></div>
     <button class="me-chip fs" id="fsbtn" aria-label="ปรับขนาดตัวอักษร">ก<span>+</span></button>
+    <button class="back bell" id="bell" hidden aria-label="การแจ้งเตือน" title="การแจ้งเตือน">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 004 0"/></svg>
+      <span class="nb" id="bellN" hidden></span>
+    </button>
     <button class="back" id="logout" hidden aria-label="ออกจากระบบ" title="ออกจากระบบ">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 012 2v12a2 2 0 01-2 2h-4"/><path d="M10 16l-4-4 4-4M6 12h10"/></svg>
     </button>
@@ -622,7 +669,7 @@ img.avatar{object-fit:cover;background:var(--surface-2)}
 <script>
 /* ===================== สถานะ ===================== */
 const POLL_MS = 15000;
-const APP_VER = 15;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
+const APP_VER = 17;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = n => (n == null || isNaN(n)) ? "–" : (Math.round(n * 100) / 100).toLocaleString("th-TH", {maximumFractionDigits: 2});
@@ -713,6 +760,19 @@ function outliersOf(pid){
   const median = m % 2 ? t[(m - 1) / 2] : (t[m / 2 - 1] + t[m / 2]) / 2;
   return {median, list: sc.filter(e => Math.abs(e.total - median) >= OUTLIER).map(e => ({e, d: e.total - median}))};
 }
+const CX_TH = ["", "ไม่ซับซ้อน", "ซับซ้อนน้อย", "ซับซ้อนปานกลาง", "ซับซ้อนมาก", "ซับซ้อนมากที่สุด"];
+const STAR_D = "M12 2.3l2.95 6.3 6.9.75-5.15 4.68 1.45 6.8L12 17.4l-6.15 3.43 1.45-6.8L2.15 9.35l6.9-.75z";
+let starSeq = 0;
+// ดาว 5 ดวง ระบายทองตามค่าเฉลี่ย (ทศนิยมได้) ส่วนที่เหลือเป็นดาวขาว
+function starsSvg(v, h){
+  const id = "stc" + (++starSeq), w = Math.max(0, Math.min(5, v || 0)), cw = Math.floor(w) * 26 + (w % 1) * 24;
+  const g = [0, 1, 2, 3, 4].map(i => `<path transform="translate(${i * 26} 0)" d="${STAR_D}"/>`).join("");
+  return `<svg class="stars" viewBox="0 0 128 24" width="${Math.round(h * 128 / 24)}" height="${h}" aria-hidden="true"><defs><clipPath id="${id}"><rect x="0" y="0" width="${cw.toFixed(1)}" height="24"/></clipPath></defs><g fill="#FFFFFF" stroke="#A9B4C2" stroke-width="1.4" stroke-linejoin="round">${g}</g><g fill="#F5B301" stroke="#C88A00" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#${id})">${g}</g></svg>`;
+}
+const cxOf = list => { const v = list.map(e => e.complexity).filter(x => x >= 1 && x <= 5); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+const avgCx = pid => cxOf(scored(pid));
+const f1 = v => (Math.round(v * 10) / 10).toFixed(1);
+const cxLine = (v, h) => v == null ? "" : `<span class="cxm" aria-label="ความยุ่งยาก ${f1(v)} จาก 5 ดาว">${starsSvg(v, h || 15)}<b>${f1(v)}</b></span>`;
 const avgTotal = pid => { const s = scored(pid); return s.length ? s.reduce((a, e) => a + e.total, 0) / s.length : null; };
 const order = name => (st.C || []).findIndex(c => c.name === name);
 function maxOf(type){ const m = {}; st.B.criteria.forEach(c => m[c.key] = c.max[type] || 0); return m; }
@@ -746,7 +806,7 @@ const DKEY = pid => `draft:${st.me.code}:${pid}`;
 function saveLocal(){
   if (!st.draft || !st.me) return;
   const d = st.draft;
-  const base = {pid: d.pid, scores: d.scores, pros: d.pros, prosOther: d.prosOther, cons: d.cons,
+  const base = {pid: d.pid, scores: d.scores, complexity: d.complexity, pros: d.pros, prosOther: d.prosOther, cons: d.cons,
     consOther: d.consOther, problems: d.problems, step: st.step, at: Date.now()};
   try { store.set(DKEY(d.pid), JSON.stringify({...base, photos: d.photos || null}), true); }
   catch(e) {   // พื้นที่ในเครื่องไม่พอเก็บรูป: เก็บส่วนอื่นไว้ก่อน รูปใหม่ต้องเลือกอีกครั้งถ้าแอปถูกปิด
@@ -808,8 +868,8 @@ function back(){
 function render(anim){
   const m = $("main");
   const signed = !!st.me;
-  $("tabbar").hidden = !signed; $("logout").hidden = !signed;
-  const dt = document.querySelector('.tabbar [data-tab="docs"]'); if (dt) dt.hidden = !hasFeat("docs");
+  $("tabbar").hidden = !signed; $("logout").hidden = !signed; $("bell").hidden = !signed;
+  const dt = document.querySelector('.tabbar [data-tab="docs"]'); if (dt) { dt.hidden = !hasFeat("docs"); if (signed) dt.classList.toggle("hasnew", (st.docs || []).some(isNewDoc)); else dt.classList.remove("hasnew"); }
   $("tabbar").querySelector(".tabbar-in").style.gridTemplateColumns = `repeat(${hasFeat("docs") ? 6 : 5},1fr)`;
   $("back").hidden = !(signed && (st.view === "trip" || st.view === "project"));
   const tabOf = {home: "home", trip: "home", project: "home", dash: "dash", summary: "summary", people: "people", chart: "chart", docs: "docs"};
@@ -907,7 +967,8 @@ async function finishLogin(r){
   st.view = "dash"; render(true);
   setTimeout(checkAlerts, 800);
   loadAvatars();
-  if (hasFeat("docs")) { restoreDocs(); setTimeout(() => loadDocs(), 1500); }   // เตรียมรายการเอกสารไว้เบื้องหลัง
+  if (hasFeat("docs")) { restoreDocs(); setTimeout(() => loadDocs(), 1500); }
+  st.bellUn = 0; setTimeout(() => bellUpdate(true), 300);   // เตรียมรายการเอกสารไว้เบื้องหลัง
   setTimeout(() => loadXlsx().catch(() => {}), 6000);   // เตรียมเครื่องมือ Excel ไว้เบื้องหลัง
 }
 
@@ -1072,7 +1133,9 @@ function startDraft(p, fresh){
   const ld = fresh ? null : loadLocal(p.id);
   if (ld) {   // กู้คืนข้อมูลที่กรอกค้างไว้ในเครื่อง
     const arr = (a, n) => { const x = Array.isArray(a) ? a.map(String) : []; while (x.length < n) x.push(""); return x.slice(0, n); };
+    const me0 = myEval(p.id);
     st.draft = {pid: p.id, scores: ld.scores && typeof ld.scores === "object" ? {...ld.scores} : {},
+      complexity: ld.complexity >= 1 && ld.complexity <= 5 ? Math.round(ld.complexity) : (me0 && me0.complexity) || 1,
       pros: Array.isArray(ld.pros) ? [...ld.pros] : [], prosOther: arr(ld.prosOther, 2),
       cons: Array.isArray(ld.cons) ? [...ld.cons] : [], consOther: arr(ld.consOther, 2), problems: arr(ld.problems, 3)};
     st.photoLost = false;
@@ -1096,6 +1159,7 @@ function startDraft(p, fresh){
   st.draft = {
     pid: p.id,
     scores: e && e.scores ? {...e.scores} : {},
+    complexity: (e && e.complexity) || 1,   // เริ่มต้น 1 ดาว
     pros: e ? [...e.pros] : [], prosOther: e ? [...e.prosOther] : ["", ""],
     cons: e ? [...e.cons] : [], consOther: e ? [...e.consOther] : ["", ""],
     problems: e ? [...e.problems, "", "", ""].slice(0, 3) : ["", "", ""]
@@ -1120,6 +1184,17 @@ const photoOk = () => !st.draft.photos ? false : st.draft.photos.every(x => x.mo
 const draftTotal = () => st.B.criteria.reduce((a, c) => a + (st.draft.scores[c.key] || 0), 0);
 const hasProblem = () => st.draft.problems.some(x => x.trim());
 
+function cxInput(){
+  const v = st.draft.complexity || 1;
+  return `<div class="cxin"><div class="r1"><span class="lbl" id="cxT">ระดับความยุ่งยาก / ซับซ้อนของโครงการ</span><small>ไม่นำไปรวมในคะแนน 100</small></div>
+    <div class="starrow" role="radiogroup" aria-labelledby="cxT">${[1, 2, 3, 4, 5].map(i => `<button type="button" class="star${i <= v ? " on" : ""}" data-cx="${i}" role="radio" aria-checked="${i === v}" aria-label="${i} ดาว ${CX_TH[i]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_D}"/></svg></button>`).join("")}</div>
+    <div class="cxlbl" id="cxlbl" aria-live="polite">${v} ดาว · ${CX_TH[v]}</div></div>`;
+}
+function setCx(v){
+  st.draft.complexity = Math.max(1, Math.min(5, v)); st.dirty = true; saveLocal();
+  document.querySelectorAll(".starrow .star").forEach(b => { const i = +b.dataset.cx; b.classList.toggle("on", i <= st.draft.complexity); b.setAttribute("aria-checked", String(i === st.draft.complexity)); });
+  const l = $("cxlbl"); if (l) l.textContent = `${st.draft.complexity} ดาว · ${CX_TH[st.draft.complexity]}`;
+}
 function renderWizard(){
   if (rec) { try { rec.stop(); } catch(e) {} rec = null; }
   const p = proj(st.pid), steps = stepList(), cur = steps[st.step];
@@ -1136,7 +1211,8 @@ function renderWizard(){
             <div class="r2"><button type="button" class="step-btn" data-k="${esc(c.key)}" data-d="-1" aria-label="ลดคะแนน">−</button>
               <input type="range" min="0" max="${max}" step="1" value="${val}" data-k="${esc(c.key)}" aria-labelledby="l-${esc(c.key)}" style="--p:${max ? val / max * 100 : 0}%">
               <button type="button" class="step-btn" data-k="${esc(c.key)}" data-d="1" aria-label="เพิ่มคะแนน">+</button></div></div>`; }).join("")}
-        <div class="totalbar" aria-live="polite"><span>คะแนนรวม</span><span><b id="tot">${draftTotal()}</b> <small>/ 100</small></span></div>`;
+        <div class="totalbar" aria-live="polite"><span>คะแนนรวม</span><span><b id="tot">${draftTotal()}</b> <small>/ 100</small></span></div>
+        ${hasFeat("complexity") ? cxInput() : ""}`;
     }
   } else if (cur === "pc") {
     const chip = (cls, x, on) => `<button type="button" class="chk ${cls}" data-pc="${cls}" data-v="${esc(x)}" aria-pressed="${on}"><span class="box">${ICON.check}</span><span>${esc(x)}</span></button>`;
@@ -1172,7 +1248,8 @@ function renderWizard(){
     const list = (arr, other) => { const a = [...arr]; other.forEach(o => { if (o.trim()) a.push("อื่น ๆ: " + o.trim()); }); return a.length ? `<ul>${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<div class="muted" style="font-size:.9rem">ไม่ได้ระบุ</div>`; };
     body = `<h3>ตรวจสอบก่อนบันทึก</h3><p class="hint">แตะ "ย้อนกลับ" เพื่อแก้ไขได้</p><div class="review">
       ${st.me.scorer ? `<dl>${st.B.criteria.map(c => `<dt>${esc(c.label)}</dt><dd>${st.draft.scores[c.key] || 0} / ${mx[c.key] ?? "–"}</dd>`).join("")}</dl>
-        <div class="totalbar"><span>คะแนนรวม</span><span><b>${draftTotal()}</b> <small>/ 100</small></span></div>` : ""}
+        <div class="totalbar"><span>คะแนนรวม</span><span><b>${draftTotal()}</b> <small>/ 100</small></span></div>
+        ${hasFeat("complexity") ? `<h4>ระดับความยุ่งยาก / ซับซ้อน</h4><div>${cxLine(st.draft.complexity || 1, 20)} <span class="muted" style="font-size:.9rem">${CX_TH[st.draft.complexity || 1]}</span></div>` : ""}` : ""}
       <h4>ข้อดี</h4>${list(st.draft.pros, st.draft.prosOther)}
       <h4>ข้อด้อย</h4>${list(st.draft.cons, st.draft.consOther)}
       <h4>ปัญหาที่พบ</h4><ol style="margin:0;padding-left:20px;font-size:.93rem">${st.draft.problems.filter(x => x.trim()).map(x => `<li>${esc(x)}</li>`).join("")}</ol>
@@ -1218,7 +1295,8 @@ function bindMine(){
   });
   m.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
-    if (b.classList.contains("step-btn")) setScore(b.dataset.k, (st.draft.scores[b.dataset.k] || 0) + (+b.dataset.d));
+    if (b.dataset.cx) setCx(+b.dataset.cx);
+    else if (b.classList.contains("step-btn")) setScore(b.dataset.k, (st.draft.scores[b.dataset.k] || 0) + (+b.dataset.d));
     else if (b.dataset.pc) {
       const arr = b.dataset.pc === "pro" ? st.draft.pros : st.draft.cons, v = b.dataset.v, i = arr.indexOf(v);
       if (i >= 0) arr.splice(i, 1); else arr.push(v);
@@ -1348,6 +1426,7 @@ function mineSummary(p, canEdit){
   return `<section class="card wiz">
     <div class="mine-head"><h3 style="margin:0">ผลการประเมินของท่าน</h3>${canEdit ? `<span style="display:flex;gap:8px"><button class="linkbtn" id="editMine">แก้ไข</button><button class="linkbtn" id="clearMine" style="color:var(--bad);border-color:var(--bad)">ล้างผล</button></span>` : ""}</div>
     ${e.total != null ? `<div class="totalbar"><span>คะแนนรวม</span><span><b>${e.total}</b> <small>/ 100</small></span></div>` : ""}
+    ${e.complexity ? `<div style="margin-top:10px;font-size:.92rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b>ระดับความยุ่งยาก</b>${cxLine(e.complexity, 18)}<span class="muted">${CX_TH[e.complexity]}</span></div>` : ""}
     ${items.length ? `<div style="margin-top:12px;display:flex;flex-direction:column;gap:6px">${items.map(([c, x]) =>
       `<div style="font-size:.92rem;display:flex;gap:8px"><span style="color:var(--${c});font-weight:700">${c === "ok" ? "+" : "−"}</span><span>${esc(x)}</span></div>`).join("")}</div>` : ""}
     <div style="margin-top:12px;font-size:.92rem"><b>ปัญหาที่พบ</b><ol style="margin:4px 0 0;padding-left:20px">${e.problems.filter(Boolean).map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>
@@ -1368,9 +1447,10 @@ function renderOthers(){
     const mx = p.type ? maxOf(p.type) : {};
     const od = st.me.admin ? outliersOf(p.id) : {list: []}, odd = new Map(od.list.map(x => [x.e, x.d]));
     if (od.list.length) h += `<div class="banner">⚠ มีคะแนนที่ห่างจากค่ากลางของโครงการ (${fmt(od.median)}) ตั้งแต่ ${OUTLIER} คะแนนขึ้นไป ${od.list.length} ท่าน ควรทวนกับกรรมการก่อนปิดการประเมิน (เผื่อกดผิด)</div>`;
-    h += `<div class="tw"><table class="tbl"><thead><tr><th>กรรมการ</th><th class="r">รวม</th></tr></thead><tbody>
-      ${sc.map(e => `<tr class="${st.me && e.evaluator === st.me.name ? "me" : ""}${odd.has(e) ? " odd" : ""}"><td>${esc(e.evaluator)}${st.me && e.evaluator === st.me.name ? " (ท่าน)" : ""}${odd.has(e) ? `<span class="oflag">⚠ ${odd.get(e) > 0 ? "สูง" : "ต่ำ"}กว่าค่ากลาง ${fmt(Math.abs(odd.get(e)))} คะแนน</span>` : ""}</td><td class="r">${e.total}</td></tr>`).join("")}
-      <tr class="tot"><td>เฉลี่ยรวม</td><td class="r">${fmt(avgTotal(p.id))}</td></tr></tbody></table></div>
+    const cxOn = hasFeat("complexity"), cxA = avgCx(p.id);
+    h += `<div class="tw"><table class="tbl"><thead><tr><th>กรรมการ</th>${cxOn ? `<th class="r">ความยุ่งยาก</th>` : ""}<th class="r">รวม</th></tr></thead><tbody>
+      ${sc.map(e => `<tr class="${st.me && e.evaluator === st.me.name ? "me" : ""}${odd.has(e) ? " odd" : ""}"><td>${esc(e.evaluator)}${st.me && e.evaluator === st.me.name ? " (ท่าน)" : ""}${odd.has(e) ? `<span class="oflag">⚠ ${odd.get(e) > 0 ? "สูง" : "ต่ำ"}กว่าค่ากลาง ${fmt(Math.abs(odd.get(e)))} คะแนน</span>` : ""}</td>${cxOn ? `<td class="r">${e.complexity ? `${e.complexity} <span class="cxstar">★</span>` : "–"}</td>` : ""}<td class="r">${e.total}</td></tr>`).join("")}
+      <tr class="tot"><td>เฉลี่ยรวม</td>${cxOn ? `<td class="r">${cxA != null ? `${f1(cxA)} <span class="cxstar">★</span>` : "–"}</td>` : ""}<td class="r">${fmt(avgTotal(p.id))}</td></tr></tbody></table></div>
       <details style="margin-top:8px"><summary class="muted" style="cursor:pointer;font-size:.9rem">ดูคะแนนเฉลี่ยรายหัวข้อ</summary>
       <table class="tbl" style="margin-top:6px"><tbody>${st.B.criteria.map(c => `<tr><td>${esc(c.label)}</td><td class="r">${fmt(sc.reduce((a, e) => a + (+e.scores[c.key] || 0), 0) / sc.length)} / ${mx[c.key] ?? "–"}</td></tr>`).join("")}</tbody></table></details>`;
   }
@@ -1393,21 +1473,29 @@ function radarData(p){
   // ค่าเฉลี่ยทริป: เฉลี่ยของแต่ละโครงการก่อน แล้วเฉลี่ยข้ามโครงการ (ไม่ให้โครงการที่มีผู้ประเมินมากมีน้ำหนักเกิน)
   const per = tripProjs(p.trip).map(x => critPct(scored(x.id).filter(e => e.type))).filter(a => a.some(v => v != null));
   const avg = st.B.criteria.map((c, i) => { const xs = per.map(a => a[i]).filter(v => v != null); return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null; });
-  return {mine, avg, nProj: per.length, nEv: tripEv.length};
+  // แกนที่ 6: ระดับความยุ่งยาก (ดาวเฉลี่ย เทียบ 5 ดาว = 100%) แสดงเมื่อโครงการนี้มีผู้ให้ดาวแล้ว
+  const cx = hasFeat("complexity") ? avgCx(p.id) : null;
+  if (cx != null) {
+    const pc = tripProjs(p.trip).map(x => avgCx(x.id)).filter(v => v != null);
+    mine.push(cx / 5 * 100); avg.push(pc.length ? pc.reduce((a, b) => a + b, 0) / pc.length / 5 * 100 : null);
+    mine.cx = cx;
+  }
+  return {mine, avg, nProj: per.length, nEv: tripEv.length, cx};
 }
 function radarSvg(mine, avg, opt){
   opt = opt || {};
-  const C = st.B.criteria, n = C.length, W = opt.w || 480, H = opt.h || 330, cx = W / 2, cy = H / 2 + 8, r = Math.min(W, H) / 2 - (opt.pad || 62);
+  const C = st.B.criteria, n = Math.max(C.length, mine.length), W = opt.w || 480, H = opt.h || 330, cx = W / 2, cy = H / 2 + 8, r = Math.min(W, H) / 2 - (opt.pad || 62);
   const pt = (i, k) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(a) * r * k, cy + Math.sin(a) * r * k]; };
   const poly = ks => ks.map((k, i) => pt(i, Math.max(0, Math.min(1.05, (k || 0) / 100))).map(v => v.toFixed(1)).join(",")).join(" ");
   const col = opt.print ? {p: "#0E5BA6", a: "#DD6C08", g: "#DCE2E9", t: "#566475", bg: "#fff"} : {p: "var(--rp)", a: "var(--ra)", g: "var(--line)", t: "var(--muted)", bg: "var(--surface)"};
   let h = [25, 50, 75, 100].map(k => `<polygon points="${poly(Array(n).fill(k))}" fill="none" stroke="${col.g}"/>`).join("");
-  h += C.map((c, i) => { const [x, y] = pt(i, 1); return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${col.g}"/>`; }).join("");
+  h += mine.map((c, i) => { const [x, y] = pt(i, 1); return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${col.g}"/>`; }).join("");
   if (avg.some(v => v != null)) h += `<polygon points="${poly(avg)}" fill="none" stroke="${col.a}" stroke-width="2" stroke-dasharray="6 4"/>`;
   h += `<polygon points="${poly(mine)}" fill="${col.p}" fill-opacity=".18" stroke="${col.p}" stroke-width="2.5"/>`;
   h += mine.map((k, i) => { const [x, y] = pt(i, Math.max(0, Math.min(1.05, (k || 0) / 100))); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="${col.p}" stroke="${col.bg}" stroke-width="2"/>`; }).join("");
-  h += C.map((c, i) => { const [x, y] = pt(i, 1.18); const anc = Math.abs(x - cx) < 6 ? "middle" : x > cx ? "start" : "end";
-    return `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="${anc}" font-size="${opt.fs || 13}" font-weight="600" fill="${col.t}">${esc(shortLabel(c))}${mine[i] != null ? " " + Math.round(mine[i]) + "%" : ""}</text>`; }).join("");
+  h += mine.map((k, i) => { const [x, y] = pt(i, 1.18); const anc = Math.abs(x - cx) < 6 ? "middle" : x > cx ? "start" : "end";
+    const lb = i < C.length ? esc(shortLabel(C[i])) + (k != null ? " " + Math.round(k) + "%" : "") : "ความยุ่งยาก" + (mine.cx != null ? " " + f1(mine.cx) + "/5" : "");
+    return `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="${anc}" font-size="${opt.fs || 13}" font-weight="600" fill="${i < C.length ? col.t : (opt.print ? "#9A6B00" : "var(--warn)")}">${lb}</text>`; }).join("");
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="กราฟใยแมงมุมคะแนนรายด้าน">${h}</svg>`;
 }
 function radarFinding(mine, avg){
@@ -1423,6 +1511,7 @@ function radarBlock(p){
   return `<div class="radar"><h4 style="margin:0 0 4px;font-size:.95rem">คะแนนรายด้าน (% ของคะแนนเต็ม) เทียบค่าเฉลี่ยทริป</h4>
     ${radarSvg(d.mine, d.avg)}
     <div class="lg"><span><i style="background:var(--rp)"></i>โครงการนี้</span><span><i style="background:var(--ra)"></i>ค่าเฉลี่ยทริป (${d.nProj} โครงการ)</span></div>
+    ${d.cx != null ? `<div class="muted" style="font-size:.85rem;margin-top:4px">แกน "ความยุ่งยาก" = ดาวเฉลี่ยเทียบ 5 ดาว (ไม่รวมในคะแนน 100)</div>` : ""}
     ${radarFinding(d.mine, d.avg) ? `<div class="fd">${radarFinding(d.mine, d.avg)}</div>` : ""}</div>`;
 }
 
@@ -1454,6 +1543,7 @@ function reportHtml(p){
       <div><div style="display:flex;gap:16px;align-items:center"><span class="big">${fmt(avg)}</span>
         <div><span class="chip" style="background:${bd[1]};color:${bd[2]}">ช่วงคะแนน ${bd[3]}</span>
         <div style="font-size:13px;color:#566475;margin-top:4px">คะแนนเฉลี่ยจากกรรมการ ${sc.length} ท่าน${rank ? `<br>อันดับ ${rank} จาก ${ranked.length} โครงการในทริป` : ""}</div></div></div>
+        ${d.cx != null ? `<div class="cxr"><span>ระดับความยุ่งยาก/ซับซ้อน</span><span style="white-space:nowrap">${cxLine(d.cx, 18)} <span style="color:#566475">/ 5</span></span><small>${CX_TH[Math.round(d.cx)]} · เฉลี่ยจากกรรมการ ${sc.filter(e => e.complexity).length} ท่าน · ไม่รวมในคะแนน 100</small></div>` : ""}
         <h4 style="margin-top:14px">คะแนนเฉลี่ยรายด้าน</h4><div class="bars">${crit.map(x => `<div class="b"><span>${esc(shortLabel(x.c))}</span><span class="t"><i style="width:${x.m ? Math.min(100, x.v / x.m * 100) : 0}%"></i></span><span class="v">${fmt(x.v)}/${x.m ?? "–"}</span></div>`).join("")}</div></div>
       <div><h4>เทียบค่าเฉลี่ยทริป</h4>${radarSvg(d.mine, d.avg, {print: true, w: 360, h: 250, pad: 52, fs: 12})}
         <div style="font-size:12px;color:#566475;text-align:center"><span style="color:#0E5BA6;font-weight:700">━</span> โครงการนี้ &nbsp; <span style="color:#DD6C08;font-weight:700">┅</span> ค่าเฉลี่ยทริป (${d.nProj} โครงการ)</div></div>
@@ -1747,6 +1837,7 @@ async function save(){
   st.saving = true; renderWizard();
   const payload = {projectId: p.id, scores: st.draft.scores, pros: st.draft.pros, prosOther: st.draft.prosOther,
     cons: st.draft.cons, consOther: st.draft.consOther, problems: st.draft.problems};
+  if (st.me.scorer && hasFeat("complexity")) payload.complexity = st.draft.complexity || 1;
   if (st.me.scorer && st.draft.photos) payload.photos = st.draft.photos.map(x =>
     x.mode === "new" ? {mode: "new", data: x.data, thumb: x.thumb, caption: x.caption.trim()}
     : x.mode === "keep" ? {mode: "keep", fileId: x.fileId, caption: x.caption.trim()} : {mode: "none"});
@@ -1863,8 +1954,76 @@ function loadDocs(force){
     catch(e) { if (!st.docs) st.docsErr = e.message || "offline"; else if (force) toast("โหลดรายการเอกสารไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ต"); }
     finally { docsReq = null; }
     if (st.view === "docs") render(false);
+    bellUpdate(true);
   })();
   return docsReq;
+}
+/* ---------- เอกสารใหม่ (ป้าย New) และกระดิ่งแจ้งเตือน ---------- */
+const NEW_DAYS = 7;
+const jget = (k, d) => { try { const v = JSON.parse(store.get(k) || "null"); return v == null ? d : v; } catch(e) { return d; } };
+const jset = (k, v) => { try { store.set(k, JSON.stringify(v), true); } catch(e) {} };
+const seenKey = () => "docSeen:" + st.me.code, nKey = () => "notif:" + st.me.code, rKey = () => "notifRead:" + st.me.code;
+// New: อัปโหลดภายใน 7 วัน โดยคนอื่น และท่านยังไม่ได้ดาวน์โหลด
+function isNewDoc(d){
+  if (!st.me || !d.at || d.by === st.me.name) return false;
+  const t = Date.parse(d.at); if (!(t > 0) || Date.now() - t > NEW_DAYS * 864e5) return false;
+  return !jget(seenKey(), []).includes(d.id);
+}
+function markDocSeen(id){
+  const s = jget(seenKey(), []); if (!s.includes(id)) { s.push(id); jset(seenKey(), s.slice(-200)); }
+  const r = jget(rKey(), []); if (!r.includes("doc:" + id)) { r.push("doc:" + id); jset(rKey(), r.slice(-300)); }
+  if (st.view === "docs") render(false);
+  bellUpdate();
+}
+// เหลือกรรมการท่านสุดท้าย: แจ้งเฉพาะผู้ที่ยังไม่ลงคะแนนท่านนั้น และผู้ดูแลระบบ
+function lastNotifs(){
+  const log = jget(nKey(), []), ids = new Set(log.map(x => x.id)); let add = false;
+  projs().forEach(p => {
+    const s = ses(p.id), r = remainingOf(p.id);
+    if (s.status !== "open" || !r || r.n !== 1 || r.total < 2) return;
+    let n = null;
+    if (st.me.admin) { const who = r.names ? r.names[0] : ""; n = {id: `last:${p.id}:${who || r.total}`, body: `${p.id} ${p.name}`, sub: who ? `ยังไม่ลงคะแนน: ${who}` : `ลงคะแนนแล้ว ${r.total - 1}/${r.total} ท่าน`}; }
+    else if (st.me.scorer && s.me && !myEval(p.id)) n = {id: `last:${p.id}:me`, body: `${p.id} ${p.name}`, sub: "ท่านเป็นกรรมการท่านสุดท้ายที่ยังไม่ลงคะแนน"};
+    if (n && !ids.has(n.id)) { log.unshift({...n, k: "last", pid: p.id, t: new Date().toISOString()}); add = true; }
+  });
+  if (add) jset(nKey(), log.slice(0, 40));
+  return log;
+}
+function notifList(){
+  if (!st.me) return [];
+  const docs = (st.docs || []).filter(d => d.at && d.by !== st.me.name && Date.now() - Date.parse(d.at) < 14 * 864e5)
+    .map(d => ({id: "doc:" + d.id, k: "doc", docId: d.id, body: d.name, sub: "มีเอกสารใหม่ให้ดาวน์โหลด", t: d.at}));
+  return [...docs, ...lastNotifs()].sort((a, b) => Date.parse(b.t) - Date.parse(a.t)).slice(0, 40);
+}
+function bellUpdate(ring){
+  const b = $("bell"), n = $("bellN"); if (!b || !st.me) return;
+  const read = new Set(jget(rKey(), [])), L = notifList(), un = L.filter(x => !read.has(x.id)).length;
+  n.hidden = !un; n.textContent = un > 9 ? "9+" : String(un);
+  b.setAttribute("aria-label", un ? `การแจ้งเตือน ใหม่ ${un} รายการ` : "การแจ้งเตือน");
+  if (ring && un > (st.bellUn || 0)) { b.classList.remove("ring"); void b.offsetWidth; b.classList.add("ring"); }
+  st.bellUn = un;
+  const dt = document.querySelector('.tabbar [data-tab="docs"]');
+  if (dt) dt.classList.toggle("hasnew", (st.docs || []).some(isNewDoc));
+}
+function openBell(){
+  const read = new Set(jget(rKey(), [])), L = notifList();
+  const when = t => { const d = new Date(t); return isNaN(d) ? "" : d.toLocaleDateString("th-TH", {day: "numeric", month: "short"}) + " " + d.toLocaleTimeString("th-TH", {hour: "2-digit", minute: "2-digit"}) + " น."; };
+  const w = document.createElement("div"); w.className = "np-wrap";
+  w.innerHTML = `<div class="np" role="dialog" aria-modal="true" aria-label="การแจ้งเตือน"><h3>การแจ้งเตือน <button class="linkbtn" data-x>ปิด</button></h3>
+    ${L.length ? L.map((x, i) => `<button class="it${read.has(x.id) ? "" : " unread"}" data-i="${i}"><span class="ic ${x.k}">${x.k === "doc" ? "PDF" : "1"}</span>
+      <span style="flex:1;min-width:0"><b>${x.k === "doc" ? "เอกสารใหม่: " : "เหลือท่านสุดท้าย · "}${esc(x.body)}</b><span>${esc(x.sub)}</span><small>${when(x.t)}</small></span></button>`).join("")
+      : `<div class="empty">ยังไม่มีการแจ้งเตือน</div>`}</div>`;
+  const close = () => { w.remove(); document.removeEventListener("keydown", key); };
+  const key = e => { if (e.key === "Escape") close(); };
+  w.addEventListener("click", e => {
+    const it = e.target.closest("[data-i]");
+    if (it) { const x = L[+it.dataset.i]; close(); if (x.k === "doc") go("docs"); else { const p = proj(x.pid); if (p) go("project", {pid: p.id, trip: p.trip}); } return; }
+    if (e.target === w || e.target.closest("[data-x]")) close();
+  });
+  document.addEventListener("keydown", key);
+  document.body.appendChild(w);
+  jset(rKey(), [...new Set([...read, ...L.map(x => x.id)])].slice(-300));   // เปิดดูแล้ว = อ่านแล้ว
+  bellUpdate();
 }
 function docsBusy(on){ const b = $("docsReload"); if (b) { b.disabled = on; b.textContent = on ? "กำลังอัปเดต…" : "โหลดใหม่"; } }
 function renderDocs(v){
@@ -1876,7 +2035,7 @@ function renderDocs(v){
     ${st.docsErr && !D ? `<div class="banner">โหลดรายการเอกสารไม่สำเร็จ ${/offline/.test(st.docsErr) ? "กรุณาตรวจสอบอินเทอร์เน็ต" : esc(st.docsErr)}</div>` : ""}
     ${!D ? (st.docsErr ? "" : `<div class="empty">กำลังโหลด…</div>`)
       : D.length ? D.map(d => `<section class="card doc" style="margin-bottom:10px"><div class="ic">PDF</div>
-          <div class="t"><b>${esc(d.name)}</b><span>${[d.note && esc(d.note), d.kb ? (d.kb >= 1024 ? fmt(d.kb / 1024) + " MB" : d.kb + " KB") : "",
+          <div class="t"><b>${esc(d.name)}${isNewDoc(d) ? `<span class="newb" aria-label="เอกสารใหม่">New</span>` : ""}</b><span>${[d.note && esc(d.note), d.kb ? (d.kb >= 1024 ? fmt(d.kb / 1024) + " MB" : d.kb + " KB") : "",
             d.at ? new Date(d.at).toLocaleDateString("th-TH", {day: "numeric", month: "short", year: "2-digit"}) : ""].filter(Boolean).join(" · ")}</span></div>
           <div style="display:flex;flex-direction:column;gap:6px"><button class="smallbtn" data-dl="${esc(d.id)}">${ICON.dl} ดาวน์โหลด</button>
           ${st.me.admin ? `<button class="smallbtn" data-dhide="${esc(d.id)}" style="color:var(--bad)">ซ่อน</button>` : ""}</div></section>`).join("")
@@ -1918,6 +2077,7 @@ async function downloadDoc(id, btn){
     const r = await gsT(300000, "getDoc", st.me.code, id);
     const bin = atob(r.data), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
     await saveFile(new Blob([u8], {type: r.mime || "application/pdf"}), r.name || "เอกสาร.pdf");
+    markDocSeen(id);
   } catch(e) { if (e && e.name !== "AbortError") toast(e.message && !/offline/.test(e.message) ? e.message : "ดาวน์โหลดไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ต"); }
   finally { btn.disabled = false; btn.innerHTML = t; }
 }
@@ -2071,6 +2231,7 @@ function renderChart(v){
       <span><i class="b-red"></i>ต่ำกว่า 60.00</span><span><i class="b-orange"></i>60.00–69.99</span><span><i class="b-yellow"></i>70.00–79.99</span>
       <span><i class="b-lgreen"></i>80.00–89.99</span><span><i class="b-dgreen"></i>90.00–100</span></div></div><div class="bars">${rows.map(({p, a, n}, i) => `${st.chartSort === "trip" && (i === 0 || rows[i - 1].p.trip !== p.trip) ? `<div class="bgrp">ทริปที่ ${p.trip} · ${esc((trip(p.trip) || {}).name || "")}</div>` : ""}<div class="bar">${shield(p, true)}
       <div style="min-width:0"><div class="nm">${esc(p.name)}</div><div class="eng">${[engLine(p), `ประเมิน ${n} ท่าน`].filter(Boolean).join(" · ")}</div>
+      ${hasFeat("complexity") && avgCx(p.id) != null ? `<div class="eng" style="margin-top:2px">ความยุ่งยาก ${cxLine(avgCx(p.id), 14)}</div>` : ""}
       <div class="trow"><div class="track"><div class="fill ${band(a)}" style="width:${Math.max(0, Math.min(100, a))}%"></div></div><span class="v">${fmt(a)}</span></div></div></div>`).join("")}</div>`
       : `<div class="empty">ยังไม่มีโครงการที่ได้รับคะแนน</div>`}</div>`;
   v.querySelectorAll("select[data-ct]").forEach(sl => sl.addEventListener("change", () => { st.chartTrip = sl.value; render(false); }));
@@ -2099,7 +2260,7 @@ function chartPdfHtml(){
   const head = `<small>สรุปผลการประเมินโครงการก่อสร้าง · ${scope}</small><h2>คะแนนเฉลี่ยรวมรายโครงการ</h2>`;
   const items = rows.map(({p, a, n}, i) => `${st.chartSort === "trip" && (i === 0 || rows[i - 1].p.trip !== p.trip) ? `<div class="cgrp">ทริปที่ ${p.trip} · ${esc((trip(p.trip) || {}).name || "")}</div>` : ""}<div class="crow">
       <span class="rk">${rankOf.get(p.id)}</span><span class="cid${p.type === "self" ? " self" : ""}">${esc(p.id)}</span>
-      <div style="min-width:0"><div class="nm">${esc(p.name)}</div><div class="sub">${[engLine(p), p.type ? TYPE_TH[p.type] : "", `ประเมิน ${n}/${denom(p.id)} ท่าน`].filter(Boolean).join(" · ")}${n < denom(p.id) ? ` · <em>ระหว่างประเมิน</em>` : ""}</div></div>
+      <div style="min-width:0"><div class="nm">${esc(p.name)}</div><div class="sub">${[engLine(p), p.type ? TYPE_TH[p.type] : "", `ประเมิน ${n}/${denom(p.id)} ท่าน`].filter(Boolean).join(" · ")}${n < denom(p.id) ? ` · <em>ระหว่างประเมิน</em>` : ""}${hasFeat("complexity") && avgCx(p.id) != null ? ` · ความยุ่งยาก ${cxLine(avgCx(p.id), 11)}` : ""}</div></div>
       <div class="tk"><i style="width:${Math.max(0, Math.min(100, a))}%;background:${bandOf(a)[1]}"></i></div><span class="sc">${f2(a)}</span></div>`).join("");
   return `<div class="paper cp"><div class="ph">${head}<small>เรียงตาม${sortTh} · ข้อมูล ณ ${stamp}</small></div>
     <div class="pb"><div class="cfirst">
@@ -2179,12 +2340,12 @@ async function exportXlsx(){
   const X = XLSX, wb = X.utils.book_new(), C = st.B.criteria, P = projs(), r2 = n => n == null ? "" : Math.round(n * 100) / 100;
   const add = (name, aoa, w) => { const s = X.utils.aoa_to_sheet(aoa); s["!cols"] = w.map(x => ({wch: x})); X.utils.book_append_sheet(wb, s, name); };
   const tl = (l, k) => tally(l, k).map(([a, b]) => `${a} (${b})`).join("\n");
-  add("สรุปรายโครงการ", [["ทริปที่", "รหัสโครงการ", "โครงการ", "สังกัด", "จังหวัด", "ประเภทงาน", "ประเมินแล้ว", ...C.map(c => "เฉลี่ย " + c.label), "คะแนนเฉลี่ยรวม", "ข้อดี (จำนวนผู้เลือก)", "ข้อด้อย (จำนวนผู้เลือก)", "ยังไม่ประเมิน"],
+  add("สรุปรายโครงการ", [["ทริปที่", "รหัสโครงการ", "โครงการ", "สังกัด", "จังหวัด", "ประเภทงาน", "ประเมินแล้ว", ...C.map(c => "เฉลี่ย " + c.label), "คะแนนเฉลี่ยรวม", "ความยุ่งยากเฉลี่ย (1–5 ดาว)", "ข้อดี (จำนวนผู้เลือก)", "ข้อด้อย (จำนวนผู้เลือก)", "ยังไม่ประเมิน"],
     ...P.map(p => { const sc = scored(p.id), all = evalsFor(p.id), dn = all.map(e => e.evaluator);
       return [p.trip, p.id, p.name, p.dept, p.province, TYPE_TH[p.type] || "", `${sc.length}/${denom(p.id)}`,
         ...C.map(c => sc.length ? r2(sc.reduce((a, e) => a + (+e.scores[c.key] || 0), 0) / sc.length) : ""),
-        r2(avgTotal(p.id)), tl(all, "pros"), tl(all, "cons"), canSee() ? (ses(p.id).count ? ses(p.id).members : scorers().map(c => c.name)).filter(n => !dn.includes(n)).join(", ") : ""]; })],
-    [7, 11, 55, 8, 12, 12, 11, ...C.map(() => 14), 14, 45, 45, 50]);
+        r2(avgTotal(p.id)), r2(avgCx(p.id)), tl(all, "pros"), tl(all, "cons"), canSee() ? (ses(p.id).count ? ses(p.id).members : scorers().map(c => c.name)).filter(n => !dn.includes(n)).join(", ") : ""]; })],
+    [7, 11, 55, 8, 12, 12, 11, ...C.map(() => 14), 14, 14, 45, 45, 50]);
   add("สรุปรายกรรมการ", [["ชื่อกรรมการ", "ตำแหน่ง", "ให้คะแนน", "จำนวนโครงการ", ...P.map(p => p.id), "คะแนนเฉลี่ยที่ให้"],
     ...st.C.map(c => { const m = st.evals.filter(e => e.evaluator === c.name), sc = m.filter(e => e.total != null);
       return [c.name, c.position, c.scorer ? "ใช่" : "ไม่", `${m.length}/${P.length}`,
@@ -2192,18 +2353,19 @@ async function exportXlsx(){
         sc.length ? r2(sc.reduce((a, e) => a + e.total, 0) / sc.length) : ""]; })],
     [28, 26, 9, 13, ...P.map(() => 7), 15]);
   const ord = id => P.findIndex(p => p.id === id);
-  add("รายละเอียดผลประเมิน", [["รหัสโครงการ", "โครงการ", "กรรมการ", "ประเภทงาน", ...C.map(c => c.label), "คะแนนรวม", "ข้อดี", "ข้อดีอื่นๆ", "ข้อด้อย", "ข้อด้อยอื่นๆ", "ปัญหา 1", "ปัญหา 2", "ปัญหา 3"],
+  add("รายละเอียดผลประเมิน", [["รหัสโครงการ", "โครงการ", "กรรมการ", "ประเภทงาน", ...C.map(c => c.label), "คะแนนรวม", "ความยุ่งยาก (ดาว)", "ข้อดี", "ข้อดีอื่นๆ", "ข้อด้อย", "ข้อด้อยอื่นๆ", "ปัญหา 1", "ปัญหา 2", "ปัญหา 3"],
     ...[...st.evals].sort((a, b) => ord(a.projectId) - ord(b.projectId) || order(a.evaluator) - order(b.evaluator)).map(e => { const p = proj(e.projectId) || {name: ""};
-      return [e.projectId, p.name, e.evaluator, TYPE_TH[e.type] || "", ...C.map(c => e.scores ? (+e.scores[c.key] || 0) : ""), e.total ?? "",
+      return [e.projectId, p.name, e.evaluator, TYPE_TH[e.type] || "", ...C.map(c => e.scores ? (+e.scores[c.key] || 0) : ""), e.total ?? "", e.complexity || "",
         e.pros.join("\n"), e.prosOther.filter(Boolean).join("\n"), e.cons.join("\n"), e.consOther.filter(Boolean).join("\n"), ...[0, 1, 2].map(i => e.problems[i] || "")]; })],
-    [11, 50, 26, 12, ...C.map(() => 12), 10, 40, 30, 40, 30, 40, 40, 40]);
+    [11, 50, 26, 12, ...C.map(() => 12), 10, 12, 40, 30, 40, 30, 40, 40, 40]);
   try { X.writeFile(wb, `ผลการประเมินโครงการ_2570.xlsx`); toast("ดาวน์โหลดแล้ว"); }
   catch(e) { toast("ดาวน์โหลดจากหน้านี้ไม่ได้ ให้ดาวน์โหลดจาก Google Sheet แทน"); }
 }
 
 /* ===================== แจ้งเตือนในแอป ===================== */
-// ผู้ดูแล: เมื่อเหลือกรรมการที่ยังไม่ลงคะแนน 3 ท่านสุดท้าย และเมื่อลงคะแนนครบทุกท่าน
-// กรรมการ: เมื่อท่านเป็นหนึ่งใน 3 ท่านสุดท้ายที่ยังไม่ลงคะแนน
+// แจ้งเตือนเรื่องผู้ที่ยังไม่ลงคะแนน เห็นเฉพาะ 2 กลุ่ม:
+// ผู้ดูแลระบบ (ชีต "กรรมการ" คอลัมน์ผู้ดูแลระบบ = ใช่: ปัจจุบัน 0023 0026 0030 0031) เมื่อเหลือ 3 ท่านสุดท้าย และเมื่อลงคะแนนครบ
+// กรรมการที่ยังไม่ลงคะแนนเอง เมื่อท่านเป็นหนึ่งใน 3 ท่านสุดท้าย · กรรมการที่ลงคะแนนแล้วจะไม่เห็นการแจ้งเตือนนี้
 // เตือนครั้งเดียวต่อเหตุการณ์ (ถ้าเงื่อนไขหายไปแล้วกลับมาใหม่ จะเตือนอีกครั้ง)
 const AKEY = (pid, k) => `alert:${st.me.code}:${pid}:${k}`;
 function checkAlerts(){
@@ -2248,6 +2410,8 @@ async function refresh(){
     if (changed) softRender();
     if (PR.on) presDraw(false);
     checkAlerts();
+    bellUpdate(true);
+    if (hasFeat("docs") && !docsReq && Date.now() - (st.docsTry || 0) > 5 * 60000) loadDocs();   // ตรวจเอกสารใหม่ทุก ~5 นาที
   } catch(e) { setLive(false, "เชื่อมต่อไม่ได้ กำลังลองใหม่…"); }
   finally { st.busy = false; }
 }
@@ -2278,9 +2442,10 @@ $("fsbtn").addEventListener("click", () => {
   const v = (+(document.documentElement.dataset.fs || 1)) % 3 + 1; applyFs(v); store.set("fs", v);
   toast(["ตัวอักษรขนาดปกติ", "ตัวอักษรใหญ่", "ตัวอักษรใหญ่พิเศษ"][v - 1]);
 });
+$("bell").addEventListener("click", openBell);
 $("logout").addEventListener("click", async () => {
   if (!(await ask(st.dirty ? "ผลการประเมินที่กรอกยังไม่ได้ส่งเข้าระบบ (เก็บไว้ในเครื่องนี้ เข้าสู่ระบบอีกครั้งจะกรอกต่อได้)\nครั้งต่อไปต้องกรอกชื่อผู้ประเมินและรหัสใหม่" : "ครั้งต่อไปต้องกรอกชื่อผู้ประเมินและรหัสใหม่", {title: "ออกจากระบบ?", ok: "ออกจากระบบ", danger: st.dirty}))) return;
-  if (st.me) store.del(docsKey());
+  if (st.me) { store.del(docsKey()); store.del(nKey()); }
   st.restored = null; st.photos = {}; st.docs = null; st.docsTry = 0; st.av = {}; fullCache.clear(); st.me = null; st.C = null; st.evals = []; st.ses = {}; st.adm = null; st.dirty = false; st.draft = null; store.del("cred"); closeSheet(); st.view = "dash"; render(true);
 });
 document.querySelectorAll(".tabbar button").forEach(b => b.addEventListener("click", () => go(b.dataset.tab, {})));
