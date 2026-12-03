@@ -669,7 +669,7 @@ img.avatar{object-fit:cover;background:var(--surface-2)}
 <script>
 /* ===================== สถานะ ===================== */
 const POLL_MS = 15000;
-const APP_VER = 17;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
+const APP_VER = 18;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = n => (n == null || isNaN(n)) ? "–" : (Math.round(n * 100) / 100).toLocaleString("th-TH", {maximumFractionDigits: 2});
@@ -1359,9 +1359,20 @@ async function pickPhoto(i, file){
 }
 // โหลดรายการรูปของโครงการ (เก็บไว้ 1 นาที; ระหว่างโหลดใหม่ยังแสดงรายการเดิม)
 const photoReq = new Set();
+function dropPhotos(pid){ delete st.photos[pid]; delete st.photosAt[pid]; }
+// ผลประเมินของโครงการเปลี่ยน (บันทึก/แก้ไข/ล้างผล จากเครื่องใดก็ได้) → รูปปัญหาที่จำไว้อาจไม่ตรงแล้ว ให้โหลดใหม่
+const evalSig = list => { const m = {}; list.forEach(e => { m[e.projectId] = (m[e.projectId] || "") + [e.evaluator, e.updatedAt, e.total, (e.problems || []).join("|")].join("~") + ";"; }); return m; };
+function photosAfterEvals(before, after){
+  const a = evalSig(before), b = evalSig(after);
+  new Set([...Object.keys(a), ...Object.keys(b)]).forEach(pid => {
+    if (a[pid] === b[pid] || st.photos[pid] === undefined) return;
+    dropPhotos(pid);
+    if (st.view === "project" && st.pid === pid && hasFeat("photos")) loadPhotos(pid, true);
+  });
+}
 async function loadPhotos(pid, force){
   const cur = st.photos[pid];
-  if (photoReq.has(pid) || (Array.isArray(cur) && !force && Date.now() - (st.photosAt[pid] || 0) < 60000)) return;
+  if (photoReq.has(pid) || (Array.isArray(cur) && !force && Date.now() - (st.photosAt[pid] || 0) < 15000)) return;   // ใช้รูปที่จำไว้ได้ไม่เกิน 15 วินาที
   photoReq.add(pid);
   const here = () => st.view === "project" && st.pid === pid;
   if (!Array.isArray(cur)) { st.photos[pid] = "loading"; if (here()) { renderGallery(); photoStepRefresh(pid); } }
@@ -1578,7 +1589,7 @@ function paginateReport(root){
   numberPages(root);
 }
 async function openReport(p){
-  if (hasFeat("photos") && !Array.isArray(st.photos[p.id])) { toast("กำลังเตรียมใบสรุปผล…"); await loadPhotos(p.id); }
+  if (hasFeat("photos")) { if (!Array.isArray(st.photos[p.id])) toast("กำลังเตรียมใบสรุปผล…"); await loadPhotos(p.id); }   // โหลดใหม่ถ้าข้อมูลรูปเก่ากว่า 15 วินาที
   const w = document.createElement("div"); w.className = "rep-wrap"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true"); w.setAttribute("aria-label", "ใบสรุปผลโครงการ");
   w.innerHTML = `<div class="rep-bar"><button class="btn" data-r="png">บันทึกเป็นรูป</button><button class="btn" data-r="pdf">บันทึกเป็น PDF</button><button class="btn ghost" data-r="x" style="background:#fff;color:#14202C">ปิด</button></div>
     <div class="rep-scale"><div class="rep-pages">${reportHtml(p)}</div></div>`;
@@ -1776,6 +1787,7 @@ async function admClick(e){
     try {
       const r = await gs("clearProjectEvals", st.me.code, p.id);
       st.evals = r.evals; st.ses = r.sessions; st.adm = null; st.draft = null; st.editing = false; st.dirty = false;
+      dropPhotos(p.id);   // รูปปัญหาของโครงการถูกล้างไปพร้อมผลประเมิน
       toast(`ล้างผลการประเมินแล้ว ${r.cleared} รายการ`);
       render(false);
     } catch(err) {
@@ -1820,7 +1832,7 @@ async function clearMine(){
   const btn = $("clearMine"); if (btn) btn.disabled = true;
   try {
     const r = await gs("clearMyEval", st.me.code, p.id);
-    st.evals = r.evals; st.ses = r.sessions; dropLocal(p.id); st.draft = null; st.editing = false; st.dirty = false; delete st.photos[p.id];
+    st.evals = r.evals; st.ses = r.sessions; dropLocal(p.id); st.draft = null; st.editing = false; st.dirty = false; dropPhotos(p.id);
     toast("ล้างผลของท่านแล้ว เริ่มประเมินใหม่ได้เลย");
     render(false);
   } catch(err) {
@@ -2405,6 +2417,7 @@ async function refresh(){
   try {
     const r = await gs("getState", st.me.code);
     const changed = JSON.stringify(r.evals) !== JSON.stringify(st.evals) || JSON.stringify(r.sessions) !== JSON.stringify(st.ses);
+    if (changed) photosAfterEvals(st.evals, r.evals);
     st.evals = r.evals; st.ses = r.sessions;
     setLive(true, "อัปเดต " + new Date().toLocaleTimeString("th-TH", {hour: "2-digit", minute: "2-digit"}));
     if (changed) softRender();
