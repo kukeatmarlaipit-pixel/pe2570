@@ -1085,6 +1085,40 @@ h2.sec.ctitle{font-size:1.1rem;margin:16px 2px 10px}
 :root[data-theme="dark"] .thbtn .moon{display:none}
 :root[data-theme="dark"] .thbtn .sun{display:block}
 .appbar .ttl b{font-size:.95rem}
+/* ================= v24 ================= */
+/* ความยุ่งยากซับซ้อน 4 ด้าน */
+.cx4 .cxbig{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0 12px;margin:8px 0 6px;border-bottom:1px solid var(--line)}
+.cx4 .cxbig .cxlbl{font-size:.8rem;color:var(--muted);font-weight:500;text-align:center}
+.cx4 .cxbig.done .cxlbl{color:var(--ink);font-size:.9rem}
+.cx4 .cxbig.done .cxlbl b{font:600 1.15rem Roboto,"Noto Sans Thai",sans-serif}
+.cxp{display:flex;flex-direction:column;gap:2px;padding:6px 0}
+.cxp .pl{font-size:.8rem;font-weight:500;line-height:1.4}
+.srow2{display:flex;gap:4px}
+.sst{flex:none;width:38px;height:38px;padding:4px;border:0;background:transparent;border-radius:10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sst svg{width:100%;height:100%;fill:#FFFFFF;stroke:#A9B4C2;stroke-width:1.4;stroke-linejoin:round;transition:fill .15s,stroke .15s,transform .15s}
+.sst.on svg{fill:var(--sign);stroke:var(--sign)}
+.sst:active svg{transform:scale(.88)}
+.sst:focus-visible{outline:3px solid var(--sign);outline-offset:1px}
+.cxhint{margin-top:6px;font-size:.76rem;color:var(--warn);font-weight:600}
+.cxlist{list-style:none;margin:6px 0 0;padding:0;font-size:.8rem}
+.cxlist li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dashed var(--line)}
+.cxlist li:last-child{border-bottom:0}
+.cxlist b{font-family:Roboto,"Noto Sans Thai",sans-serif;white-space:nowrap}
+.cxlist small{color:var(--muted);font-weight:400}
+/* ซ่อนผลก่อนปิด */
+.avgcard.locked{background:var(--surface-2)}
+.avgcard .lk{display:flex;gap:8px;align-items:flex-start;margin-top:6px;font-size:.8rem;color:var(--ink);line-height:1.5}
+.avgcard .lk svg{flex:none;margin-top:2px;color:var(--sign)}
+.score.lock b{font-size:1.1rem}
+.score.lock span{font-size:.62rem;white-space:nowrap}
+/* SD / CV */
+.avgcard .sdl{font-size:.7rem;color:var(--muted);margin-top:4px;line-height:1.5}
+.sstat{font-size:.7rem;color:var(--muted);padding:0 12px 8px 14px;margin-top:-4px}
+.bar .eng.sdl{margin-top:1px}
+.paper .rstat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.paper .rstat span{background:#F1F4F9;border-radius:6px;padding:5px 6px;text-align:center}
+.paper .rstat small{display:block;font-size:10px;color:#566475;line-height:1.25}
+.paper .rstat b{font-size:15px;color:#14202C}
 </style>
 </head>
 <body>
@@ -1126,7 +1160,7 @@ h2.sec.ctitle{font-size:1.1rem;margin:16px 2px 10px}
 <script>
 /* ===================== สถานะ ===================== */
 const POLL_MS = 15000;
-const APP_VER = 23;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
+const APP_VER = 25;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = n => (n == null || isNaN(n)) ? "–" : (Math.round(n * 100) / 100).toLocaleString("th-TH", {maximumFractionDigits: 2});
@@ -1198,25 +1232,41 @@ function evalBlock(p){
   return s.status === "open" ? "" : (s.status === "closed" ? "โครงการนี้ปิดการประเมินแล้ว" : "โครงการนี้ยังไม่เปิดให้ประเมิน");
 }
 const canSee = () => !!(st.me && st.me.seeNames);
-const OUTLIER = 15;   // คะแนนรวมห่างจากค่ากลาง (มัธยฐาน) ของโครงการตั้งแต่เท่านี้ขึ้นไป ขึ้นเตือนให้ผู้ดูแลทวน
+const OUTLIER = 10;   // คะแนนรวมห่างจากค่ากลาง (มัธยฐาน) ของโครงการตั้งแต่เท่านี้ขึ้นไป ขึ้นเตือนให้ผู้ดูแลทวน
 const tripProjs = no => projs().filter(p => p.trip === no);
-const evalsFor = pid => st.evals.filter(e => e.projectId === pid);
-const scored = pid => evalsFor(pid).filter(e => e.scorer && e.scores && e.total != null);
+// ผลของกรรมการท่านอื่นที่ซ่อนไว้ (hidden) มาจากเซิร์ฟเวอร์เป็นเพียง "ประเมินแล้ว" ไม่มีคะแนน — ไม่นำมาแสดง ใช้นับจำนวนเท่านั้น
+const evalsFor = pid => st.evals.filter(e => e.projectId === pid && !e.hidden);
+// กรรมการที่ไม่เห็นผลก่อนปิด (ค่าเริ่มต้น 0007–0022) เห็นคะแนน/ความเห็นของท่านอื่นเมื่อผู้ดูแลระบบปิดการประเมินโครงการแล้ว
+const vis = pid => !st.me || ses(pid).status === "closed" || (st.me.early !== false && !st.evals.some(e => e.projectId === pid && e.hidden));
+const scored = pid => vis(pid) ? evalsFor(pid).filter(e => e.scorer && e.scores && e.total != null) : [];
+const doneN = pid => st.evals.filter(e => e.projectId === pid && e.scorer && (e.hidden || (e.scores && e.total != null))).length;
+// ค่าทางสถิติของคะแนนรวม: SD แบบตัวอย่าง (n−1) และ CV = SD ÷ ค่าเฉลี่ย × 100
+function statsOf(pid){
+  const t = scored(pid).map(e => e.total), n = t.length; if (!n) return null;
+  const mean = t.reduce((a, b) => a + b, 0) / n, sd = n > 1 ? Math.sqrt(t.reduce((a, x) => a + (x - mean) ** 2, 0) / (n - 1)) : null;
+  return {n, mean, sd, cv: sd != null && mean ? sd / mean * 100 : null, min: Math.min(...t), max: Math.max(...t)};
+}
+const sdTxt = s => !s ? "" : s.sd == null ? "SD – · CV – (ผู้ประเมิน 1 ท่าน)" : `SD ${s.sd.toFixed(2)} · CV ${s.cv.toFixed(1)}%`;
+const mmTxt = s => !s ? "" : s.min === s.max ? `คะแนน ${s.min}` : `ต่ำสุด ${s.min} · สูงสุด ${s.max}`;
+const LOCK_MSG = "คะแนนและความเห็นของกรรมการท่านอื่นจะแสดงเมื่อผู้ดูแลระบบปิดการประเมินโครงการนี้";
 const myEval = pid => st.me ? st.evals.find(e => e.projectId === pid && e.evaluator === st.me.name) : null;
 // กรรมการที่อยู่ในรายชื่อแต่ยังไม่ลงคะแนน (names = null ถ้าผู้ดูไม่มีสิทธิ์เห็นชื่อ)
 function remainingOf(pid){
   const s = ses(pid); if (!s.count) return null;
   const sc = scored(pid);
-  if (s.members) { const done = sc.map(e => e.evaluator), names = s.members.filter(n => !done.includes(n)); return {n: names.length, names, total: s.count}; }
-  return {n: s.count - Math.min(sc.length, s.count), names: null, total: s.count};
+  if (s.members && vis(pid)) { const done = sc.map(e => e.evaluator), names = s.members.filter(n => !done.includes(n)); return {n: names.length, names, total: s.count}; }
+  return {n: s.count - Math.min(doneN(pid), s.count), names: null, total: s.count};
 }
 // คะแนนที่ห่างจากค่ากลางของโครงการมาก (ต้องมีผู้ลงคะแนนอย่างน้อย 3 ท่าน)
 function outliersOf(pid){
   const sc = scored(pid); if (sc.length < 3) return {median: null, list: []};
   const t = sc.map(e => e.total).sort((a, b) => a - b), m = t.length;
   const median = m % 2 ? t[(m - 1) / 2] : (t[m / 2 - 1] + t[m / 2]) / 2;
-  return {median, list: sc.filter(e => Math.abs(e.total - median) >= OUTLIER).map(e => ({e, d: e.total - median}))};
+  return {median, list: sc.filter(e => Math.abs(e.total - median) > OUTLIER).map(e => ({e, d: e.total - median}))};
 }
+const CX_PARTS_DEF = ["ด้านพื้นที่และภูมิประเทศ", "ด้านโครงสร้างและงานก่อสร้าง", "ด้านการจัดการจราจรระหว่างก่อสร้าง", "ด้านการจัดการปัญหากับชุมชน ประชาชน"];
+const CXP = () => (st.B && Array.isArray(st.B.cxParts) && st.B.cxParts.length === 4) ? st.B.cxParts : CX_PARTS_DEF;
+const cxThOf = v => CX_TH[Math.max(1, Math.min(5, Math.round(v || 1)))];
 const CX_TH = ["", "ไม่ซับซ้อน", "ซับซ้อนน้อย", "ซับซ้อนปานกลาง", "ซับซ้อนมาก", "ซับซ้อนมากที่สุด"];
 const STAR_D = "M12 2.3l2.95 6.3 6.9.75-5.15 4.68 1.45 6.8L12 17.4l-6.15 3.43 1.45-6.8L2.15 9.35l6.9-.75z";
 let starSeq = 0;
@@ -1270,7 +1320,7 @@ const DKEY = pid => `draft:${st.me.code}:${pid}`;
 function saveLocal(){
   if (!st.draft || !st.me) return;
   const d = st.draft;
-  const base = {pid: d.pid, scores: d.scores, complexity: d.complexity, pros: d.pros, prosOther: d.prosOther, cons: d.cons,
+  const base = {pid: d.pid, scores: d.scores, complexity: d.complexity, cxParts: d.cxParts, pros: d.pros, prosOther: d.prosOther, cons: d.cons,
     consOther: d.consOther, problems: d.problems, step: st.step, at: Date.now()};
   try { store.set(DKEY(d.pid), JSON.stringify({...base, photos: d.photos || null}), true); }
   catch(e) {   // พื้นที่ในเครื่องไม่พอเก็บรูป: เก็บส่วนอื่นไว้ก่อน รูปใหม่ต้องเลือกอีกครั้งถ้าแอปถูกปิด
@@ -1427,7 +1477,7 @@ async function doLogin(ini, code, silent){
 async function finishLogin(r){
   let s = r.state;
   if (!s) s = await gs("getState", r.cred);   // เซิร์ฟเวอร์รุ่นก่อนหน้า: ขอผลประเมินแยกอีกครั้ง
-  st.me = {name: r.name, scorer: r.scorer, seeNames: !!r.seeNames, admin: !!r.admin, code: r.cred}; st.C = r.committee || [];
+  st.me = {name: r.name, scorer: r.scorer, seeNames: !!r.seeNames, admin: !!r.admin, early: r.early !== false, code: r.cred}; st.C = r.committee || [];
   st.evals = s.evals; st.ses = s.sessions;
   store.set("cred", r.cred);
   setLive(true, "อัปเดต " + new Date().toLocaleTimeString("th-TH", {hour: "2-digit", minute: "2-digit"}));
@@ -1501,7 +1551,7 @@ function renderHome(v){
 function tripCard(t){
   const P = tripProjs(t.no);
   const mine = P.filter(p => myEval(p.id)).length;
-  const done = P.reduce((a, p) => a + Math.min(scored(p.id).length, denom(p.id)), 0);
+  const done = P.reduce((a, p) => a + Math.min(doneN(p.id), denom(p.id)), 0);
   const tot = P.reduce((a, p) => a + denom(p.id), 0);
   const pct = tot ? Math.round(done / tot * 100) : 0;
   return `<button class="card trip${t.open ? "" : " shut"}" data-trip="${t.no}"><div class="tbody">
@@ -1548,7 +1598,7 @@ function renderTrip(v){
     </div>
     <div class="sechead"><h2 class="sec">โครงการตามลำดับการตรวจ</h2><span>แตะเพื่อเปิดโครงการ</span></div>
     ${P.length ? P.map(p => {
-      const me = myEval(p.id), n = scored(p.id).length, a = avgTotal(p.id);
+      const me = myEval(p.id), n = doneN(p.id), a = avgTotal(p.id);
       return `<button class="card proj" data-pid="${esc(p.id)}">
         ${idCol(p)}
         <div class="pbody"><div class="pname">${esc(p.name)}</div>
@@ -1655,7 +1705,8 @@ function startDraft(p, fresh){
     const arr = (a, n) => { const x = Array.isArray(a) ? a.map(String) : []; while (x.length < n) x.push(""); return x.slice(0, n); };
     const me0 = myEval(p.id);
     st.draft = {pid: p.id, scores: ld.scores && typeof ld.scores === "object" ? {...ld.scores} : {},
-      complexity: ld.complexity >= 1 && ld.complexity <= 5 ? Math.round(ld.complexity) : (me0 && me0.complexity) || 1,
+      complexity: ld.complexity >= 1 && ld.complexity <= 5 ? ld.complexity : (me0 && me0.complexity) || 1,
+      cxParts: Array.isArray(ld.cxParts) && ld.cxParts.length === 4 ? ld.cxParts.map(v => v >= 1 && v <= 5 ? Math.round(v) : 0) : (me0 && Array.isArray(me0.cxParts) ? [...me0.cxParts] : [0, 0, 0, 0]),
       pros: Array.isArray(ld.pros) ? [...ld.pros] : [], prosOther: arr(ld.prosOther, 2),
       cons: Array.isArray(ld.cons) ? [...ld.cons] : [], consOther: arr(ld.consOther, 2), problems: arr(ld.problems, 3)};
     st.photoLost = false;
@@ -1679,7 +1730,8 @@ function startDraft(p, fresh){
   st.draft = {
     pid: p.id,
     scores: e && e.scores ? {...e.scores} : {},
-    complexity: (e && e.complexity) || 1,   // เริ่มต้น 1 ดาว
+    complexity: (e && e.complexity) || 1,   // เริ่มต้น 1 ดาว (แอปที่ยังใช้ดาวชุดเดียว)
+    cxParts: e && Array.isArray(e.cxParts) && e.cxParts.length === 4 ? [...e.cxParts] : [0, 0, 0, 0],   // 4 ด้าน: 0 = ยังไม่ให้
     pros: e ? [...e.pros] : [], prosOther: e ? [...e.prosOther] : ["", ""],
     cons: e ? [...e.cons] : [], consOther: e ? [...e.consOther] : ["", ""],
     problems: e ? [...e.problems, "", "", ""].slice(0, 3) : ["", "", ""]
@@ -1704,7 +1756,32 @@ const photoOk = () => !st.draft.photos ? false : st.draft.photos.every(x => x.mo
 const draftTotal = () => st.B.criteria.reduce((a, c) => a + (st.draft.scores[c.key] || 0), 0);
 const hasProblem = () => st.draft.problems.some(x => x.trim());
 
+// ความยุ่งยากซับซ้อน 4 ด้าน: ดาวเล็กด้านละ 1–5 (ขาว → น้ำเงินเมื่อเลือก) ครบ 4 ด้านแล้วดาวใหญ่สีเหลืองแสดงค่าเฉลี่ย
+const cxDone = () => !hasFeat("cx4") || !st.me.scorer || (Array.isArray(st.draft.cxParts) && st.draft.cxParts.every(v => v >= 1 && v <= 5));
+const cxAvgDraft = () => st.draft.cxParts.reduce((a, b) => a + b, 0) / st.draft.cxParts.length;
+function cxBig(){
+  const done = st.draft.cxParts.every(v => v >= 1), a = done ? cxAvgDraft() : 0;
+  return `${starsSvg(a, 38)}<div class="cxlbl" aria-live="polite">${done ? `<b>${fmt(a)}</b> <small>/ 5</small> · ${cxThOf(a)}` : `ให้ดาวครบ 4 ด้าน แล้วจะแสดงค่าเฉลี่ยที่นี่`}</div>`;
+}
+function cxInput4(){
+  const P = st.draft.cxParts, done = cxDone();
+  return `<div class="cxin cx4"><div class="r1"><span class="lbl">ความยุ่งยากซับซ้อนของโครงการ</span><small>ไม่นำไปรวมในคะแนน 100</small></div>
+    <div class="cxbig${done ? " done" : ""}" id="cxbig">${cxBig()}</div>
+    ${CXP().map((lb, i) => `<div class="cxp"><span class="pl" id="cxp${i}">${i + 1}. ความซับซ้อน${esc(lb)}</span>
+      <div class="srow2" role="radiogroup" aria-labelledby="cxp${i}">${[1, 2, 3, 4, 5].map(k => `<button type="button" class="sst${k <= P[i] ? " on" : ""}" data-cxp="${i}" data-v="${k}" role="radio" aria-checked="${k === P[i]}" aria-label="${k} ดาว"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_D}"/></svg></button>`).join("")}</div></div>`).join("")}
+    <div class="cxhint" id="cxhint"${done ? " hidden" : ""}>ให้ดาวครบทั้ง 4 ด้านก่อน จึงกด "ถัดไป" ได้</div></div>`;
+}
+function setCxPart(i, v){
+  st.draft.cxParts[i] = Math.max(1, Math.min(5, v));
+  if (cxDone()) st.draft.complexity = cxAvgDraft();
+  st.dirty = true; saveLocal();
+  document.querySelectorAll(`.sst[data-cxp="${i}"]`).forEach(b => { const k = +b.dataset.v; b.classList.toggle("on", k <= st.draft.cxParts[i]); b.setAttribute("aria-checked", String(k === st.draft.cxParts[i])); });
+  const big = $("cxbig"); if (big) { big.innerHTML = cxBig(); big.classList.toggle("done", cxDone()); }
+  const h = $("cxhint"); if (h) h.hidden = cxDone();
+  const nb = $("next"); if (nb && proj(st.pid).type) nb.disabled = !cxDone();
+}
 function cxInput(){
+  if (hasFeat("cx4")) return cxInput4();
   const v = st.draft.complexity || 1;
   return `<div class="cxin"><div class="r1"><span class="lbl" id="cxT">ระดับความยุ่งยาก / ซับซ้อนของโครงการ</span><small>ไม่นำไปรวมในคะแนน 100</small></div>
     <div class="starrow" role="radiogroup" aria-labelledby="cxT">${[1, 2, 3, 4, 5].map(i => `<button type="button" class="star${i <= v ? " on" : ""}" data-cx="${i}" role="radio" aria-checked="${i === v}" aria-label="${i} ดาว ${CX_TH[i]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_D}"/></svg></button>`).join("")}</div>
@@ -1773,7 +1850,9 @@ function renderWizard(){
       ${st.me.scorer ? `<section class="rvb"><div class="rvh"><b>คะแนน</b>${eb("score")}</div>
         <dl>${st.B.criteria.map(c => `<dt>${esc(c.label)}</dt><dd>${st.draft.scores[c.key] || 0} / ${mx[c.key] ?? "–"}</dd>`).join("")}</dl>
         <div class="totalbar"><span>คะแนนรวม</span><span><b>${draftTotal()}</b> <small>/ 100</small></span></div>
-        ${hasFeat("complexity") ? `<h4>ระดับความยุ่งยาก / ซับซ้อน</h4><div>${cxLine(st.draft.complexity || 1, 20)} <span class="muted" style="font-size:.9rem">${CX_TH[st.draft.complexity || 1]}</span></div>` : ""}</section>` : ""}
+        ${hasFeat("cx4") ? `<h4>ความยุ่งยากซับซ้อนของโครงการ</h4><div class="cxm">${cxDone() ? `${starsSvg(cxAvgDraft(), 20)}<b>${fmt(cxAvgDraft())}</b> <span class="muted" style="font-size:.9rem;font-weight:400">/ 5 · ${cxThOf(cxAvgDraft())}</span>` : `<span style="color:var(--bad)">ยังให้ดาวไม่ครบ 4 ด้าน</span>`}</div>
+          <ul class="cxlist">${CXP().map((lb, i) => `<li><span>${esc(lb)}</span><b>${st.draft.cxParts[i] || "–"}<small> / 5</small></b></li>`).join("")}</ul>`
+          : hasFeat("complexity") ? `<h4>ระดับความยุ่งยาก / ซับซ้อน</h4><div>${cxLine(st.draft.complexity || 1, 20)} <span class="muted" style="font-size:.9rem">${cxThOf(st.draft.complexity)}</span></div>` : ""}</section>` : ""}
       <section class="rvb"><div class="rvh"><b>ข้อดี ${nP} ข้อ · ข้อด้อย ${nC} ข้อ</b>${eb("pc")}</div>
         <h4>ข้อดี</h4>${list(st.draft.pros, st.draft.prosOther)}
         <h4>ข้อด้อย</h4>${list(st.draft.cons, st.draft.consOther)}</section>
@@ -1785,7 +1864,7 @@ function renderWizard(){
     </div>`;
   }
   const last = st.step === steps.length - 1;
-  const nextDisabled = (cur === "score" && !type) || (cur === "prob" && !hasProblem()) || (cur === "photo" && ((st.draft.photos ? !photoOk() : st.photos[st.pid] !== "error") || st.photoBusy));
+  const nextDisabled = (cur === "score" && (!type || !cxDone())) || (cur === "prob" && !hasProblem()) || (cur === "photo" && ((st.draft.photos ? !photoOk() : st.photos[st.pid] !== "error") || st.photoBusy));
   $("mine").innerHTML = `<section class="card wiz form" data-type="${type || ""}">
     ${st.restored ? `<div class="banner restore"><span>กู้คืนข้อมูลที่กรอกค้างไว้ (เก็บในเครื่องเมื่อ ${hhmm(st.restored)}) <b>ยังไม่ได้ส่งเข้าระบบ</b></span>
       <button class="linkbtn" id="discardLocal">เริ่มกรอกใหม่</button></div>` : ""}
@@ -1823,7 +1902,8 @@ function bindMine(){
   });
   m.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.cx) setCx(+b.dataset.cx);
+    if (b.dataset.cxp != null) setCxPart(+b.dataset.cxp, +b.dataset.v);
+    else if (b.dataset.cx) setCx(+b.dataset.cx);
     else if (b.classList.contains("step-btn")) setScore(b.dataset.k, (st.draft.scores[b.dataset.k] || 0) + (+b.dataset.d));
     else if (b.dataset.pc) {
       const arr = b.dataset.pc === "pro" ? st.draft.pros : st.draft.cons, v = b.dataset.v, i = arr.indexOf(v);
@@ -1928,7 +2008,8 @@ function renderGallery(){
   el.innerHTML = head + (list.length ? `<div class="pgrid">${list.map((x, k) => `<button class="pcard" data-pv="${k}">
       <img src="${imgSrc(x.thumb)}" alt="${esc(x.caption)}" loading="lazy"><div class="cap">${esc(x.caption)}</div>
       <div class="by">${esc(x.evaluator)}${x.mine ? " (ท่าน)" : ""}${x.at ? " · " + new Date(x.at).toLocaleDateString("th-TH", {day: "numeric", month: "short"}) : ""}</div></button>`).join("")}</div>`
-    : `<p class="muted" style="margin:8px 0 0">ยังไม่มีรูปปัญหาในโครงการนี้</p>`);
+    : `<p class="muted" style="margin:8px 0 0">ยังไม่มีรูปปัญหาในโครงการนี้</p>`)
+    + (vis(st.pid) ? "" : `<p class="muted" style="margin:8px 0 0;font-size:.8rem">แสดงเฉพาะรูปของท่าน · รูปของกรรมการท่านอื่นจะแสดงเมื่อปิดการประเมิน</p>`);
 }
 const fullCache = new Map();
 async function viewPhoto(x){
@@ -1967,7 +2048,8 @@ function mineSummary(p, canEdit){
   return `<section class="card wiz">
     <div class="mine-head"><h3 style="margin:0">ผลการประเมินของท่าน</h3>${canEdit ? `<span style="display:flex;gap:8px"><button class="linkbtn" id="editMine">แก้ไข</button><button class="linkbtn" id="clearMine" style="color:var(--bad);border-color:var(--bad)">ล้างผล</button></span>` : ""}</div>
     ${e.total != null ? `<div class="totalbar"><span>คะแนนรวม</span><span><b>${e.total}</b> <small>/ 100</small></span></div>` : ""}
-    ${e.complexity ? `<div style="margin-top:10px;font-size:.92rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b>ระดับความยุ่งยาก</b>${cxLine(e.complexity, 18)}<span class="muted">${CX_TH[e.complexity]}</span></div>` : ""}
+    ${e.complexity ? `<div style="margin-top:10px;font-size:.92rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b>ความยุ่งยากซับซ้อน</b><span class="cxm">${starsSvg(e.complexity, 18)}<b>${fmt(e.complexity)}</b></span><span class="muted">${cxThOf(e.complexity)}</span></div>
+      ${Array.isArray(e.cxParts) ? `<ul class="cxlist">${CXP().map((lb, i) => `<li><span>${esc(lb)}</span><b>${e.cxParts[i]}<small> / 5</small></b></li>`).join("")}</ul>` : ""}` : ""}
     ${items.length ? `<div style="margin-top:12px;display:flex;flex-direction:column;gap:6px">${items.map(([c, x]) =>
       `<div style="font-size:.92rem;display:flex;gap:8px"><span style="color:var(--${c});font-weight:700">${c === "ok" ? "+" : "−"}</span><span>${esc(x)}</span></div>`).join("")}</div>` : ""}
     <div style="margin-top:12px;font-size:.92rem"><b>ปัญหาที่พบ</b><ol style="margin:4px 0 0;padding-left:20px">${e.problems.filter(Boolean).map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>
@@ -1980,20 +2062,26 @@ function mineSummary(p, canEdit){
 }
 function renderOthers(){
   const el = $("others"); if (!el) return;
-  const p = proj(st.pid), all = evalsFor(p.id).sort((a, b) => order(a.evaluator) - order(b.evaluator));
+  const p = proj(st.pid);
+  if (!vis(p.id)) {
+    el.innerHTML = `<div class="avgcard locked"><div class="l"><div class="lb">ประเมินแล้ว ${doneN(p.id)} จาก ${denom(p.id)} ท่าน</div>
+      <div class="lk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span>${LOCK_MSG}</span></div></div></div>`;
+    return;
+  }
+  const all = evalsFor(p.id).sort((a, b) => order(a.evaluator) - order(b.evaluator));
   const sc = all.filter(e => e.scorer && e.total != null);
-  const cxOn = hasFeat("complexity"), cxA = avgCx(p.id);
+  const cxOn = hasFeat("complexity"), cxA = avgCx(p.id), sx = statsOf(p.id);
   const dShort = t => { const d = new Date(t); return isNaN(d) ? "" : d.toLocaleDateString("th-TH", {day: "numeric", month: "short"}) + " " + hhmm(t); };
-  let h = `<div class="avgcard"><div class="l"><div class="lb">คะแนนเฉลี่ย · ${sc.length} จาก ${denom(p.id)} ท่าน</div><div class="big num">${sc.length ? fmt(avgTotal(p.id)) : "–"}</div></div>
+  let h = `<div class="avgcard"><div class="l"><div class="lb">คะแนนเฉลี่ย · ${sc.length} จาก ${denom(p.id)} ท่าน</div><div class="big num">${sc.length ? fmt(avgTotal(p.id)) : "–"}</div>${sx ? `<div class="sdl">${sdTxt(sx)}<br>${mmTxt(sx)}</div>` : ""}</div>
     ${cxOn && cxA != null ? `<div class="r">${starsSvg(cxA, 18)}<div class="lb">ความยุ่งยาก ${f1(cxA)} <span class="cxstar">★</span></div></div>` : ""}</div>
     <div class="ohead"><h3>คะแนนรายกรรมการ</h3>${sc.length ? `<span class="repbtn">${repBtn(p.id)}</span>` : ""}</div>`;
   if (!all.length) { el.innerHTML = h + `<p class="muted" style="margin:0 2px">ยังไม่มีผู้ประเมินโครงการนี้</p>`; return; }
   if (sc.length) {
     const mx = p.type ? maxOf(p.type) : {};
     const od = st.me.admin ? outliersOf(p.id) : {list: []}, odd = new Map(od.list.map(x => [x.e, x.d]));
-    if (od.list.length) h += `<div class="banner">⚠ มีคะแนนที่ห่างจากค่ากลางของโครงการ (${fmt(od.median)}) ตั้งแต่ ${OUTLIER} คะแนนขึ้นไป ${od.list.length} ท่าน ควรทวนกับกรรมการก่อนปิดการประเมิน (เผื่อกดผิด)</div>`;
+    if (od.list.length) h += `<div class="banner">⚠ มีคะแนนที่ห่างจากค่ากลางของโครงการ (${fmt(od.median)}) เกิน ${OUTLIER} คะแนน ${od.list.length} ท่าน ควรทวนกับกรรมการก่อนปิดการประเมิน (เผื่อกดผิด)</div>`;
     h += `<div class="elist">${sc.map(e => { const me = !!(st.me && e.evaluator === st.me.name);
-      const sub = [cxOn && e.complexity ? `ความยุ่งยาก ${e.complexity} <span class="cxstar">★</span>` : "", e.at ? dShort(e.at) : ""].filter(Boolean).join(" · ");
+      const sub = [cxOn && e.complexity ? `ความยุ่งยาก ${fmt(e.complexity)} <span class="cxstar">★</span>` : "", e.at ? dShort(e.at) : ""].filter(Boolean).join(" · ");
       return `<div class="erow${me ? " me" : ""}${odd.has(e) ? " odd" : ""}">${avatarHtml(e.evaluator)}
         <div class="t"><div class="n">${esc(e.evaluator)}${me ? " (ท่าน)" : ""}</div>${sub ? `<div class="s">${sub}</div>` : ""}${odd.has(e) ? `<span class="oflag">⚠ ${odd.get(e) > 0 ? "สูง" : "ต่ำ"}กว่าค่ากลาง ${fmt(Math.abs(odd.get(e)))} คะแนน</span>` : ""}</div>
         <b class="num">${e.total}</b></div>`; }).join("")}</div>
@@ -2089,6 +2177,7 @@ function reportHtml(p){
       <div><div style="display:flex;gap:16px;align-items:center"><span class="big">${fmt(avg)}</span>
         <div><span class="chip" style="background:${bd[1]};color:${bd[2]}">ช่วงคะแนน ${bd[3]}</span>
         <div style="font-size:13px;color:#566475;margin-top:4px">คะแนนเฉลี่ยจากกรรมการ ${sc.length} ท่าน${rank ? `<br>อันดับ ${rank} จาก ${ranked.length} โครงการในทริป` : ""}</div></div></div>
+        ${(() => { const sx = statsOf(p.id); return sx ? `<div class="rstat"><span><small>ส่วนเบี่ยงเบนมาตรฐาน (SD)</small><b>${sx.sd == null ? "–" : sx.sd.toFixed(2)}</b></span><span><small>สัมประสิทธิ์การแปรผัน (CV)</small><b>${sx.cv == null ? "–" : sx.cv.toFixed(1) + "%"}</b></span><span><small>คะแนนต่ำสุด</small><b>${sx.min}</b></span><span><small>คะแนนสูงสุด</small><b>${sx.max}</b></span></div>` : ""; })()}
         ${d.cx != null ? `<div class="cxr"><span>ระดับความยุ่งยาก/ซับซ้อน</span><span style="white-space:nowrap">${cxLine(d.cx, 18)} <span style="color:#566475">/ 5</span></span><small>${CX_TH[Math.round(d.cx)]} · เฉลี่ยจากกรรมการ ${sc.filter(e => e.complexity).length} ท่าน · ไม่รวมในคะแนน 100</small></div>` : ""}
         <h4 style="margin-top:14px">คะแนนเฉลี่ยรายด้าน</h4><div class="bars">${crit.map(x => `<div class="b"><span>${esc(shortLabel(x.c))}</span><span class="t"><i style="width:${x.m ? Math.min(100, x.v / x.m * 100) : 0}%"></i></span><span class="v">${fmt(x.v)}/${x.m ?? "–"}</span></div>`).join("")}</div></div>
       <div><h4>เทียบค่าเฉลี่ยทริป</h4>${radarSvg(d.mine, d.avg, {print: true, w: 360, h: 250, pad: 52, fs: 12})}
@@ -2209,7 +2298,7 @@ function presDraw(full){
   $("prT").textContent = `ทริป ${PR.trip}${t && t.name ? " " + t.name : ""} · สรุปผลสด`;
   const T = presTrips();
   $("prTrips").innerHTML = T.length > 1 ? T.map(x => `<button class="tbtn" data-pt="${x.no}" aria-pressed="${x.no === PR.trip}">ทริป ${x.no}</button>`).join("") : "";
-  const cur = P.map(p => { const s = ses(p.id), dn = s.count ? Math.min(scored(p.id).length, s.count) : scored(p.id).length; return {p, s, dn, den: s.count || 0, a: avgTotal(p.id)}; });
+  const cur = P.map(p => { const s = ses(p.id), dn = s.count ? Math.min(doneN(p.id), s.count) : doneN(p.id); return {p, s, dn, den: s.count || 0, a: avgTotal(p.id)}; });
   if (full || !$("prTiles").children.length || $("prTiles").children.length !== P.length) {
     $("prTiles").innerHTML = cur.map((x, i) => `<div class="tile" id="prt${i}"><svg class="ring" viewBox="0 0 86 86"><circle class="bgc" cx="43" cy="43" r="${RR}"/><circle class="fg" cx="43" cy="43" r="${RR}" stroke-dasharray="${RC.toFixed(1)}" stroke-dashoffset="${RC.toFixed(1)}" transform="rotate(-90 43 43)"/><text x="43" y="43"></text></svg>
       <div><h3>${esc(x.p.id)} ${esc(x.p.name)}</h3><div class="av"><span data-v="0">–</span> <small>คะแนนเฉลี่ย</small></div><div class="st"></div></div></div>`).join("");
@@ -2342,10 +2431,10 @@ async function admClick(e){
     const r = remainingOf(p.id) || {n: 0, names: null, total: 0}, od = outliersOf(p.id);
     let msg = r.n ? `ยังไม่ลงคะแนน ${r.n} จาก ${r.total} ท่าน${r.names ? ":\n" + r.names.map(n => "• " + n).join("\n") : ""}`
                   : `กรรมการลงคะแนนครบ ${r.total}/${r.total} ท่านแล้ว`;
-    if (od.list.length) msg += `\n\n⚠ คะแนนห่างจากค่ากลาง (${fmt(od.median)}) ตั้งแต่ ${OUTLIER} คะแนน:\n` + od.list.map(x => `• ${x.e.evaluator} ${x.e.total} คะแนน`).join("\n");
+    if (od.list.length) msg += `\n\n⚠ มีกรรมการให้คะแนนห่างจากค่ากลาง (${fmt(od.median)}) เกิน ${OUTLIER} คะแนน ${od.list.length} ท่าน:\n` + od.list.map(x => `• ${x.e.evaluator} ${x.e.total} คะแนน (${x.d > 0 ? "สูง" : "ต่ำ"}กว่าค่ากลาง ${fmt(Math.abs(x.d))})`).join("\n") + "\nควรทวนกับกรรมการก่อนปิด (เผื่อกดผิด)";
     msg += "\n\nปิดแล้วกรรมการจะบันทึก แก้ไข หรือล้างผลในโครงการนี้ไม่ได้อีก จนกว่าผู้ดูแลจะเปิดใหม่";
     if (!fresh) msg += "\n(เชื่อมต่อไม่ได้ ข้อมูลนี้อาจไม่ใช่ล่าสุด)";
-    if (!(await ask(msg, {title: `ปิดการประเมินโครงการ ${p.id}?`, ok: r.n ? "ปิดทั้งที่ยังไม่ครบ" : "ปิดการประเมิน", danger: true}))) return;
+    if (!(await ask(msg, {title: `ปิดการประเมินโครงการ ${p.id}?`, ok: od.list.length ? "ปิดทั้งที่มีคะแนนห่างค่ากลาง" : r.n ? "ปิดทั้งที่ยังไม่ครบ" : "ปิดการประเมิน", danger: true}))) return;
   }
   A.busy = true; renderAdmin(false);
   // เรียงชื่อตามลำดับในชีต
@@ -2384,7 +2473,10 @@ async function save(){
   st.saving = true; renderWizard();
   const payload = {projectId: p.id, scores: st.draft.scores, pros: st.draft.pros, prosOther: st.draft.prosOther,
     cons: st.draft.cons, consOther: st.draft.consOther, problems: st.draft.problems};
-  if (st.me.scorer && hasFeat("complexity")) payload.complexity = st.draft.complexity || 1;
+  if (st.me.scorer && hasFeat("cx4")) {
+    if (!cxDone()) { toast("กรุณาให้ดาวความยุ่งยากซับซ้อนให้ครบทั้ง 4 ด้าน"); st.step = 0; renderWizard(); return; }
+    payload.cxParts = [...st.draft.cxParts]; payload.complexity = cxAvgDraft();
+  } else if (st.me.scorer && hasFeat("complexity")) payload.complexity = Math.round(st.draft.complexity || 1);
   if (st.me.scorer && st.draft.photos) payload.photos = st.draft.photos.map(x =>
     x.mode === "new" ? {mode: "new", data: x.data, thumb: x.thumb, caption: x.caption.trim()}
     : x.mode === "keep" ? {mode: "keep", fileId: x.fileId, caption: x.caption.trim()} : {mode: "none"});
@@ -2421,13 +2513,14 @@ function renderSummary(v){
   v.innerHTML = `<div class="toolbar"><h2 class="sec">สรุปรายโครงการ</h2>
       <button class="smallbtn" id="xlsx">${ICON.dl} Excel</button></div>
     ${tripFilter(st.sumTrip, "st")}
-    ${P.length ? P.map(p => { const n = scored(p.id).length, a = avgTotal(p.id);
+    ${P.length ? P.map(p => { const n = doneN(p.id), k = scored(p.id).length, a = avgTotal(p.id), sx = statsOf(p.id), lk = !vis(p.id);
       return `<div class="card scard"><button class="srow" data-sp="${esc(p.id)}">${idCol(p, true)}
         <div class="pbody"><div class="pname" style="font-size:.95rem">${esc(p.name)}</div>
           ${engLine(p) ? `<div class="peng">${engLine(p)}</div>` : ""}
           <div class="pmeta">${statusTag(p.id)} <span class="pill ${n >= denom(p.id) ? "full" : ""}">${n}/${denom(p.id)}</span> ${p.type ? `<span class="tag ${p.type}">${TYPE_TH[p.type]}</span>` : ""}</div></div>
-        <div class="score"><b>${fmt(a)}</b><span>เฉลี่ยรวม</span></div></button>
-        ${n ? `<div class="sfoot">${hasFeat("complexity") && avgCx(p.id) != null ? cxLine(avgCx(p.id), 15) : "<span></span>"}${repBtn(p.id)}</div>` : ""}</div>`; }).join("") : `<div class="card empty">ไม่มีโครงการ</div>`}`;
+        ${lk ? `<div class="score lock"><b aria-hidden="true">🔒</b><span>รอปิดประเมิน</span></div>` : `<div class="score"><b>${fmt(a)}</b><span>เฉลี่ยรวม</span></div>`}</button>
+        ${sx ? `<div class="sstat">${sdTxt(sx)} · ${mmTxt(sx)}</div>` : ""}
+        ${k ? `<div class="sfoot">${hasFeat("complexity") && avgCx(p.id) != null ? cxLine(avgCx(p.id), 15) : "<span></span>"}${repBtn(p.id)}</div>` : ""}</div>`; }).join("") : `<div class="card empty">ไม่มีโครงการ</div>`}`;
   v.querySelectorAll("select[data-st]").forEach(sl => sl.addEventListener("change", () => { st.sumTrip = sl.value; render(false); }));
   v.querySelectorAll("[data-sp]").forEach(b => b.addEventListener("click", () => openSheet(b.dataset.sp)));
   v.querySelectorAll("[data-rep]").forEach(b => b.addEventListener("click", () => openReport(proj(b.dataset.rep))));
@@ -2445,7 +2538,7 @@ function openSheet(pid){
     document.body.appendChild(w);
     document.addEventListener("keydown", escClose);
   }
-  const p = proj(pid), all = evalsFor(pid).sort((a, b) => order(a.evaluator) - order(b.evaluator));
+  const p = proj(pid), lk = !vis(pid), all = lk ? [] : evalsFor(pid).sort((a, b) => order(a.evaluator) - order(b.evaluator));
   const sc = all.filter(e => e.scorer && e.total != null), mx = p.type ? maxOf(p.type) : {};
   const doneNames = all.map(e => e.evaluator);
   const memberNames = ses(pid).members && ses(pid).count ? ses(pid).members : scorers().map(c => c.name);
@@ -2460,16 +2553,17 @@ function openSheet(pid){
       ${sc.length ? `<table class="tbl"><thead><tr><th>หัวข้อ</th><th class="r">เต็ม</th><th class="r">เฉลี่ย</th></tr></thead><tbody>
         ${st.B.criteria.map(c => `<tr><td>${esc(c.label)}</td><td class="r">${mx[c.key] ?? "–"}</td><td class="r">${fmt(sc.reduce((a, e) => a + (+e.scores[c.key] || 0), 0) / sc.length)}</td></tr>`).join("")}</tbody></table>
         <div class="totalbar"><span>คะแนนเฉลี่ยรวม (${sc.length} ท่าน)</span><span><b>${fmt(avgTotal(pid))}</b> <small>/ 100</small></span></div>
+        ${statsOf(pid) ? `<div class="sstat" style="padding:8px 2px 0">${sdTxt(statsOf(pid))} · ${mmTxt(statsOf(pid))}</div>` : ""}
         <div style="margin-top:12px">${repBtn(pid)}</div>`
-        : `<div class="empty" style="padding:10px">ยังไม่มีคะแนน</div>`}
+        : `<div class="empty" style="padding:10px">${lk ? "🔒 " + LOCK_MSG : "ยังไม่มีคะแนน"}</div>`}
     </div>
     <div style="margin:10px 2px 0">${statusTag(pid)} <span class="muted" style="font-size:.94rem">ผู้เข้าร่วมประเมิน ${ses(pid).count || "ยังไม่ได้กำหนด"}${ses(pid).count ? " ท่าน" : ""}</span></div>
-    <h2 class="sec">ประเมินแล้ว (${sc.length}/${denom(pid)})</h2>
+    <h2 class="sec">ประเมินแล้ว (${lk ? doneN(pid) : sc.length}/${denom(pid)})</h2>
     <div class="who">${sc.map(e => `<span class="y">${esc(e.evaluator)} · ${e.total}</span>`).join("") || `<span>—</span>`}
       ${all.filter(e => !e.scorer).map(e => `<span>${esc(e.evaluator)} · บันทึกข้อสังเกต</span>`).join("")}</div>
     ${canSee() ? `<h2 class="sec">ยังไม่ได้ประเมิน (${missing.length})</h2>
     <div class="who">${missing.map(c => `<span>${esc(c.name)}</span>`).join("") || `<span class="y">ครบทุกท่านแล้ว</span>`}</div>`
-      : `<h2 class="sec">ยังไม่ได้ประเมิน (${Math.max(0, denom(pid) - sc.length)})</h2>`}
+      : `<h2 class="sec">ยังไม่ได้ประเมิน (${Math.max(0, denom(pid) - (lk ? doneN(pid) : sc.length))})</h2>`}
     ${all.length ? `<h2 class="sec">ข้อดีและข้อด้อย</h2><div class="card" style="padding:14px 16px">${tallyBlock(all) || `<span class="muted">ยังไม่มีการเลือก</span>`}
       ${all.filter(e => e.prosOther.some(Boolean) || e.consOther.some(Boolean)).map(e => `<div style="font-size:.9rem;margin-top:10px"><b>${esc(e.evaluator)}</b>
         ${e.prosOther.filter(Boolean).map(x => `<div><span style="color:var(--ok);font-weight:600">ข้อดีอื่น ๆ:</span> ${esc(x)}</div>`).join("")}
@@ -2691,7 +2785,7 @@ function sortByScore(P, mine){
 function renderDash(v){
   const P = projs(), C = st.B.criteria;
   const cnt = {open: 0, pending: 0, closed: 0}; P.forEach(p => cnt[ses(p.id).status]++);
-  let exp = 0, got = 0; P.forEach(p => { const c = ses(p.id).count; if (c) { exp += c; got += Math.min(scored(p.id).length, c); } });
+  let exp = 0, got = 0; P.forEach(p => { const c = ses(p.id).count; if (c) { exp += c; got += Math.min(doneN(p.id), c); } });
   const prog = exp ? got / exp * 100 : null;
   const sp = P.map(p => ({p, a: avgTotal(p.id)})).filter(x => x.a != null);
   const overall = sp.length ? sp.reduce((a, x) => a + x.a, 0) / sp.length : null;
@@ -2701,7 +2795,7 @@ function renderDash(v){
   const bands = [["b-red", "ต่ำกว่า 60", 0, 60], ["b-orange", "60–69.99", 60, 70], ["b-yellow", "70–79.99", 70, 80], ["b-lgreen", "80–89.99", 80, 90], ["b-dgreen", "90–100", 90, 101]]
     .map(([c, l, lo, hi]) => ({c, l, n: sp.filter(x => x.a >= lo && x.a < hi).length}));
   // คะแนนรายหัวข้อเป็น % ของคะแนนเต็ม เพราะงานจ้างเหมา/ดำเนินการเอง คะแนนเต็มต่างกัน
-  const ev = st.evals.filter(e => e.scorer && e.scores && e.type);
+  const ev = st.evals.filter(e => e.scorer && e.scores && e.type && vis(e.projectId));
   const crit = C.map(c => {
     const xs = ev.map(e => { const mx = c.max[e.type]; return mx ? (+e.scores[c.key] || 0) / mx * 100 : null; }).filter(x => x != null);
     return {c, pct: xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null};
@@ -2709,7 +2803,7 @@ function renderDash(v){
   const withPct = crit.filter(x => x.pct != null);
   const weakKey = withPct.length > 1 ? [...withPct].sort((a, b) => a.pct - b.pct)[0].c.key : null;
   const todo = P.filter(p => !myEval(p.id) && !evalBlock(p) && (st.me.scorer ? ses(p.id).me : ses(p.id).status === "open"));
-  const adminOpen = st.me.admin ? P.filter(p => ses(p.id).status === "open" && scored(p.id).length < ses(p.id).count) : [];
+  const adminOpen = st.me.admin ? P.filter(p => ses(p.id).status === "open" && doneN(p.id) < ses(p.id).count) : [];
   const adminDone = st.me.admin ? P.filter(p => ses(p.id).status === "open" && (remainingOf(p.id) || {n: 1}).n === 0) : [];
   const drafts = P.filter(p => !evalBlock(p) && loadLocal(p.id));
   const nE = st.evals.length, tp = tally(st.evals, "pros").slice(0, 5), tc = tally(st.evals, "cons").slice(0, 5);
@@ -2720,7 +2814,7 @@ function renderDash(v){
     <div class="pn">${esc(x.p.id)} ${esc(x.p.name)}</div><div class="muted" style="font-size:.88rem">${engLine(x.p)}</div><div class="big">${fmt(x.a)}</div></button>`;
 
   const openP = P.filter(p => ses(p.id).status === "open");
-  const openRow = p => { const c = ses(p.id).count, g = Math.min(scored(p.id).length, c || 0), r = remainingOf(p.id);
+  const openRow = p => { const c = ses(p.id).count, g = Math.min(doneN(p.id), c || 0), r = remainingOf(p.id);
     const left = !r ? "" : r.n === 0 ? `<span class="okline">ลงคะแนนครบแล้ว${st.me.admin ? " · รอปิดการประเมิน" : ""}</span>`
       : st.me.admin && r.names && r.n <= 3 ? "ยังไม่ลงคะแนน: " + r.names.map(esc).join(", ") : `ยังไม่ลงคะแนน ${r.n} ท่าน`;
     return `<button class="orow" data-go="${esc(p.id)}">${shield(p, true)}<span class="t"><span class="nm1">${esc(p.name)}</span>
@@ -2743,7 +2837,7 @@ function renderDash(v){
     ${openP.length ? `<section class="openlist"><h3>กำลังเปิดประเมิน <small>${openP.length} โครงการ</small></h3>${openP.map(openRow).join("")}</section>` : ""}
     ${best ? `<div class="bw">${bestCard(best, "คะแนนสูงสุด", "ok")}${worst ? bestCard(worst, "คะแนนต่ำสุด", "bad") : ""}</div>` : ""}
     <section class="card dpanel"><h3>ความคืบหน้ารายทริป</h3>
-      ${st.B.trips.map(t => { const ps = tripProjs(t.no); let e = 0, g = 0; ps.forEach(p => { const c = ses(p.id).count; if (c) { e += c; g += Math.min(scored(p.id).length, c); } });
+      ${st.B.trips.map(t => { const ps = tripProjs(t.no); let e = 0, g = 0; ps.forEach(p => { const c = ses(p.id).count; if (c) { e += c; g += Math.min(doneN(p.id), c); } });
         const as = ps.map(p => avgTotal(p.id)).filter(x => x != null);
         return `<div class="drow"><span class="t">ทริป ${t.no} · ${esc(t.name)}</span><span class="v">${e ? Math.round(g / e * 100) + "%" : "รอเปิด"}</span>
           <div class="m"><i style="width:${e ? g / e * 100 : 0}%;background:var(--ok)"></i></div>
@@ -2787,6 +2881,7 @@ function renderChart(v){
     ${rows.length ? `<div class="bars">${rows.map(({p, a, n}, i) => `${st.chartSort === "trip" && (i === 0 || rows[i - 1].p.trip !== p.trip) ? `<div class="bgrp">ทริปที่ ${p.trip} · ${esc((trip(p.trip) || {}).name || "")}</div>` : ""}<div class="bar">${shield(p, true)}
       <div style="min-width:0"><div class="nm">${esc(p.name)}</div>
       <div class="eng">${hasFeat("complexity") && avgCx(p.id) != null ? cxLine(avgCx(p.id), 14) + " · " : ""}ประเมิน ${n} ท่าน</div>
+      ${(() => { const sx = statsOf(p.id); return sx ? `<div class="eng sdl">${mmTxt(sx)} · ${sdTxt(sx)}</div>` : ""; })()}
       <div class="track" aria-hidden="true"><div class="fill ${band(a)}" style="width:${Math.max(0, Math.min(100, a))}%"></div></div></div>
       <span class="v">${fmt(a)}</span></div>`).join("")}</div>
       <div class="bands cleg"><span><i class="b-dgreen"></i>90–100</span><span><i class="b-lgreen"></i>80–89.99</span><span><i class="b-yellow"></i>70–79.99</span>
@@ -2819,7 +2914,8 @@ function chartPdfHtml(){
   const head = `<small>สรุปผลการประเมินโครงการก่อสร้าง · ${scope}</small><h2>คะแนนเฉลี่ยรวมรายโครงการ</h2>`;
   const items = rows.map(({p, a, n}, i) => `${st.chartSort === "trip" && (i === 0 || rows[i - 1].p.trip !== p.trip) ? `<div class="cgrp">ทริปที่ ${p.trip} · ${esc((trip(p.trip) || {}).name || "")}</div>` : ""}<div class="crow">
       <span class="rk">${rankOf.get(p.id)}</span><span class="cid${p.type === "self" ? " self" : ""}">${esc(p.id)}</span>
-      <div style="min-width:0"><div class="nm">${esc(p.name)}</div><div class="sub">${[engLine(p), p.type ? TYPE_TH[p.type] : "", `ประเมิน ${n}/${denom(p.id)} ท่าน`].filter(Boolean).join(" · ")}${n < denom(p.id) ? ` · <em>ระหว่างประเมิน</em>` : ""}${hasFeat("complexity") && avgCx(p.id) != null ? ` · ความยุ่งยาก ${cxLine(avgCx(p.id), 11)}` : ""}</div></div>
+      <div style="min-width:0"><div class="nm">${esc(p.name)}</div><div class="sub">${[engLine(p), p.type ? TYPE_TH[p.type] : "", `ประเมิน ${n}/${denom(p.id)} ท่าน`].filter(Boolean).join(" · ")}${n < denom(p.id) ? ` · <em>ระหว่างประเมิน</em>` : ""}${hasFeat("complexity") && avgCx(p.id) != null ? ` · ความยุ่งยาก ${cxLine(avgCx(p.id), 11)}` : ""}</div>
+      ${(() => { const sx = statsOf(p.id); return sx ? `<div class="sub">${mmTxt(sx)} · ${sdTxt(sx)}</div>` : ""; })()}</div>
       <div class="tk"><i style="width:${Math.max(0, Math.min(100, a))}%;background:${bandOf(a)[1]}"></i></div><span class="sc">${f2(a)}</span></div>`).join("");
   return `<div class="paper cp"><div class="ph">${head}<small>เรียงตาม${sortTh} · ข้อมูล ณ ${stamp}</small></div>
     <div class="pb"><div class="cfirst">
@@ -2899,12 +2995,12 @@ async function exportXlsx(){
   const X = XLSX, wb = X.utils.book_new(), C = st.B.criteria, P = projs(), r2 = n => n == null ? "" : Math.round(n * 100) / 100;
   const add = (name, aoa, w) => { const s = X.utils.aoa_to_sheet(aoa); s["!cols"] = w.map(x => ({wch: x})); X.utils.book_append_sheet(wb, s, name); };
   const tl = (l, k) => tally(l, k).map(([a, b]) => `${a} (${b})`).join("\n");
-  add("สรุปรายโครงการ", [["ทริปที่", "รหัสโครงการ", "โครงการ", "สังกัด", "จังหวัด", "ประเภทงาน", "หมายเลขทางหลวง", "กม.เริ่มต้น", "กม.สิ้นสุด", "ผู้รับจ้าง", "ประเมินแล้ว", ...C.map(c => "เฉลี่ย " + c.label), "คะแนนเฉลี่ยรวม", "ความยุ่งยากเฉลี่ย (1–5 ดาว)", "ข้อดี (จำนวนผู้เลือก)", "ข้อด้อย (จำนวนผู้เลือก)", "ยังไม่ประเมิน"],
-    ...P.map(p => { const sc = scored(p.id), all = evalsFor(p.id), dn = all.map(e => e.evaluator);
-      return [p.trip, p.id, p.name, p.dept, p.province, TYPE_TH[p.type] || "", (p.hw || []).join("\n"), (p.kmFrom || []).join("\n"), (p.kmTo || []).join("\n"), p.contractor || "", `${sc.length}/${denom(p.id)}`,
+  add("สรุปรายโครงการ", [["ทริปที่", "รหัสโครงการ", "โครงการ", "สังกัด", "จังหวัด", "ประเภทงาน", "หมายเลขทางหลวง", "กม.เริ่มต้น", "กม.สิ้นสุด", "ผู้รับจ้าง", "ประเมินแล้ว", ...C.map(c => "เฉลี่ย " + c.label), "คะแนนเฉลี่ยรวม", "SD", "CV (%)", "คะแนนต่ำสุด", "คะแนนสูงสุด", "ความยุ่งยากเฉลี่ย (1–5 ดาว)", "ข้อดี (จำนวนผู้เลือก)", "ข้อด้อย (จำนวนผู้เลือก)", "ยังไม่ประเมิน"],
+    ...P.map(p => { const sc = scored(p.id), all = vis(p.id) ? evalsFor(p.id) : [], dn = all.map(e => e.evaluator), sx = statsOf(p.id);
+      return [p.trip, p.id, p.name, p.dept, p.province, TYPE_TH[p.type] || "", (p.hw || []).join("\n"), (p.kmFrom || []).join("\n"), (p.kmTo || []).join("\n"), p.contractor || "", `${doneN(p.id)}/${denom(p.id)}`,
         ...C.map(c => sc.length ? r2(sc.reduce((a, e) => a + (+e.scores[c.key] || 0), 0) / sc.length) : ""),
-        r2(avgTotal(p.id)), r2(avgCx(p.id)), tl(all, "pros"), tl(all, "cons"), canSee() ? (ses(p.id).count ? ses(p.id).members : scorers().map(c => c.name)).filter(n => !dn.includes(n)).join(", ") : ""]; })],
-    [7, 11, 55, 8, 12, 12, 14, 14, 14, 40, 11, ...C.map(() => 14), 14, 14, 45, 45, 50]);
+        r2(avgTotal(p.id)), sx && sx.sd != null ? r2(sx.sd) : "", sx && sx.cv != null ? r2(sx.cv) : "", sx ? sx.min : "", sx ? sx.max : "", r2(avgCx(p.id)), tl(all, "pros"), tl(all, "cons"), canSee() ? (ses(p.id).count ? ses(p.id).members : scorers().map(c => c.name)).filter(n => !dn.includes(n)).join(", ") : ""]; })],
+    [7, 11, 55, 8, 12, 12, 14, 14, 14, 40, 11, ...C.map(() => 14), 14, 9, 9, 11, 11, 14, 45, 45, 50]);
   add("สรุปรายกรรมการ", [["ชื่อกรรมการ", "ตำแหน่ง", "ให้คะแนน", "จำนวนโครงการ", ...P.map(p => p.id), "คะแนนเฉลี่ยที่ให้"],
     ...st.C.map(c => { const m = st.evals.filter(e => e.evaluator === c.name), sc = m.filter(e => e.total != null);
       return [c.name, c.position, c.scorer ? "ใช่" : "ไม่", `${m.length}/${P.length}`,
@@ -2913,7 +3009,7 @@ async function exportXlsx(){
     [28, 26, 9, 13, ...P.map(() => 7), 15]);
   const ord = id => P.findIndex(p => p.id === id);
   add("รายละเอียดผลประเมิน", [["รหัสโครงการ", "โครงการ", "กรรมการ", "ประเภทงาน", ...C.map(c => c.label), "คะแนนรวม", "ความยุ่งยาก (ดาว)", "ข้อดี", "ข้อดีอื่นๆ", "ข้อด้อย", "ข้อด้อยอื่นๆ", "ปัญหา 1", "ปัญหา 2", "ปัญหา 3"],
-    ...[...st.evals].sort((a, b) => ord(a.projectId) - ord(b.projectId) || order(a.evaluator) - order(b.evaluator)).map(e => { const p = proj(e.projectId) || {name: ""};
+    ...st.evals.filter(e => !e.hidden).sort((a, b) => ord(a.projectId) - ord(b.projectId) || order(a.evaluator) - order(b.evaluator)).map(e => { const p = proj(e.projectId) || {name: ""};
       return [e.projectId, p.name, e.evaluator, TYPE_TH[e.type] || "", ...C.map(c => e.scores ? (+e.scores[c.key] || 0) : ""), e.total ?? "", e.complexity || "",
         e.pros.join("\n"), e.prosOther.filter(Boolean).join("\n"), e.cons.join("\n"), e.consOther.filter(Boolean).join("\n"), ...[0, 1, 2].map(i => e.problems[i] || "")]; })],
     [11, 50, 26, 12, ...C.map(() => 12), 10, 12, 40, 30, 40, 30, 40, 40, 40]);
