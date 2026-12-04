@@ -856,6 +856,224 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;background:var(--sign
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .stars g:first-of-type{fill:transparent;stroke:#8E9099}}
 :root[data-theme="dark"] .stars g:first-of-type{fill:transparent;stroke:#8E9099}
 .paper .stars g:first-of-type,.pres .stars g:first-of-type{fill:#FFFFFF!important;stroke:#A9B4C2!important}
+
+/* ================================================================
+   v22: จัดหน้าตามแบบ D (หัวแอป หน้าแรก ทริป โครงการ ให้คะแนน ภาพรวม กราฟ)
+   ================================================================ */
+.appbar .ttl b{font-size:1rem}
+.appbar .ttl .yr{font:600 .78rem Roboto,"Noto Sans Thai",sans-serif;letter-spacing:.06em}
+.appbar .live.on > span{display:none}
+.sechead{flex-direction:row;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:2px 10px;margin:18px 2px 10px}
+.sechead span{font-size:.74rem}
+
+/* หน้าแรก */
+.stats{gap:8px}
+.card.stat{background:var(--surface-2);border:0;box-shadow:none;border-radius:16px;padding:10px 12px}
+.card.stat b{font:500 1.35rem/1.2 Roboto,"Noto Sans Thai",sans-serif}
+.card.stat b small{font-size:.78rem!important}
+.card.stat span{font-size:.7rem;line-height:1.35}
+.trip{border-radius:20px;box-shadow:var(--lift);border:1px solid var(--line)}
+.trip-top{font-size:.76rem}
+.trip-no b{font-size:.76rem}
+.trip .trip-name{font-size:1.33rem;margin:2px 0 1px}
+.trip .trip-meta{font-size:.72rem}
+.trip-prog{display:flex;align-items:center;gap:10px;margin-top:8px}
+.trip-prog .meter{flex:1;margin:0;height:6px;background:rgba(127,127,127,.22)}
+.trip-prog .meter i{background:var(--sign)}
+.trip-prog span{font-size:.7rem;font-weight:500;white-space:nowrap}
+
+/* หน้าทริป */
+.triphead{padding:16px 20px}
+.triphead .trip-name{font-size:1.55rem;margin:2px 0}
+.triphead .trip-meta{font-size:.74rem}
+.proj{border-radius:16px;padding:12px 8px 12px 14px;gap:12px}
+.proj .pname{font-size:.86rem;line-height:1.4}
+.proj .pmeta{font-size:.7rem}
+.proj .pstat{font-size:.72rem;gap:6px 10px}
+.pavg{margin-left:auto;white-space:nowrap}
+.pavg small{font-size:.68rem;color:var(--muted)}
+.pavg b{font:500 1.05rem Roboto,"Noto Sans Thai",sans-serif;color:var(--ink)}
+
+/* หน้าโครงการ */
+.hero.pv{background:transparent;border:0;box-shadow:none;border-radius:0;padding:4px 2px 0}
+.hero.pv h1{font-size:1.1rem;line-height:1.38}
+.htags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.plines{margin-top:12px;font-size:.78rem;color:var(--muted);line-height:1.6}
+.plines .prog{gap:8px;margin-top:4px}
+.plines .prog .meter{flex:0 1 160px;height:6px}
+.plines .prog b{color:var(--ink);font-size:.78rem}
+.startslot{margin-top:14px}
+.startslot:empty{display:none}
+.startbtn{width:100%;min-height:48px;border-radius:999px;font-size:.88rem;font-weight:600}
+.startnote{background:var(--ter-c);color:var(--on-ter-c);border-radius:12px;padding:8px 12px;margin-bottom:8px;font-size:.76rem}
+.startslot + .acts{margin-top:10px}
+.acts .act{min-height:44px;font-size:.8rem}
+.coordnote{font-size:.68rem;margin:6px 2px 0}
+#mine:empty{display:none}
+#mine > .wiz,#mine > .card{margin-top:14px}
+.others{background:transparent;border:0;box-shadow:none;padding:0;margin-top:16px}
+.avgcard{display:flex;align-items:center;gap:16px;background:var(--surface-2);border-radius:16px;padding:14px 16px}
+.avgcard .l{flex:1;min-width:0}
+.avgcard .lb{font-size:.72rem;color:var(--muted)}
+.avgcard .big{font:500 2rem/1.1 Roboto,"Noto Sans Thai",sans-serif;margin-top:2px}
+.avgcard .r{text-align:right;flex:none}
+.avgcard .r .stars{display:inline-block}
+.ohead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:18px 2px 4px}
+.ohead h3{margin:0!important;font-size:.9rem!important}
+.ohead .repbtn{margin:0}
+.ohead .repcta{background:transparent;color:var(--sign);min-height:36px;padding:4px 10px;font-weight:600}
+.ohead .repcta svg{color:var(--sign)}
+.elist{display:flex;flex-direction:column;margin:0 -2px}
+.erow{display:flex;align-items:center;gap:14px;padding:8px 2px;border-radius:12px}
+.erow .avatar{width:40px;height:40px;font-size:.8rem}
+.erow.me .avatar{background:var(--sign);color:var(--on-sign)}
+.erow .t{flex:1;min-width:0}
+.erow .n{font-size:.84rem;font-weight:500;line-height:1.35}
+.erow.me .n{font-weight:700}
+.erow .s{font-size:.7rem;color:var(--muted)}
+.erow > b{font:500 1rem Roboto,"Noto Sans Thai",sans-serif;flex:none}
+.erow.odd{background:var(--warn-soft);padding:8px}
+.erow .oflag{display:block;color:var(--warn);font-weight:700;font-size:.72rem}
+.crit-det summary{cursor:pointer;font-size:.8rem;color:var(--muted);margin:8px 2px}
+.others .banner{margin:10px 0}
+
+/* หน้าให้คะแนน (เต็มจอ) */
+.focus .wiz{background:transparent;border:0;box-shadow:none;border-radius:0;padding:4px 0 0;margin:0}
+.focus .wiz .hint{font-size:.74rem}
+.focus .wiz h3{font-size:.95rem}
+.critbox{background:var(--surface-2);border-radius:16px;padding:2px 14px}
+.critbox .crit{padding:8px 0}
+.critbox .crit.heavy{margin:0;padding:8px 0;background:transparent;border-bottom:1px solid var(--line);border-radius:0}
+.critbox .crit .lbl{font-size:.82rem}
+.critbox .crit .val{font-size:1rem}
+.focus .totalbar{border-radius:16px;padding:10px 18px;margin-top:10px}
+.focus .totalbar b{font-size:1.55rem}
+.focus .cxin{margin-top:10px;padding:10px 14px}
+.focus .navbtns{margin-top:16px}
+.focus .navbtns .btn{min-height:46px;border-radius:999px}
+
+/* ภาพรวม */
+.dhead{margin:4px 2px 12px}
+.dhead h2.sec{font-size:1.2rem}
+.smallbtn.tonal{background:var(--sec-c);color:var(--on-sec-c);border:0;min-height:40px;padding:6px 16px}
+.kpi2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kpi2 .kpi{background:var(--surface-2);border:0;box-shadow:none;border-radius:16px}
+.kpi2 .kpi.hero{grid-column:auto;background:var(--contract-soft)}
+.kpi2 .kpi .lb{font-size:.72rem;font-weight:500}
+.kpi2 .kpi .big,.kpi2 .kpi.hero .big{font:500 1.9rem/1.15 Roboto,"Noto Sans Thai",sans-serif;margin-top:2px}
+.kpi2 .kpi .big small{font-size:1.1rem}
+.kpi2 .kpi .sub{font-size:.7rem;margin-top:2px}
+.kpi2 .meter{height:6px}
+.bandlist{background:var(--surface-2);border:0;box-shadow:none;border-radius:16px;padding:14px 16px}
+.bandlist h3{font-size:.8rem!important;margin:0 0 6px!important}
+.bl{display:flex;align-items:center;gap:8px;font-size:.74rem;padding:3px 0}
+.bl i{width:12px;height:12px;border-radius:3px;flex:none}
+.bl span{flex:1}
+.openlist{margin-top:16px}
+.openlist h3{font-family:"Noto Sans Thai",sans-serif;font-size:.9rem;font-weight:600;margin:0 2px 4px}
+.openlist h3 small{font-weight:500;color:var(--muted);font-size:.74rem}
+.orow{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 2px;color:inherit;font:inherit}
+.orow .t{flex:1;min-width:0;display:flex;flex-direction:column}
+.orow .nm1{font-size:.8rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.orow .pr{display:flex;align-items:center;gap:8px;margin-top:5px}
+.orow .pr .meter{flex:1;margin:0;height:6px}
+.orow .pr .meter i{background:var(--sign)}
+.orow .pr span{font-size:.7rem;color:var(--muted)}
+.orow .s{font-size:.68rem;color:var(--muted);margin-top:3px}
+.orow .chev{flex:none;color:var(--muted)}
+.okline{color:var(--ok);font-weight:600}
+
+/* กราฟ */
+.chero{display:flex;align-items:center;gap:16px;background:var(--contract-soft);color:var(--on-csoft);border-radius:28px;padding:18px 22px}
+.chero .l{flex:1;min-width:0}
+.chero .lb{font-size:.75rem;font-weight:500}
+.chero .big{font:500 2.2rem/1.1 Roboto,"Noto Sans Thai",sans-serif}
+.chero .sub{font-size:.7rem}
+.chero .ic{flex:none;color:var(--sign)}
+h2.sec.ctitle{font-size:1.1rem;margin:16px 2px 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.chip{position:relative;height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-size:.75rem;font-weight:500;display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.chip svg{width:18px;height:18px}
+.chip[aria-pressed="true"]{background:var(--sec-c);color:var(--on-sec-c);border-color:transparent;font-weight:600;padding-left:8px}
+.chip.pdf{color:var(--sign);font-weight:600;padding-left:8px}
+.chip.pdf:disabled{opacity:.45}
+.chip.dd{padding:0;color:var(--ink)}
+.chip.dd select{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:inherit;font:inherit;height:32px;padding:0 28px 0 12px;cursor:pointer;max-width:56vw}
+.chip.dd::after{content:"";position:absolute;right:10px;top:50%;margin-top:-2px;border:5px solid transparent;border-top-color:currentColor;pointer-events:none}
+.bars{padding:0;gap:0;margin:0}
+.bar{grid-template-columns:auto minmax(0,1fr) auto;gap:14px;padding:12px 2px;border-bottom:1px solid var(--line)}
+.bar .nm{font-size:.83rem;font-weight:500}
+.bar .eng{font-size:.7rem;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.bar .eng .cxm b{font-weight:500}
+.bar .track{height:8px;border-radius:4px;margin-top:6px}
+.bar .fill{border-radius:4px}
+.bar > .v{font:500 1.1rem Roboto,"Noto Sans Thai",sans-serif;min-width:auto}
+.bars .bgrp{padding:12px 2px 2px;border-top:0;font-size:.85rem}
+.bands.cleg{margin:12px 2px 8px;font-size:.72rem}
+.chips + .card.empty{margin-top:10px}
+.critbox input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--sign) var(--p,0%),var(--line) var(--p,0%))}
+.critbox input[type=range]::-moz-range-track{background:var(--line)}
+.form[data-type="self"] .critbox input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--self) var(--p,0%),var(--line) var(--p,0%))}
+.critbox input[type=range]::-webkit-slider-thumb{border-color:var(--surface-2)}
+.focus .h-score{font-size:0;margin:0 0 4px}
+.focus .h-score .tag{font-size:.74rem}
+.dhead h2.sec{font-size:1.1rem;white-space:nowrap}
+.dhead .smallbtn.tonal{min-height:36px;padding:4px 12px;font-size:.78rem;white-space:nowrap}
+.dhead .smallbtn.tonal svg{width:16px;height:16px}
+.focus .wiz h3.h-score{font-size:0;margin:0 0 6px}
+.focus .wiz h3.h-score .tag{font-size:.74rem}
+.focus .navbtns .btn.ok{background:var(--sign);color:var(--on-sign);border-color:transparent}
+/* ตรวจสอบก่อนบันทึก */
+.review{display:flex;flex-direction:column;gap:10px}
+.rvb{background:var(--surface-2);border-radius:16px;padding:12px 14px}
+.rvh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.rvh b{font-size:.82rem}
+.rvedit{border:0!important;background:transparent!important;color:var(--sign)!important;font-weight:600;padding:2px 6px!important;min-height:0!important}
+.rvb dl{font-size:.8rem}
+.rvb .totalbar{margin-top:10px;padding:8px 14px}
+.rvb .totalbar b{font-size:1.3rem}
+.rvb h4{margin:10px 0 4px;font-size:.8rem}
+.rvb h4:first-of-type{margin-top:0}
+.rvb ul,.rvb ol{font-size:.8rem!important}
+/* ภาพรวม: งานค้าง */
+.dpanel.pdraft{background:var(--ter-c);color:var(--on-ter-c);border:0;box-shadow:none}
+.dpanel.pdraft .who{color:inherit;opacity:.8}
+.dpanel.ptodo{background:var(--surface-2);border:0;box-shadow:none}
+.dpanel.pdraft h3,.dpanel.ptodo h3{font-size:.85rem!important;margin-bottom:4px!important}
+.dpanel.pdraft .todo,.dpanel.ptodo .todo{border-color:rgba(127,127,127,.25)}
+.dpanel .todo .t{font-size:.8rem;font-weight:500}
+.kpi2 + .dpanel{margin-top:12px}
+/* ตัวเลือกทริป (สรุปรายโครงการ ฯลฯ) แบบชิป */
+.tsel{display:inline-flex;margin:0 2px 12px}
+.tsel span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tsel select{min-height:34px;height:34px;padding:0 30px 0 12px;border:1px solid var(--line);border-radius:8px;font-size:.75rem;font-weight:500;color:var(--ink);background-position:right 8px center}
+/* สรุปรายโครงการ */
+.scard{border-radius:16px}
+.scard .srow{padding:12px 12px 10px 14px}
+.scard .pname{font-size:.84rem!important;font-weight:500}
+.scard .peng{font-size:.7rem}
+.scard .pmeta{font-size:.72rem}
+.srow .score b{font:500 1.3rem/1.1 Roboto,"Noto Sans Thai",sans-serif}
+.srow .score span{font-size:.66rem}
+.sfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 12px 12px 14px}
+.sfoot .cxm{font-size:.72rem;color:var(--muted)}
+.scard .sfoot .repcta{margin:0;min-height:36px;padding:4px 14px;font-size:.78rem}
+/* เอกสาร */
+#docsReload{border:0;background:transparent;color:var(--sign)}
+.doclist{display:flex;flex-direction:column}
+.doc{display:flex;gap:14px;align-items:center;padding:12px 2px;border-bottom:1px solid var(--line);background:none;border-radius:0}
+.doc .ic{width:44px;height:44px;border-radius:10px;font-size:.72rem}
+.doc .t b{font-size:.84rem;font-weight:500}
+.doc .t span{font-size:.7rem}
+.dacts{display:flex;flex-direction:column;align-items:center;gap:2px}
+.dlbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--sec-c);color:var(--on-sec-c);display:grid;place-items:center;cursor:pointer}
+.dlbtn svg{width:20px;height:20px}
+.dlbtn.busy{animation:dlb 1s ease-in-out infinite}
+@keyframes dlb{50%{opacity:.4}}
+@media (prefers-reduced-motion: reduce){.dlbtn.busy{animation:none;opacity:.5}}
+.scard .pmeta .tag.contract,.scard .pmeta .tag.self{display:none}
+.scard .pmeta .tag,.scard .pmeta .pill{font-size:.68rem}
+.kpi2 .meter i{background:var(--sign)}
 </style>
 </head>
 <body>
@@ -893,7 +1111,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;background:var(--sign
 <script>
 /* ===================== สถานะ ===================== */
 const POLL_MS = 15000;
-const APP_VER = 21;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
+const APP_VER = 22;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = n => (n == null || isNaN(n)) ? "–" : (Math.round(n * 100) / 100).toLocaleString("th-TH", {maximumFractionDigits: 2});
@@ -1082,7 +1300,7 @@ async function go(view, params = {}, push = true){
         : "ผลการประเมินยังไม่ได้ส่งเข้าระบบ\nข้อมูลที่กรอกเก็บไว้ในเครื่องนี้ กลับมาที่โครงการนี้จะกรอกต่อได้",
         {title: "ออกจากหน้านี้?", ok: admOnly ? "ออกจากหน้านี้" : "ออกไปก่อน", cancel: "อยู่ต่อ"}))) return;
   }
-  st.dirty = false; st.editing = false; st.draft = null; st.restored = null; st.adm = null; closeSheet();
+  st.dirty = false; st.editing = false; st.draft = null; st.restored = null; st.adm = null; st.wiz = false; st.wizOff = false; closeSheet();
   st.view = view;
   if ("trip" in params) st.trip = params.trip;
   if ("pid" in params) st.pid = params.pid;
@@ -1091,6 +1309,7 @@ async function go(view, params = {}, push = true){
   window.scrollTo(0, 0);
 }
 function back(){
+  if (st.view === "project" && st.wiz) { exitWiz(); return; }
   if (st.view === "project") go("trip", {trip: proj(st.pid)?.trip ?? st.trip});
   else go("home");
 }
@@ -1107,8 +1326,9 @@ function render(anim){
   document.querySelectorAll(".tabbar button").forEach(b => b.toggleAttribute("aria-current", b.dataset.tab === tabOf[st.view]));
   document.querySelectorAll(".tabbar button[aria-current]").forEach(b => b.setAttribute("aria-current", "page"));
   if (!st.B) { m.innerHTML = `<div class="empty">กำลังโหลด…</div>`; return; }
-  { const m = String(st.B.title || "").match(/^(.*?)\s*((?:ประจำปี\s*)?\d{4})$/);
-    $("bar-title").textContent = m ? m[1] : st.B.title; $("bar-yr").textContent = m ? m[2] : ""; }
+  { const m = String(st.B.title || "").match(/^(.*?)\s*(?:ประจำปี\s*)?(\d{4})$/), pp = signed && st.view === "project" ? proj(st.pid) : null;
+    $("bar-title").textContent = pp ? "โครงการ " + pp.id : (m ? m[1] : String(st.B.title || "")).replace(/^การ(?=ประเมิน)/, "");
+    $("bar-yr").textContent = pp ? "" : m ? m[2] : ""; }
   if (!signed) { renderLogin(m); return; }
   const fn = {home: renderHome, trip: renderTrip, project: renderProject, dash: renderDash, summary: renderSummary, people: renderPeople, chart: renderChart, docs: renderDocs}[st.view];
   m.innerHTML = `<div class="view" id="v"></div>`;
@@ -1255,9 +1475,9 @@ function renderHome(v){
     <div class="stats">
       <div class="card stat"><b class="num">${st.B.trips.length}</b><span>ทริป</span></div>
       <div class="card stat"><b class="num">${mine}<small class="muted" style="font-size:.9rem">/${P.length}</small></b><span>ท่านประเมินแล้ว</span></div>
-      <div class="card stat"><b class="num">${scoredCount}</b><span>โครงการที่มีคะแนน</span></div>
+      <div class="card stat"><b class="num">${scoredCount}</b><span>มีคะแนนแล้ว</span></div>
     </div>
-    <h2 class="sec">ทริปประเมิน</h2>
+    <div class="sechead"><h2 class="sec">ทริปประเมิน</h2><span>ทริปล่าสุดอยู่บนสุด</span></div>
     ${st.B.trips.length ? st.B.trips.slice().sort((a, b) => b.no - a.no).map(tripCard).join("") : `<div class="card empty">ยังไม่มีทริปในชีต "ทริป"</div>`}`;
   v.querySelectorAll("[data-trip]").forEach(b => b.addEventListener("click", () => go("trip", {trip: +b.dataset.trip})));
   const af = $("avFile"); if (af) af.addEventListener("change", () => { if (af.files[0]) pickAvatar(af.files[0]); af.value = ""; });
@@ -1273,9 +1493,8 @@ function tripCard(t){
     <div class="trip-top"><span class="trip-no">ทริปที่ <b>${t.no}</b></span>
       <span class="mode">${t.open ? "" : `<span class="tag closed">ปิดการประเมิน</span>`} ${travelIcon(t.travel)} ${esc(travelShort(t.travel))}</span></div>
     <div class="trip-name">${esc(t.name)}</div>
-    <div class="trip-meta">${P.length} โครงการ${t.date ? " · " + esc(t.date) : ""}</div>
-    <div class="meter" aria-hidden="true"><i style="width:${pct}%"></i></div>
-    <div class="trip-foot"><span>ท่านประเมินแล้ว ${mine}/${P.length}</span><span>คณะกรรมการ ${pct}%</span></div>
+    <div class="trip-meta">${P.length} โครงการ · ท่านประเมินแล้ว ${mine}/${P.length}${t.date ? " · " + esc(t.date) : ""}</div>
+    <div class="trip-prog"><div class="meter" aria-hidden="true"><i style="width:${pct}%"></i></div><span>คณะกรรมการ ${pct}%</span></div>
   </div>${ICON.chev}</button>`;
 }
 
@@ -1309,6 +1528,8 @@ function renderTrip(v){
       <div class="trip-name">${esc(t.name)}</div>
       <div class="trip-meta">${esc(t.travel)}${t.date ? " · " + esc(t.date) : ""}</div>
       ${t.open ? "" : `<div style="margin-top:8px"><span class="tag closed">ปิดการประเมินแล้ว</span></div>`}
+      ${(() => { const cl = P.filter(p => ses(p.id).status === "closed").length;
+        return P.length ? `<div class="trip-prog"><div class="meter" aria-hidden="true"><i style="width:${cl / P.length * 100}%"></i></div><span>ปิดแล้ว ${cl}/${P.length}</span></div>` : ""; })()}
     </div>
     <div class="sechead"><h2 class="sec">โครงการตามลำดับการตรวจ</h2><span>แตะเพื่อเปิดโครงการ</span></div>
     ${P.length ? P.map(p => {
@@ -1320,54 +1541,89 @@ function renderTrip(v){
           ${hwLine(p) ? `<div class="pmeta hwl">${hwLine(p)}</div>` : ""}
           <div class="pstat">${statusTag(p.id)} ${me ? `<span class="tag done">ท่านประเมินแล้ว${me.total != null ? " · " + me.total : ""}</span>`
               : (st.me.scorer && ses(p.id).count && !ses(p.id).me ? `<span class="tag">ไม่ได้ร่วมประเมิน</span>` : "")}
-            <span>คณะฯ ${n}/${denom(p.id)}</span>${a != null ? `<span>เฉลี่ย <b class="num" style="color:var(--ink)">${fmt(a)}</b></span>` : ""}</div></div>
+            <span>คณะฯ ${n}/${denom(p.id)}</span>${a != null ? `<span class="pavg" aria-label="เฉลี่ย ${fmt(a)}"><small>เฉลี่ย</small> <b class="num">${fmt(a)}</b></span>` : ""}</div></div>
         ${ICON.chev}</button>`;
     }).join("") : `<div class="card empty">ยังไม่มีโครงการในทริปนี้</div>`}`;
   v.querySelectorAll("[data-pid]").forEach(b => b.addEventListener("click", () => go("project", {pid: b.dataset.pid})));
 }
 
 /* ---------- หน้าโครงการ ---------- */
+// โหมดของผู้ใช้ในโครงการนี้: block = ประเมินไม่ได้ (ยังไม่เปิด/ไม่ได้ร่วม), done = ประเมินแล้ว, wiz = ประเมินได้/กำลังแก้ไข
+function projMode(p){ if (evalBlock(p)) return "block"; return myEval(p.id) && !st.editing ? "done" : "wiz"; }
+function startSlot(p){
+  if (projMode(p) !== "wiz") return "";
+  const pend = !!(st.restored || st.dirty);
+  const lbl = st.editing ? (pend ? "แก้ไขต่อ" : "แก้ไขผลการประเมิน") : pend ? "ประเมินต่อ" : "เริ่มประเมิน";
+  return `${pend ? `<div class="startnote">กรอกค้างไว้${st.restored ? " เมื่อ " + hhmm(st.restored) : ""} · <b>ยังไม่ได้ส่งเข้าระบบ</b></div>` : ""}
+    <button class="btn startbtn" id="startEval">${lbl}</button>
+    ${st.editing ? `<div style="text-align:center;margin-top:6px"><button class="linkbtn" id="cancelEdit2">ยกเลิกการแก้ไข</button></div>` : ""}`;
+}
+// หน้าให้คะแนน (เต็มจอ) — ปุ่มย้อนกลับ/ปุ่มย้อนกลับของมือถือ พากลับหน้าโครงการโดยข้อมูลที่กรอกยังอยู่
+function enterWiz(){
+  st.wiz = true; st.wizOff = false;
+  try { history.pushState({v: "project", t: st.trip, p: st.pid, w: 1}, ""); } catch(e) {}
+  render(true); window.scrollTo(0, 0);
+}
+function leaveWiz(){
+  st.wiz = false; st.wizOff = true;
+  if (history.state && history.state.w) { st.skipPop = true; try { history.back(); } catch(e) { st.skipPop = false; } }
+}
+function exitWiz(){ leaveWiz(); render(true); window.scrollTo(0, 0); }
+function cancelEditing(){
+  dropLocal(st.pid); st.editing = false; st.dirty = false; st.draft = null; st.restored = null;
+  if (st.wiz) leaveWiz();
+  render(false); window.scrollTo(0, 0);
+}
 function renderProject(v){
   const p = proj(st.pid);
-  if (!p) { v.innerHTML = `<div class="empty">ไม่พบโครงการนี้</div>`; return; }
-  const t = trip(p.trip) || {open: true};
-  const tel = p.phone.replace(/[^\d+]/g, "");
-  const hasCoord = p.lat != null && p.lng != null;
-  v.innerHTML = `
-    <section class="card hero">
-      <div class="hero-top">${shield(p)}
-        <div><h1>${esc(p.name)}</h1>
-          <div style="margin-top:6px">${p.type ? `<span class="tag ${p.type}">${TYPE_TH[p.type]}</span>` : `<span class="tag closed">ยังไม่ระบุประเภทงาน</span>`}</div></div></div>
-      <dl class="facts">
-        <dt>สังกัด</dt><dd>${esc(p.dept)}</dd>
-        <dt>จังหวัด</dt><dd>${esc(p.province)}</dd>
-        <dt>นายช่างโครงการ</dt><dd>${esc(p.eng)}</dd>
-        ${hwSegs(p).length ? `<dt>ทางหลวง / กม.</dt><dd>${hwSegs(p).map(x => `<div>${esc(x)}</div>`).join("")}</dd>` : ""}
-        ${p.contractor ? `<dt>ผู้รับจ้าง</dt><dd>${esc(p.contractor)}</dd>` : ""}
-        ${p.progress != null ? `<dt>ผลงาน</dt><dd><div class="prog"><div class="meter"><i style="width:${Math.min(100, p.progress)}%"></i></div><b class="num">${fmt(p.progress)}%</b></div></dd>` : ""}
-      </dl>
-      <div class="acts">
-        <a class="act call" href="tel:${esc(tel)}" target="_blank" rel="noopener" aria-disabled="${tel ? "false" : "true"}">${ICON.phone} โทรหานายช่าง</a>
-        <a class="act" href="${hasCoord ? `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}` : "#"}" target="_blank" rel="noopener" aria-disabled="${hasCoord ? "false" : "true"}">${ICON.map} นำทาง Google Maps</a>
-      </div>
-      ${hasCoord && !p.coordOk ? `<div class="coordnote">พิกัดโดยประมาณ ยังไม่ใช่ตำแหน่งจริงของโครงการ</div>` : ""}
-    </section>
-    ${st.me.admin ? `<section class="card adm" id="adm"></section>` : ""}
-    <div id="mine"></div>
-    <section class="card others" id="others"></section>
-    <section class="card" id="photos" style="margin-top:12px;padding:16px"></section>`;
-  if (st.me.admin) renderAdmin(true);
+  if (!p) { st.wiz = false; v.innerHTML = `<div class="empty">ไม่พบโครงการนี้</div>`; return; }
   const block = evalBlock(p);
   if (!block && myEval(p.id) && !st.editing && loadLocal(p.id)) st.editing = true;   // มีการแก้ไขที่กรอกค้างไว้
-  if (block) {
-    $("mine").innerHTML = myEval(p.id) ? mineSummary(p) : `<div class="card notice">${esc(block)}</div>`;
-  } else if (myEval(p.id) && !st.editing) {
-    $("mine").innerHTML = mineSummary(p, true);
-  } else {
-    if (!st.draft || st.draft.pid !== p.id) startDraft(p);
-    renderWizard();
+  const mode = projMode(p);
+  if (mode === "wiz" && (!st.draft || st.draft.pid !== p.id)) startDraft(p);
+  if (mode !== "wiz") st.wiz = false;
+  else if (!st.wiz && !st.wizOff && st.restored) {   // กรอกค้างไว้ → กลับไปกรอกต่อที่ขั้นเดิมทันที
+    st.wiz = true; try { history.pushState({v: "project", t: st.trip, p: st.pid, w: 1}, ""); } catch(e) {}
   }
+  if (st.wiz) {
+    v.innerHTML = `<div class="focus"><div id="mine"></div></div>`;
+    renderWizard(); bindMine();
+    return;
+  }
+  const tel = p.phone.replace(/[^\d+]/g, "");
+  const hasCoord = p.lat != null && p.lng != null;
+  const line1 = [p.eng ? "นายช่าง " + esc(p.eng) : "", esc(p.dept), p.province ? "จ." + esc(p.province) : ""].filter(Boolean).join(" · ");
+  v.innerHTML = `
+    <section class="hero pv">
+      <div class="hero-top">${idCol(p)}
+        <div style="min-width:0"><h1>${esc(p.name)}</h1>
+          <div class="htags">${statusTag(p.id)}${p.type ? `<span class="tag ${p.type}">${TYPE_TH[p.type]}</span>` : `<span class="tag closed">ยังไม่ระบุประเภทงาน</span>`}</div></div></div>
+      <div class="plines">
+        ${line1 ? `<div>${line1}</div>` : ""}
+        ${hwSegs(p).map(x => `<div>${esc(x)}</div>`).join("")}
+        ${p.contractor ? `<div>ผู้รับจ้าง ${esc(p.contractor)}</div>` : ""}
+        ${p.progress != null ? `<div class="prog"><span>ผลงาน</span><div class="meter"><i style="width:${Math.min(100, p.progress)}%"></i></div><b class="num">${fmt(p.progress)}%</b></div>` : ""}
+      </div>
+    </section>
+    <div class="startslot" id="startslot">${startSlot(p)}</div>
+    <div class="acts">
+      <a class="act call" href="tel:${esc(tel)}" target="_blank" rel="noopener" aria-disabled="${tel ? "false" : "true"}">${ICON.phone} โทรหานายช่าง</a>
+      <a class="act" href="${hasCoord ? `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}` : "#"}" target="_blank" rel="noopener" aria-disabled="${hasCoord ? "false" : "true"}">${ICON.map} นำทาง Google Maps</a>
+    </div>
+    ${hasCoord && !p.coordOk ? `<div class="coordnote">พิกัดโดยประมาณ ยังไม่ใช่ตำแหน่งจริงของโครงการ</div>` : ""}
+    ${st.me.admin ? `<section class="card adm" id="adm"></section>` : ""}
+    <div id="mine"></div>
+    <section class="others" id="others"></section>
+    <section class="card" id="photos" style="margin-top:12px;padding:16px"></section>`;
+  if (st.me.admin) renderAdmin(true);
+  if (mode === "block") $("mine").innerHTML = myEval(p.id) ? mineSummary(p) : `<div class="card notice">${esc(block)}</div>`;
+  else if (mode === "done") $("mine").innerHTML = mineSummary(p, true);
   bindMine();
+  $("startslot").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.id === "startEval") enterWiz();
+    else if (b.id === "cancelEdit2") cancelEditing();
+  });
   renderOthers();
   if (!hasFeat("photos")) { $("photos").remove(); return; }
   renderGallery();
@@ -1453,13 +1709,13 @@ function renderWizard(){
     if (!type) body = `<div class="banner">โครงการนี้ยังไม่ได้ระบุประเภทงานในชีต "โครงการ" จึงยังให้คะแนนไม่ได้ กรุณาแจ้งผู้ดูแล</div>`;
     else {
       const mx = maxOf(type), hk = heavyKey(type);
-      body = `<h3>ให้คะแนน <span class="tag ${type}">${TYPE_TH[type]}</span></h3><p class="hint">เลื่อนแถบหรือกด − / + เพื่อให้คะแนนแต่ละหัวข้อ</p>
-        ${st.B.criteria.map(c => { const val = st.draft.scores[c.key] || 0, max = mx[c.key];
+      body = `<h3 class="h-score">ให้คะแนน <span class="tag ${type}">${TYPE_TH[type]}</span></h3><p class="hint">เลื่อนแถบหรือกด − / + เพื่อให้คะแนนแต่ละหัวข้อ</p>
+        <div class="critbox">${st.B.criteria.map(c => { const val = st.draft.scores[c.key] || 0, max = mx[c.key];
           return `<div class="crit ${c.key === hk ? "heavy" : ""}">
             <div class="r1"><span class="lbl" id="l-${esc(c.key)}">${esc(c.label)}</span><span class="val"><span id="v-${esc(c.key)}">${val}</span> <small>/ ${max}</small></span></div>
             <div class="r2"><button type="button" class="step-btn" data-k="${esc(c.key)}" data-d="-1" aria-label="ลดคะแนน">−</button>
               <input type="range" min="0" max="${max}" step="1" value="${val}" data-k="${esc(c.key)}" aria-labelledby="l-${esc(c.key)}" style="--p:${max ? val / max * 100 : 0}%">
-              <button type="button" class="step-btn" data-k="${esc(c.key)}" data-d="1" aria-label="เพิ่มคะแนน">+</button></div></div>`; }).join("")}
+              <button type="button" class="step-btn" data-k="${esc(c.key)}" data-d="1" aria-label="เพิ่มคะแนน">+</button></div></div>`; }).join("")}</div>
         <div class="totalbar" aria-live="polite"><span>คะแนนรวม</span><span><b id="tot">${draftTotal()}</b> <small>/ 100</small></span></div>
         ${hasFeat("complexity") ? cxInput() : ""}`;
     }
@@ -1495,16 +1751,22 @@ function renderWizard(){
   } else {
     const mx = type ? maxOf(type) : {};
     const list = (arr, other) => { const a = [...arr]; other.forEach(o => { if (o.trim()) a.push("อื่น ๆ: " + o.trim()); }); return a.length ? `<ul>${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<div class="muted" style="font-size:.9rem">ไม่ได้ระบุ</div>`; };
-    body = `<h3>ตรวจสอบก่อนบันทึก</h3><p class="hint">แตะ "ย้อนกลับ" เพื่อแก้ไขได้</p><div class="review">
-      ${st.me.scorer ? `<dl>${st.B.criteria.map(c => `<dt>${esc(c.label)}</dt><dd>${st.draft.scores[c.key] || 0} / ${mx[c.key] ?? "–"}</dd>`).join("")}</dl>
+    const eb = k => steps.includes(k) ? `<button type="button" class="linkbtn rvedit" data-gostep="${steps.indexOf(k)}" aria-label="แก้ไข${STEP_TH[k]}">แก้ไข</button>` : "";
+    const nP = st.draft.pros.length + st.draft.prosOther.filter(o => o.trim()).length, nC = st.draft.cons.length + st.draft.consOther.filter(o => o.trim()).length;
+    const pics = st.me.scorer && st.draft.photos ? st.draft.photos.filter(x => x.mode !== "none") : null;
+    body = `<h3>ตรวจสอบก่อนบันทึก</h3><p class="hint">แตะ "แก้ไข" เพื่อกลับไปแก้ขั้นนั้น หรือ "ย้อนกลับ"</p><div class="review">
+      ${st.me.scorer ? `<section class="rvb"><div class="rvh"><b>คะแนน</b>${eb("score")}</div>
+        <dl>${st.B.criteria.map(c => `<dt>${esc(c.label)}</dt><dd>${st.draft.scores[c.key] || 0} / ${mx[c.key] ?? "–"}</dd>`).join("")}</dl>
         <div class="totalbar"><span>คะแนนรวม</span><span><b>${draftTotal()}</b> <small>/ 100</small></span></div>
-        ${hasFeat("complexity") ? `<h4>ระดับความยุ่งยาก / ซับซ้อน</h4><div>${cxLine(st.draft.complexity || 1, 20)} <span class="muted" style="font-size:.9rem">${CX_TH[st.draft.complexity || 1]}</span></div>` : ""}` : ""}
-      <h4>ข้อดี</h4>${list(st.draft.pros, st.draft.prosOther)}
-      <h4>ข้อด้อย</h4>${list(st.draft.cons, st.draft.consOther)}
-      <h4>ปัญหาที่พบ</h4><ol style="margin:0;padding-left:20px;font-size:.93rem">${st.draft.problems.filter(x => x.trim()).map(x => `<li>${esc(x)}</li>`).join("")}</ol>
-      ${st.me.scorer && st.draft.photos ? `<h4>รูปปัญหา</h4>${st.draft.photos.some(x => x.mode !== "none")
-        ? `<div class="pgrid">${st.draft.photos.filter(x => x.mode !== "none").map(x => `<div class="pcard"><img src="${imgSrc(x.thumb)}" alt=""><div class="cap">${esc(x.caption)}</div></div>`).join("")}</div>`
-        : `<div class="muted" style="font-size:.9rem">ไม่มีรูป</div>`}` : ""}
+        ${hasFeat("complexity") ? `<h4>ระดับความยุ่งยาก / ซับซ้อน</h4><div>${cxLine(st.draft.complexity || 1, 20)} <span class="muted" style="font-size:.9rem">${CX_TH[st.draft.complexity || 1]}</span></div>` : ""}</section>` : ""}
+      <section class="rvb"><div class="rvh"><b>ข้อดี ${nP} ข้อ · ข้อด้อย ${nC} ข้อ</b>${eb("pc")}</div>
+        <h4>ข้อดี</h4>${list(st.draft.pros, st.draft.prosOther)}
+        <h4>ข้อด้อย</h4>${list(st.draft.cons, st.draft.consOther)}</section>
+      <section class="rvb"><div class="rvh"><b>ปัญหาที่พบ</b>${eb("prob")}</div>
+        <ol style="margin:0;padding-left:20px;font-size:.93rem">${st.draft.problems.filter(x => x.trim()).map(x => `<li>${esc(x)}</li>`).join("")}</ol></section>
+      ${pics ? `<section class="rvb"><div class="rvh"><b>รูปปัญหา ${pics.length} รูป</b>${eb("photo")}</div>${pics.length
+        ? `<div class="pgrid">${pics.map(x => `<div class="pcard"><img src="${imgSrc(x.thumb)}" alt=""><div class="cap">${esc(x.caption)}</div></div>`).join("")}</div>`
+        : `<div class="muted" style="font-size:.9rem">ไม่มีรูป</div>`}</section>` : ""}
     </div>`;
   }
   const last = st.step === steps.length - 1;
@@ -1516,12 +1778,13 @@ function renderWizard(){
     <div class="stepnow"><b>${STEP_TH[steps[st.step]]}</b><span>ขั้นที่ ${st.step + 1} จาก ${steps.length}</span></div>
     ${body}
     <div class="navbtns">
-      <button class="btn ghost" id="prev" ${st.step === 0 ? "disabled" : ""}>ย้อนกลับ</button>
+      <button class="btn ghost" id="prev">${st.step === 0 ? "ยกเลิก" : "ย้อนกลับ"}</button>
       ${last ? `<button class="btn ok" id="save" ${st.saving ? "disabled" : ""}>${st.saving ? "กำลังบันทึก…" : "บันทึกผลการประเมิน"}</button>`
              : `<button class="btn" id="next" ${nextDisabled ? "disabled" : ""}>ถัดไป</button>`}
     </div>
     ${myEval(p.id) ? `<div style="text-align:center;margin-top:10px"><button class="linkbtn" id="cancelEdit">ยกเลิกการแก้ไข</button></div>` : ""}
   </section>`;
+  if (st.view === "project" && st.wiz) $("bar-title").textContent = `${STEP_TH[cur]} · โครงการ ${p.id}`;
 }
 function bindMine(){
   const m = $("mine");
@@ -1553,15 +1816,17 @@ function bindMine(){
       b.setAttribute("aria-pressed", String(i < 0)); st.dirty = true; saveLocal();
     }
     else if (b.id === "next") { st.step++; if (st.dirty) saveLocal(); renderWizard(); $("mine").scrollIntoView({behavior: "smooth", block: "start"}); }
+    else if (b.dataset.gostep != null) { st.step = Math.max(0, Math.min(+b.dataset.gostep, stepList().length - 1)); if (st.dirty) saveLocal(); renderWizard(); window.scrollTo(0, 0); }
+    else if (b.id === "prev" && st.step === 0) { if (st.editing && !st.dirty) cancelEditing(); else exitWiz(); }
     else if (b.id === "prev") { st.step--; if (st.dirty) saveLocal(); renderWizard(); $("mine").scrollIntoView({behavior: "smooth", block: "start"}); }
     else if (b.id === "discardLocal") discardLocal();
     else if (b.dataset.mic) micToggle(b);
     else if (b.dataset.phdel != null) { st.draft.photos[+b.dataset.phdel] = {mode: "none", caption: ""}; st.dirty = true; saveLocal(); renderWizard(); }
     else if (b.id === "reloadPhotos") { delete st.photos[st.pid]; loadPhotos(st.pid, true); }
     else if (b.id === "save") save();
-    else if (b.id === "editMine") { st.editing = true; startDraft(proj(st.pid)); renderWizard(); }
+    else if (b.id === "editMine") { st.editing = true; startDraft(proj(st.pid)); enterWiz(); }
     else if (b.id === "clearMine") clearMine();
-    else if (b.id === "cancelEdit") { dropLocal(st.pid); st.editing = false; st.dirty = false; st.draft = null; $("mine").innerHTML = mineSummary(proj(st.pid), true); }
+    else if (b.id === "cancelEdit") cancelEditing();
   });
 }
 /* ---------- พูดแทนพิมพ์ (ใช้ระบบรู้จำเสียงของเบราว์เซอร์ ภาษาไทย) ---------- */
@@ -1632,7 +1897,7 @@ async function loadPhotos(pid, force){
   if (!here()) return;
   renderGallery();
   if (st.draft && st.draft.pid === pid && st.draft.photos === null) { if (Array.isArray(st.photos[pid])) initPhotos(proj(pid)); photoStepRefresh(pid); }
-  else if ($("mine") && !$("mine").querySelector(".steps") && myEval(pid)) { const p = proj(pid); $("mine").innerHTML = mineSummary(p, !evalBlock(p) && !st.editing); }
+  else if ($("mine") && !$("mine").querySelector(".steps") && myEval(pid) && projMode(proj(pid)) !== "wiz") { const p = proj(pid); $("mine").innerHTML = mineSummary(p, !evalBlock(p) && !st.editing); }
 }
 // วาดขั้นตอนรูปใหม่ เฉพาะเมื่อกำลังอยู่ที่ขั้นตอนรูป (ไม่รบกวนการพิมพ์ในขั้นตอนอื่น)
 function photoStepRefresh(pid){
@@ -1702,21 +1967,25 @@ function renderOthers(){
   const el = $("others"); if (!el) return;
   const p = proj(st.pid), all = evalsFor(p.id).sort((a, b) => order(a.evaluator) - order(b.evaluator));
   const sc = all.filter(e => e.scorer && e.total != null);
-  let h = `<h3>คะแนนจากคณะกรรมการ <small>ประเมินแล้ว ${sc.length}/${denom(p.id)} ท่าน</small></h3>`;
-  if (!all.length) { el.innerHTML = h + `<p class="muted" style="margin:0">ยังไม่มีผู้ประเมินโครงการนี้</p>`; return; }
+  const cxOn = hasFeat("complexity"), cxA = avgCx(p.id);
+  const dShort = t => { const d = new Date(t); return isNaN(d) ? "" : d.toLocaleDateString("th-TH", {day: "numeric", month: "short"}) + " " + hhmm(t); };
+  let h = `<div class="avgcard"><div class="l"><div class="lb">คะแนนเฉลี่ย · ${sc.length} จาก ${denom(p.id)} ท่าน</div><div class="big num">${sc.length ? fmt(avgTotal(p.id)) : "–"}</div></div>
+    ${cxOn && cxA != null ? `<div class="r">${starsSvg(cxA, 18)}<div class="lb">ความยุ่งยาก ${f1(cxA)} <span class="cxstar">★</span></div></div>` : ""}</div>
+    <div class="ohead"><h3>คะแนนรายกรรมการ</h3>${sc.length ? `<span class="repbtn">${repBtn(p.id)}</span>` : ""}</div>`;
+  if (!all.length) { el.innerHTML = h + `<p class="muted" style="margin:0 2px">ยังไม่มีผู้ประเมินโครงการนี้</p>`; return; }
   if (sc.length) {
     const mx = p.type ? maxOf(p.type) : {};
     const od = st.me.admin ? outliersOf(p.id) : {list: []}, odd = new Map(od.list.map(x => [x.e, x.d]));
     if (od.list.length) h += `<div class="banner">⚠ มีคะแนนที่ห่างจากค่ากลางของโครงการ (${fmt(od.median)}) ตั้งแต่ ${OUTLIER} คะแนนขึ้นไป ${od.list.length} ท่าน ควรทวนกับกรรมการก่อนปิดการประเมิน (เผื่อกดผิด)</div>`;
-    const cxOn = hasFeat("complexity"), cxA = avgCx(p.id);
-    h += `<div class="tw"><table class="tbl"><thead><tr><th>กรรมการ</th>${cxOn ? `<th class="r">ความยุ่งยาก</th>` : ""}<th class="r">รวม</th></tr></thead><tbody>
-      ${sc.map(e => `<tr class="${st.me && e.evaluator === st.me.name ? "me" : ""}${odd.has(e) ? " odd" : ""}"><td>${esc(e.evaluator)}${st.me && e.evaluator === st.me.name ? " (ท่าน)" : ""}${odd.has(e) ? `<span class="oflag">⚠ ${odd.get(e) > 0 ? "สูง" : "ต่ำ"}กว่าค่ากลาง ${fmt(Math.abs(odd.get(e)))} คะแนน</span>` : ""}</td>${cxOn ? `<td class="r">${e.complexity ? `${e.complexity} <span class="cxstar">★</span>` : "–"}</td>` : ""}<td class="r">${e.total}</td></tr>`).join("")}
-      <tr class="tot"><td>เฉลี่ยรวม</td>${cxOn ? `<td class="r">${cxA != null ? `${f1(cxA)} <span class="cxstar">★</span>` : "–"}</td>` : ""}<td class="r">${fmt(avgTotal(p.id))}</td></tr></tbody></table></div>
-      <details style="margin-top:8px"><summary class="muted" style="cursor:pointer;font-size:.9rem">ดูคะแนนเฉลี่ยรายหัวข้อ</summary>
+    h += `<div class="elist">${sc.map(e => { const me = !!(st.me && e.evaluator === st.me.name);
+      const sub = [cxOn && e.complexity ? `ความยุ่งยาก ${e.complexity} <span class="cxstar">★</span>` : "", e.at ? dShort(e.at) : ""].filter(Boolean).join(" · ");
+      return `<div class="erow${me ? " me" : ""}${odd.has(e) ? " odd" : ""}">${avatarHtml(e.evaluator)}
+        <div class="t"><div class="n">${esc(e.evaluator)}${me ? " (ท่าน)" : ""}</div>${sub ? `<div class="s">${sub}</div>` : ""}${odd.has(e) ? `<span class="oflag">⚠ ${odd.get(e) > 0 ? "สูง" : "ต่ำ"}กว่าค่ากลาง ${fmt(Math.abs(odd.get(e)))} คะแนน</span>` : ""}</div>
+        <b class="num">${e.total}</b></div>`; }).join("")}</div>
+      <details class="crit-det"><summary>ดูคะแนนเฉลี่ยรายหัวข้อ</summary>
       <table class="tbl" style="margin-top:6px"><tbody>${st.B.criteria.map(c => `<tr><td>${esc(c.label)}</td><td class="r">${fmt(sc.reduce((a, e) => a + (+e.scores[c.key] || 0), 0) / sc.length)} / ${mx[c.key] ?? "–"}</td></tr>`).join("")}</tbody></table></details>`;
   }
   if (sc.length && p.type) h += radarBlock(p);
-  if (sc.length) h += `<div class="repbtn">${repBtn(p.id)}</div>`;
   h += tallyBlock(all);
   el.innerHTML = h;
   el.querySelectorAll("[data-rep]").forEach(b => b.addEventListener("click", () => openReport(p)));
@@ -2109,7 +2378,8 @@ async function save(){
     const r = await gsT(withPics ? 180000 : 30000, "saveEval", st.me.code, payload); st.evals = r.evals; st.ses = r.sessions;
     dropLocal(p.id);   // ส่งเข้าระบบสำเร็จแล้วจึงลบร่างในเครื่อง
     if (payload.photos) { delete st.photos[p.id]; setTimeout(() => loadPhotos(p.id), 50); }
-    st.dirty = false; st.editing = false; st.saving = false; st.draft = null;
+    st.dirty = false; st.editing = false; st.saving = false; st.draft = null; st.restored = null;
+    if (st.wiz) leaveWiz();
     const e = myEval(p.id);
     const w = document.createElement("div"); w.className = "stamp-wrap";
     w.innerHTML = `<div class="stamp"><div class="ring"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
@@ -2117,7 +2387,7 @@ async function save(){
     document.body.appendChild(w);
     setTimeout(() => { w.remove(); checkAlerts(); }, 1500);
     w.addEventListener("click", () => w.remove());
-    render(false);
+    render(false); window.scrollTo(0, 0);
   } catch(err) {
     st.saving = false; renderWizard();
     const m = err && err.message || "";
@@ -2142,7 +2412,7 @@ function renderSummary(v){
           ${engLine(p) ? `<div class="peng">${engLine(p)}</div>` : ""}
           <div class="pmeta">${statusTag(p.id)} <span class="pill ${n >= denom(p.id) ? "full" : ""}">${n}/${denom(p.id)}</span> ${p.type ? `<span class="tag ${p.type}">${TYPE_TH[p.type]}</span>` : ""}</div></div>
         <div class="score"><b>${fmt(a)}</b><span>เฉลี่ยรวม</span></div></button>
-        ${n ? repBtn(p.id) : ""}</div>`; }).join("") : `<div class="card empty">ไม่มีโครงการ</div>`}`;
+        ${n ? `<div class="sfoot">${hasFeat("complexity") && avgCx(p.id) != null ? cxLine(avgCx(p.id), 15) : "<span></span>"}${repBtn(p.id)}</div>` : ""}</div>`; }).join("") : `<div class="card empty">ไม่มีโครงการ</div>`}`;
   v.querySelectorAll("select[data-st]").forEach(sl => sl.addEventListener("change", () => { st.sumTrip = sl.value; render(false); }));
   v.querySelectorAll("[data-sp]").forEach(b => b.addEventListener("click", () => openSheet(b.dataset.sp)));
   v.querySelectorAll("[data-rep]").forEach(b => b.addEventListener("click", () => openReport(proj(b.dataset.rep))));
@@ -2298,11 +2568,11 @@ function renderDocs(v){
       <div id="docForm"></div></section>` : ""}
     ${st.docsErr && !D ? `<div class="banner">โหลดรายการเอกสารไม่สำเร็จ ${/offline/.test(st.docsErr) ? "กรุณาตรวจสอบอินเทอร์เน็ต" : esc(st.docsErr)}</div>` : ""}
     ${!D ? (st.docsErr ? "" : `<div class="empty">กำลังโหลด…</div>`)
-      : D.length ? D.map(d => `<section class="card doc" style="margin-bottom:10px"><div class="ic">PDF</div>
+      : D.length ? `<div class="doclist">${D.map(d => `<section class="doc"><div class="ic">PDF</div>
           <div class="t"><b>${esc(d.name)}${isNewDoc(d) ? `<span class="newb" aria-label="เอกสารใหม่">New</span>` : ""}</b><span>${[d.note && esc(d.note), d.kb ? (d.kb >= 1024 ? fmt(d.kb / 1024) + " MB" : d.kb + " KB") : "",
             d.at ? new Date(d.at).toLocaleDateString("th-TH", {day: "numeric", month: "short", year: "2-digit"}) : ""].filter(Boolean).join(" · ")}</span></div>
-          <div style="display:flex;flex-direction:column;gap:6px"><button class="smallbtn" data-dl="${esc(d.id)}">${ICON.dl} ดาวน์โหลด</button>
-          ${st.me.admin ? `<button class="smallbtn" data-dhide="${esc(d.id)}" style="color:var(--bad)">ซ่อน</button>` : ""}</div></section>`).join("")
+          <div class="dacts"><button class="dlbtn" data-dl="${esc(d.id)}" aria-label="ดาวน์โหลด ${esc(d.name)}" title="ดาวน์โหลด">${ICON.dl}</button>
+          ${st.me.admin ? `<button class="linkbtn" data-dhide="${esc(d.id)}" style="color:var(--bad);border-color:transparent">ซ่อน</button>` : ""}</div></section>`).join("")}</div>`
       : `<div class="empty">ยังไม่มีเอกสาร</div>`}
     ${st.me.admin ? `<p class="muted" style="font-size:.86rem">เพิ่มเอกสารได้อีกทาง: ใส่ชื่อและลิงก์ Google Drive ของไฟล์ในชีต "เอกสาร" · "ซ่อน" จะไม่ลบไฟล์ใน Drive</p>` : ""}`;
   if (docsReq) docsBusy(true);
@@ -2336,14 +2606,15 @@ async function uploadDoc(){
   catch(e) { b.disabled = false; b.textContent = "อัปโหลด"; toast(e.message && !/offline/.test(e.message) ? e.message : "อัปโหลดไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ต"); }
 }
 async function downloadDoc(id, btn){
-  const t = btn.innerHTML; btn.disabled = true; btn.textContent = "กำลังโหลด…";
+  const t = btn.innerHTML; btn.disabled = true;
+  if (btn.classList.contains("dlbtn")) btn.classList.add("busy"); else btn.textContent = "กำลังโหลด…";
   try {
     const r = await gsT(300000, "getDoc", st.me.code, id);
     const bin = atob(r.data), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
     await saveFile(new Blob([u8], {type: r.mime || "application/pdf"}), r.name || "เอกสาร.pdf");
     markDocSeen(id);
   } catch(e) { if (e && e.name !== "AbortError") toast(e.message && !/offline/.test(e.message) ? e.message : "ดาวน์โหลดไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ต"); }
-  finally { btn.disabled = false; btn.innerHTML = t; }
+  finally { btn.disabled = false; btn.classList.remove("busy"); btn.innerHTML = t; }
 }
 async function saveFile(blob, name){
   const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -2433,25 +2704,29 @@ function renderDash(v){
   const bestCard = (x, lbl, col) => `<button class="card" data-go="${esc(x.p.id)}"><div class="lb" style="color:var(--${col})">${lbl}</div>
     <div class="pn">${esc(x.p.id)} ${esc(x.p.name)}</div><div class="muted" style="font-size:.88rem">${engLine(x.p)}</div><div class="big">${fmt(x.a)}</div></button>`;
 
-  v.innerHTML = `<div data-inst>${installCard()}</div><div class="toolbar" style="margin-top:4px"><h2 class="sec" style="margin:0">ภาพรวมการประเมิน</h2>
-      <button class="smallbtn" id="openPres">📺 โหมดนำเสนอ</button></div>
-    ${drafts.length ? `<section class="card dpanel" style="margin:0 0 12px;border:2px solid var(--warn)"><h3>กรอกค้างไว้ · ยังไม่ได้ส่งเข้าระบบ ${drafts.length} โครงการ</h3>${drafts.map(p => link(p, "", "เก็บในเครื่องเมื่อ " + hhmm(loadLocal(p.id).at))).join("")}</section>` : ""}
-    ${todo.length ? `<section class="card dpanel" style="margin:0 0 12px;border:2px solid var(--lane)"><h3>งานของท่าน · รอประเมิน ${todo.length} โครงการ</h3>${todo.map(p => link(p)).join("")}</section>` : ""}
-    <div class="kpis">
+  const openP = P.filter(p => ses(p.id).status === "open");
+  const openRow = p => { const c = ses(p.id).count, g = Math.min(scored(p.id).length, c || 0), r = remainingOf(p.id);
+    const left = !r ? "" : r.n === 0 ? `<span class="okline">ลงคะแนนครบแล้ว${st.me.admin ? " · รอปิดการประเมิน" : ""}</span>`
+      : st.me.admin && r.names && r.n <= 3 ? "ยังไม่ลงคะแนน: " + r.names.map(esc).join(", ") : `ยังไม่ลงคะแนน ${r.n} ท่าน`;
+    return `<button class="orow" data-go="${esc(p.id)}">${shield(p, true)}<span class="t"><span class="nm1">${esc(p.name)}</span>
+      <span class="pr"><span class="meter"><i style="width:${c ? g / c * 100 : 0}%"></i></span><span class="num">${g}/${c}</span></span>${left ? `<span class="s">${left}</span>` : ""}</span>${ICON.chev}</button>`; };
+  const KPI = `<div class="kpis kpi2">
       <div class="card kpi hero"><div class="lb">คะแนนเฉลี่ยทุกโครงการ</div>
-        <div class="big">${fmt(overall)} <small>/ 100</small></div><div class="sub">จาก ${sp.length} โครงการที่มีคะแนน</div></div>
+        <div class="big">${fmt(overall)}</div><div class="sub">/ 100 · ${sp.length} โครงการ</div></div>
       <div class="card kpi"><div class="lb">ความคืบหน้า</div>
-        <div class="big">${prog == null ? "–" : Math.round(prog)}<small>${prog == null ? "" : "%"}</small></div>
-        <div class="meter" style="margin:8px 0 0"><i style="width:${prog || 0}%"></i></div>
-        <div class="sub">ประเมินแล้ว ${got}/${exp} จากผู้เข้าร่วม</div></div>
-      <div class="card kpi"><div class="lb">โครงการทั้งหมด</div><div class="big">${P.length}</div>
-        <div class="sub" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px"><span class="tag open">เปิด ${cnt.open}</span><span class="tag pending">รอ ${cnt.pending}</span><span class="tag closed">ปิด ${cnt.closed}</span></div></div>
-    </div>
-    <section class="card dpanel"><h3>จำนวนโครงการตามช่วงคะแนน</h3>
-      <div class="bandrow">${bands.map(b => `<div class="bandc" style="border-top-color:${BC[b.c]}"><b>${b.n}</b><span>${b.l}</span></div>`).join("")}</div></section>
+        <div class="big">${cnt.closed}<small> / ${P.length}</small></div><div class="sub">โครงการปิดแล้ว · เปิด ${cnt.open} · รอ ${cnt.pending}</div>
+        <div class="meter" style="margin:8px 0 0" aria-hidden="true"><i style="width:${prog || 0}%"></i></div>
+        <div class="sub">ลงคะแนนแล้ว ${got}/${exp}${prog == null ? "" : ` (${Math.round(prog)}%)`}</div></div>
+    </div>`;
+  v.innerHTML = `<div data-inst>${installCard()}</div><div class="toolbar dhead"><h2 class="sec">ภาพรวมการประเมิน</h2>
+      <button class="smallbtn tonal" id="openPres"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v12H3zM8 21h8M12 17v4"/></svg>โหมดนำเสนอ</button></div>
+    ${KPI}
+    ${drafts.length ? `<section class="card dpanel pdraft"><h3>กรอกค้างไว้ · ยังไม่ได้ส่งเข้าระบบ ${drafts.length} โครงการ</h3>${drafts.map(p => link(p, "", "เก็บในเครื่องเมื่อ " + hhmm(loadLocal(p.id).at))).join("")}</section>` : ""}
+    ${todo.length ? `<section class="card dpanel ptodo"><h3>งานของท่าน · รอประเมิน ${todo.length} โครงการ</h3>${todo.map(p => link(p)).join("")}</section>` : ""}
+    <section class="card dpanel bandlist"><h3>ช่วงคะแนน</h3>
+      ${[...bands].reverse().map(b => `<div class="bl"><i style="background:${BC[b.c]}"></i><span>${b.l}</span><b class="num">${b.n}</b></div>`).join("")}</section>
+    ${openP.length ? `<section class="openlist"><h3>กำลังเปิดประเมิน <small>${openP.length} โครงการ</small></h3>${openP.map(openRow).join("")}</section>` : ""}
     ${best ? `<div class="bw">${bestCard(best, "คะแนนสูงสุด", "ok")}${worst ? bestCard(worst, "คะแนนต่ำสุด", "bad") : ""}</div>` : ""}
-    ${adminDone.length ? `<section class="card dpanel" style="border:2px solid var(--ok)"><h3>ลงคะแนนครบแล้ว · รอปิดการประเมิน</h3>${adminDone.map(p => link(p, `<span class="pill">${ses(p.id).count}/${ses(p.id).count}</span>`)).join("")}</section>` : ""}
-    ${adminOpen.length ? `<section class="card dpanel"><h3>เปิดอยู่ แต่ยังประเมินไม่ครบ</h3>${adminOpen.map(p => link(p, `<span class="pill">${Math.min(scored(p.id).length, ses(p.id).count)}/${ses(p.id).count}</span>`, leftOf(p))).join("")}</section>` : ""}
     <section class="card dpanel"><h3>ความคืบหน้ารายทริป</h3>
       ${st.B.trips.map(t => { const ps = tripProjs(t.no); let e = 0, g = 0; ps.forEach(p => { const c = ses(p.id).count; if (c) { e += c; g += Math.min(scored(p.id).length, c); } });
         const as = ps.map(p => avgTotal(p.id)).filter(x => x != null);
@@ -2481,23 +2756,28 @@ function chartRows(){
 }
 function renderChart(v){
   const rows = chartRows();
-  v.innerHTML = `<div class="toolbar"><h2 class="sec" style="margin-top:4px">คะแนนเฉลี่ยรวมรายโครงการ</h2>
-      <button class="smallbtn" id="chartPdf"${rows.length ? "" : " disabled"}>${ICON.dl} PDF</button></div>
-    ${tripFilter(st.chartTrip, "ct")}
-    <div class="sortlbl">เรียงลำดับ</div>
-    <div class="seg sort3" role="group" aria-label="เรียงลำดับ">
-      <button data-cs="desc" aria-pressed="${st.chartSort === "desc"}" aria-label="คะแนนมากไปน้อย">มาก → น้อย</button>
-      <button data-cs="asc" aria-pressed="${st.chartSort === "asc"}" aria-label="คะแนนน้อยไปมาก">น้อย → มาก</button>
-      <button data-cs="trip" aria-pressed="${st.chartSort === "trip"}">ตามทริป</button></div>
-    <div class="legend wtl"><span><span class="shield sm"><b class="wt">จ</b></span>จ้างเหมา</span>
-      <span><span class="shield sm self"><b class="wt">ด</b></span>ดำเนินการเอง</span></div>
-    <div class="card">${rows.length ? `<div style="padding:14px 16px 0"><div class="bands">
-      <span><i class="b-red"></i>ต่ำกว่า 60.00</span><span><i class="b-orange"></i>60.00–69.99</span><span><i class="b-yellow"></i>70.00–79.99</span>
-      <span><i class="b-lgreen"></i>80.00–89.99</span><span><i class="b-dgreen"></i>90.00–100</span></div></div><div class="bars">${rows.map(({p, a, n}, i) => `${st.chartSort === "trip" && (i === 0 || rows[i - 1].p.trip !== p.trip) ? `<div class="bgrp">ทริปที่ ${p.trip} · ${esc((trip(p.trip) || {}).name || "")}</div>` : ""}<div class="bar">${shield(p, true)}
-      <div style="min-width:0"><div class="nm">${esc(p.name)}</div><div class="eng">${[engLine(p), `ประเมิน ${n} ท่าน`].filter(Boolean).join(" · ")}</div>
-      ${hasFeat("complexity") && avgCx(p.id) != null ? `<div class="eng" style="margin-top:2px">ความยุ่งยาก ${cxLine(avgCx(p.id), 14)}</div>` : ""}
-      <div class="trow"><div class="track"><div class="fill ${band(a)}" style="width:${Math.max(0, Math.min(100, a))}%"></div></div><span class="v">${fmt(a)}</span></div></div></div>`).join("")}</div>`
-      : `<div class="empty">ยังไม่มีโครงการที่ได้รับคะแนน</div>`}</div>`;
+  const avg = rows.length ? rows.reduce((t, r) => t + r.a, 0) / rows.length : null;
+  const hi = rows.length ? rows.reduce((m, r) => r.a > m.a ? r : m) : null, lo = rows.length > 1 ? rows.reduce((m, r) => r.a < m.a ? r : m) : null;
+  const chk = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+  const sc = (k, lbl, aria) => `<button class="chip" data-cs="${k}" aria-pressed="${st.chartSort === k}"${aria ? ` aria-label="${aria}"` : ""}>${st.chartSort === k ? chk : ""}${lbl}</button>`;
+  v.innerHTML = `<section class="chero"><div class="l"><div class="lb">เฉลี่ย${st.chartTrip === "all" ? "ทุกทริป" : "ทั้งทริป"} · ${rows.length} โครงการ</div><div class="big num">${fmt(avg)}</div>
+      <div class="sub">${hi ? `สูงสุด ${esc(hi.p.id)} · ${fmt(hi.a)}` : "ยังไม่มีโครงการที่ได้รับคะแนน"}${lo ? ` &nbsp; ต่ำสุด ${esc(lo.p.id)} · ${fmt(lo.a)}` : ""}</div></div>
+      <svg class="ic" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg></section>
+    <h2 class="sec ctitle">คะแนนเฉลี่ยรวมรายโครงการ</h2>
+    <div class="chips" role="group" aria-label="ตัวกรองและการเรียง">
+      <label class="chip dd"><select data-ct aria-label="เลือกทริป"><option value="all"${st.chartTrip === "all" ? " selected" : ""}>ทุกทริป</option>
+        ${st.B.trips.map(t => `<option value="${t.no}"${String(st.chartTrip) === String(t.no) ? " selected" : ""}>ทริป ${t.no} · ${esc(t.name)}</option>`).join("")}</select></label>
+      ${sc("desc", "มาก → น้อย", "คะแนนมากไปน้อย")}${sc("asc", "น้อย → มาก", "คะแนนน้อยไปมาก")}${sc("trip", "ตามทริป")}
+      <button class="chip pdf" id="chartPdf"${rows.length ? "" : " disabled"}>${ICON.dl} PDF</button></div>
+    ${rows.length ? `<div class="bars">${rows.map(({p, a, n}, i) => `${st.chartSort === "trip" && (i === 0 || rows[i - 1].p.trip !== p.trip) ? `<div class="bgrp">ทริปที่ ${p.trip} · ${esc((trip(p.trip) || {}).name || "")}</div>` : ""}<div class="bar">${shield(p, true)}
+      <div style="min-width:0"><div class="nm">${esc(p.name)}</div>
+      <div class="eng">${hasFeat("complexity") && avgCx(p.id) != null ? cxLine(avgCx(p.id), 14) + " · " : ""}ประเมิน ${n} ท่าน</div>
+      <div class="track" aria-hidden="true"><div class="fill ${band(a)}" style="width:${Math.max(0, Math.min(100, a))}%"></div></div></div>
+      <span class="v">${fmt(a)}</span></div>`).join("")}</div>
+      <div class="bands cleg"><span><i class="b-dgreen"></i>90–100</span><span><i class="b-lgreen"></i>80–89.99</span><span><i class="b-yellow"></i>70–79.99</span>
+        <span><i class="b-orange"></i>60–69.99</span><span><i class="b-red"></i>ต่ำกว่า 60</span></div>
+      <div class="legend wtl"><span><span class="shield sm"><b class="wt">จ</b></span>จ้างเหมา</span><span><span class="shield sm self"><b class="wt">ด</b></span>ดำเนินการเอง</span></div>`
+      : `<div class="card empty">ยังไม่มีโครงการที่ได้รับคะแนน</div>`}`;
   v.querySelectorAll("select[data-ct]").forEach(sl => sl.addEventListener("change", () => { st.chartTrip = sl.value; render(false); }));
   v.querySelectorAll("[data-cs]").forEach(b => b.addEventListener("click", () => { st.chartSort = b.dataset.cs; render(false); }));
   $("chartPdf").addEventListener("click", async e => {
@@ -2659,7 +2939,10 @@ async function popAlert(p, k, r){
     done: [`โครงการ ${p.id} ลงคะแนนครบแล้ว`, `${p.name}\nกรรมการลงคะแนนครบ ${r.total}/${r.total} ท่าน\nตรวจทานคะแนนแล้วกดปิดการประเมินได้ที่หน้าโครงการ`, "ไปที่โครงการ"],
     mine: [`รอผลการประเมินของท่าน`, `โครงการ ${p.id} ${p.name}\nเหลือกรรมการที่ยังไม่ลงคะแนน ${r.n} ท่าน (รวมท่าน)`, "ไปให้คะแนน"]
   }[k];
-  if (await ask(M[1], {title: M[0], ok: M[2], cancel: "ปิด"})) go("project", {pid: p.id, trip: p.trip});
+  if (await ask(M[1], {title: M[0], ok: M[2], cancel: "ปิด"})) {
+    await go("project", {pid: p.id, trip: p.trip});
+    if (k === "mine" && st.view === "project" && st.pid === p.id && !st.wiz && projMode(p) === "wiz") enterWiz();
+  }
 }
 
 /* ===================== อัปเดตอัตโนมัติ ===================== */
@@ -2682,13 +2965,17 @@ async function refresh(){
 }
 function softRender(){
   if (st.view === "project") {
-    renderOthers();
     const p = proj(st.pid);
+    if (st.wiz) {   // กำลังกรอก: ไม่วาดใหม่ เว้นแต่ประเมินต่อไม่ได้แล้ว (เช่น ผู้ดูแลปิดการประเมิน) และยังไม่ได้กรอกอะไร
+      if (p && !st.editing && !st.dirty && projMode(p) !== "wiz") { st.wiz = false; render(false); }
+      return;
+    }
+    renderOthers();
     if (p && !st.editing && !st.dirty) {
-      const block = evalBlock(p);
-      if (myEval(p.id)) $("mine").innerHTML = mineSummary(p, !block);
-      else if (block) $("mine").innerHTML = `<div class="card notice">${esc(block)}</div>`;
-      else if (!document.querySelector("#mine .wiz")) { startDraft(p); renderWizard(); }
+      const block = evalBlock(p), mode = projMode(p);
+      $("mine").innerHTML = mode === "block" ? (myEval(p.id) ? mineSummary(p) : `<div class="card notice">${esc(block)}</div>`) : mode === "done" ? mineSummary(p, true) : "";
+      if (mode === "wiz" && (!st.draft || st.draft.pid !== p.id)) startDraft(p);
+      const ss = $("startslot"); if (ss) ss.innerHTML = startSlot(p);
     }
     if (st.me.admin && !(st.adm && st.adm.dirty)) renderAdmin(true);
   } else {
@@ -2719,11 +3006,14 @@ setInterval(() => { if (document.visibilityState === "visible") refresh(); }, PO
 window.addEventListener("beforeunload", e => { if (st.adm && st.adm.dirty) { e.preventDefault(); e.returnValue = ""; } });   // ผลประเมินที่กรอกค้างเก็บในเครื่องแล้ว
 // ปุ่มย้อนกลับของมือถือ
 window.addEventListener("popstate", e => {
-  const s = e.state; if (!st.me) return;
+  const s = e.state;
+  if (st.skipPop) { st.skipPop = false; return; }
+  if (!st.me) return;
   if (document.querySelector(".ask-wrap")) return;
   if ($("sheet")) { closeSheet(); try { history.pushState({v: st.view, t: st.trip, p: st.pid}, ""); } catch(_){} return; }
-  if (!s) { if (st.view !== "dash") { st.view = "dash"; st.dirty = false; st.editing = false; render(true); } return; }
-  st.view = s.v || "dash"; st.trip = s.t ?? null; st.pid = s.p ?? null; st.dirty = false; st.editing = false; st.draft = null; st.restored = null; st.adm = null; render(true);
+  if (st.wiz && st.view === "project" && s && s.v === "project" && s.p === st.pid && !s.w) { st.wiz = false; st.wizOff = true; render(true); window.scrollTo(0, 0); return; }
+  if (!s) { if (st.view !== "dash") { st.view = "dash"; st.dirty = false; st.editing = false; st.wiz = false; render(true); } return; }
+  st.view = s.v || "dash"; st.trip = s.t ?? null; st.pid = s.p ?? null; st.dirty = false; st.editing = false; st.draft = null; st.restored = null; st.adm = null; st.wiz = false; st.wizOff = false; render(true);
 });
 
 /* ===================== ติดตั้งแอป ===================== */
