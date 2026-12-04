@@ -8,6 +8,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F9F9FF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
+<script>/* โหมดสว่าง/มืด: เริ่มต้นสว่าง ผู้ใช้เลือกเองได้ (จำไว้ในเครื่อง) */
+(function(){ var t = "light"; try { if (localStorage.getItem("pe70:theme") === "dark") t = "dark"; } catch(e) {}
+  document.documentElement.dataset.theme = t;
+  var m = document.querySelectorAll('meta[name="theme-color"]'); for (var i = 0; i < m.length; i++) { m[i].removeAttribute("media"); m[i].setAttribute("content", t === "dark" ? "#111318" : "#F9F9FF"); } })();</script>
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1074,6 +1078,13 @@ h2.sec.ctitle{font-size:1.1rem;margin:16px 2px 10px}
 .scard .pmeta .tag.contract,.scard .pmeta .tag.self{display:none}
 .scard .pmeta .tag,.scard .pmeta .pill{font-size:.68rem}
 .kpi2 .meter i{background:var(--sign)}
+/* v23: ปุ่มสลับสว่าง/มืด */
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+.thbtn .sun{display:none}
+:root[data-theme="dark"] .thbtn .moon{display:none}
+:root[data-theme="dark"] .thbtn .sun{display:block}
+.appbar .ttl b{font-size:.95rem}
 </style>
 </head>
 <body>
@@ -1085,6 +1096,10 @@ h2.sec.ctitle{font-size:1.1rem;margin:16px 2px 10px}
     <div class="ttl"><b id="bar-title">การประเมินโครงการก่อสร้าง</b>
       <small><span class="yr" id="bar-yr"></span><span class="live" id="live"><i></i><span>กำลังเชื่อมต่อ…</span></span></small></div>
     <button class="me-chip fs" id="fsbtn" aria-label="ปรับขนาดตัวอักษร">ก<span>+</span></button>
+    <button class="back thbtn" id="thbtn" aria-label="โหมดมืด" aria-pressed="false" title="สลับโหมดสว่าง / มืด">
+      <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>
+      <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+    </button>
     <button class="back bell" id="bell" hidden aria-label="การแจ้งเตือน" title="การแจ้งเตือน">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 004 0"/></svg>
       <span class="nb" id="bellN" hidden></span>
@@ -1111,7 +1126,7 @@ h2.sec.ctitle{font-size:1.1rem;margin:16px 2px 10px}
 <script>
 /* ===================== สถานะ ===================== */
 const POLL_MS = 15000;
-const APP_VER = 22;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
+const APP_VER = 23;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = n => (n == null || isNaN(n)) ? "–" : (Math.round(n * 100) / 100).toLocaleString("th-TH", {maximumFractionDigits: 2});
@@ -2990,6 +3005,14 @@ function softRender(){
 $("back").addEventListener("click", back);
 function applyFs(v){ document.documentElement.dataset.fs = v; $("fsbtn").querySelector("span").textContent = "+".repeat(v); }
 applyFs(+(store.get("fs") || 1));
+function applyTheme(t){
+  t = t === "dark" ? "dark" : "light";
+  document.documentElement.dataset.theme = t;
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.removeAttribute("media"); m.content = t === "dark" ? "#111318" : "#F9F9FF"; });
+  const b = $("thbtn"); b.setAttribute("aria-pressed", String(t === "dark")); b.setAttribute("aria-label", t === "dark" ? "โหมดสว่าง" : "โหมดมืด");
+}
+applyTheme(store.get("theme"));
+$("thbtn").addEventListener("click", () => { const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; applyTheme(t); store.set("theme", t); });
 $("fsbtn").addEventListener("click", () => {
   const v = (+(document.documentElement.dataset.fs || 1)) % 3 + 1; applyFs(v); store.set("fs", v);
   toast(["ตัวอักษรขนาดปกติ", "ตัวอักษรใหญ่", "ตัวอักษรใหญ่พิเศษ"][v - 1]);
