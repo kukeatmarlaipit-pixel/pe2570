@@ -1119,6 +1119,21 @@ h2.sec.ctitle{font-size:1.1rem;margin:16px 2px 10px}
 .paper .rstat span{background:#F1F4F9;border-radius:6px;padding:5px 6px;text-align:center}
 .paper .rstat small{display:block;font-size:10px;color:#566475;line-height:1.25}
 .paper .rstat b{font-size:15px;color:#14202C}
+/* ================= v26: แจ้งทบทวนคะแนน ================= */
+.ask-b.three{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ask-b.three .btn.alt{grid-column:1 / -1;background:var(--sec-c);color:var(--on-sec-c);border-color:transparent}
+.revban{background:var(--warn-soft);border:1px solid var(--warn);border-radius:16px;padding:12px 14px;margin:14px 0 0;font-size:.84rem;line-height:1.55}
+.revban b{display:block;color:var(--warn);font-size:.9rem;margin-bottom:4px}
+.revban .rb{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.revban .rb .btn{flex:1;min-height:44px;border-radius:999px;font-size:.84rem;min-width:130px}
+.revban + .card{margin-top:10px}
+.revsend{display:block;width:100%;margin-top:10px;min-height:42px;border-radius:999px;font-size:.82rem;background:var(--sign);color:var(--on-sign);border:0}
+.revchip{flex:none;font-size:.66rem;font-weight:600;padding:3px 8px;border-radius:999px;white-space:nowrap;background:var(--surface-2);color:var(--muted)}
+.revchip.wait{background:var(--ter-c);color:var(--on-ter-c)}
+.revchip.keep{background:var(--sec-c);color:var(--on-sec-c)}
+.revchip.edit{background:var(--ok-soft,#DDF3E4);color:var(--ok)}
+.np .ic.rev{background:var(--warn);color:#fff}
+.np .ic.revans{background:var(--ok);color:#fff}
 </style>
 </head>
 <body>
@@ -1160,7 +1175,7 @@ h2.sec.ctitle{font-size:1.1rem;margin:16px 2px 10px}
 <script>
 /* ===================== สถานะ ===================== */
 const POLL_MS = 15000;
-const APP_VER = 25;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
+const APP_VER = 26;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = n => (n == null || isNaN(n)) ? "–" : (Math.round(n * 100) / 100).toLocaleString("th-TH", {maximumFractionDigits: 2});
@@ -1198,6 +1213,7 @@ async function gsT(ms, fn, ...args){
   return j.data;
 }
 function setLive(on, t){ const l = $("live"); l.classList.toggle("on", on); l.lastElementChild.textContent = t; }
+function applyState(r){ st.evals = r.evals; st.ses = r.sessions; st.rev = r.reviews || []; }
 function toast(t){
   const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d);
   setTimeout(() => d.remove(), 3200);
@@ -1346,11 +1362,11 @@ function ask(msg, opt = {}){
     w.innerHTML = `<div class="ask" role="alertdialog" aria-modal="true" aria-labelledby="askT">
       <div id="askT" class="ask-t">${esc(opt.title || "ยืนยัน")}</div>
       <div class="ask-m">${esc(msg).replace(/\n/g, "<br>")}</div>
-      <div class="ask-b"><button class="btn ghost" data-r="0">${esc(opt.cancel || "ยกเลิก")}</button>
+      <div class="ask-b${opt.alt ? " three" : ""}">${opt.alt ? `<button class="btn alt" data-r="2">${esc(opt.alt)}</button>` : ""}<button class="btn ghost" data-r="0">${esc(opt.cancel || "ยกเลิก")}</button>
         <button class="btn ${opt.danger ? "danger" : "ok"}" data-r="1">${esc(opt.ok || "ยืนยัน")}</button></div></div>`;
     const done = v => { w.remove(); document.removeEventListener("keydown", key); res(v); };
     const key = e => { if (e.key === "Escape") done(false); };
-    w.addEventListener("click", e => { const b = e.target.closest("[data-r]"); if (b) done(b.dataset.r === "1"); else if (e.target === w) done(false); });
+    w.addEventListener("click", e => { const b = e.target.closest("[data-r]"); if (b) done(b.dataset.r === "1" ? true : b.dataset.r === "2" ? "alt" : false); else if (e.target === w) done(false); });
     document.addEventListener("keydown", key);
     document.body.appendChild(w);
     w.querySelector('[data-r="0"]').focus();
@@ -1478,7 +1494,7 @@ async function finishLogin(r){
   let s = r.state;
   if (!s) s = await gs("getState", r.cred);   // เซิร์ฟเวอร์รุ่นก่อนหน้า: ขอผลประเมินแยกอีกครั้ง
   st.me = {name: r.name, scorer: r.scorer, seeNames: !!r.seeNames, admin: !!r.admin, early: r.early !== false, code: r.cred}; st.C = r.committee || [];
-  st.evals = s.evals; st.ses = s.sessions;
+  applyState(s);
   store.set("cred", r.cred);
   setLive(true, "อัปเดต " + new Date().toLocaleTimeString("th-TH", {hour: "2-digit", minute: "2-digit"}));
   st.view = "dash"; render(true);
@@ -1911,6 +1927,8 @@ function bindMine(){
       b.setAttribute("aria-pressed", String(i < 0)); st.dirty = true; saveLocal();
     }
     else if (b.id === "next") { st.step++; if (st.dirty) saveLocal(); renderWizard(); $("mine").scrollIntoView({behavior: "smooth", block: "start"}); }
+    else if (b.dataset.revedit) { const x = (st.rev || []).find(r => r.id === b.dataset.revedit); if (x) revEdit(x); }
+    else if (b.dataset.revkeep) { const x = (st.rev || []).find(r => r.id === b.dataset.revkeep); if (x) revKeep(x); }
     else if (b.dataset.gostep != null) { st.step = Math.max(0, Math.min(+b.dataset.gostep, stepList().length - 1)); if (st.dirty) saveLocal(); renderWizard(); window.scrollTo(0, 0); }
     else if (b.id === "prev" && st.step === 0) { if (st.editing && !st.dirty) cancelEditing(); else exitWiz(); }
     else if (b.id === "prev") { st.step--; if (st.dirty) saveLocal(); renderWizard(); $("mine").scrollIntoView({behavior: "smooth", block: "start"}); }
@@ -2042,6 +2060,9 @@ function setScore(k, val){
   $("tot").textContent = draftTotal();
 }
 function mineSummary(p, canEdit){
+  return (canEdit ? revBanner(p) : "") + mineSummary0(p, canEdit);
+}
+function mineSummary0(p, canEdit){
   const e = myEval(p.id);
   const items = [...e.pros.map(x => ["ok", x]), ...e.prosOther.filter(Boolean).map(x => ["ok", "อื่น ๆ: " + x]),
                  ...e.cons.map(x => ["bad", x]), ...e.consOther.filter(Boolean).map(x => ["bad", "อื่น ๆ: " + x])];
@@ -2079,12 +2100,14 @@ function renderOthers(){
   if (sc.length) {
     const mx = p.type ? maxOf(p.type) : {};
     const od = st.me.admin ? outliersOf(p.id) : {list: []}, odd = new Map(od.list.map(x => [x.e, x.d]));
-    if (od.list.length) h += `<div class="banner">⚠ มีคะแนนที่ห่างจากค่ากลางของโครงการ (${fmt(od.median)}) เกิน ${OUTLIER} คะแนน ${od.list.length} ท่าน ควรทวนกับกรรมการก่อนปิดการประเมิน (เผื่อกดผิด)</div>`;
+    const toSend = hasFeat("review") && st.me.admin && ses(p.id).status === "open" ? od.list.filter(x => { const l = revLast(p.id, x.e.evaluator); return !(l && l.status === "wait"); }) : [];
+    if (od.list.length) h += `<div class="banner">⚠ มีคะแนนที่ห่างจากค่ากลางของโครงการ (${fmt(od.median)}) เกิน ${OUTLIER} คะแนน ${od.list.length} ท่าน ควรทวนกับกรรมการก่อนปิดการประเมิน (เผื่อกดผิด)
+      ${toSend.length ? `<button class="btn revsend" id="sendRev" data-names="${esc(JSON.stringify(toSend.map(x => x.e.evaluator)))}">ส่งแจ้งเตือนให้ทบทวนคะแนน (${toSend.length} ท่าน)</button>` : ""}</div>`;
     h += `<div class="elist">${sc.map(e => { const me = !!(st.me && e.evaluator === st.me.name);
       const sub = [cxOn && e.complexity ? `ความยุ่งยาก ${fmt(e.complexity)} <span class="cxstar">★</span>` : "", e.at ? dShort(e.at) : ""].filter(Boolean).join(" · ");
       return `<div class="erow${me ? " me" : ""}${odd.has(e) ? " odd" : ""}">${avatarHtml(e.evaluator)}
         <div class="t"><div class="n">${esc(e.evaluator)}${me ? " (ท่าน)" : ""}</div>${sub ? `<div class="s">${sub}</div>` : ""}${odd.has(e) ? `<span class="oflag">⚠ ${odd.get(e) > 0 ? "สูง" : "ต่ำ"}กว่าค่ากลาง ${fmt(Math.abs(odd.get(e)))} คะแนน</span>` : ""}</div>
-        <b class="num">${e.total}</b></div>`; }).join("")}</div>
+        ${st.me.admin && hasFeat("review") ? revChip(revLast(p.id, e.evaluator)) : ""}<b class="num">${e.total}</b></div>`; }).join("")}</div>
       <details class="crit-det"><summary>ดูคะแนนเฉลี่ยรายหัวข้อ</summary>
       <table class="tbl" style="margin-top:6px"><tbody>${st.B.criteria.map(c => `<tr><td>${esc(c.label)}</td><td class="r">${fmt(sc.reduce((a, e) => a + (+e.scores[c.key] || 0), 0) / sc.length)} / ${mx[c.key] ?? "–"}</td></tr>`).join("")}</tbody></table></details>`;
   }
@@ -2092,6 +2115,8 @@ function renderOthers(){
   h += tallyBlock(all);
   el.innerHTML = h;
   el.querySelectorAll("[data-rep]").forEach(b => b.addEventListener("click", () => openReport(p)));
+  const sb = el.querySelector("#sendRev");
+  if (sb) sb.addEventListener("click", async () => { sb.disabled = true; sb.textContent = "กำลังส่ง…"; await sendRev(p, JSON.parse(sb.dataset.names)); });
 }
 /* ---------- กราฟใยแมงมุม: % ของคะแนนเต็มรายด้าน เทียบค่าเฉลี่ยทั้งทริป ---------- */
 const SHORT = {management: "บริหาร", material: "คุณภาพงาน", man: "บุคลากร", money: "งบประมาณ", machines: "เครื่องจักร"};
@@ -2410,7 +2435,7 @@ async function admClick(e){
     A.busy = true; renderAdmin(false);
     try {
       const r = await gs("clearProjectEvals", st.me.code, p.id);
-      st.evals = r.evals; st.ses = r.sessions; st.adm = null; st.draft = null; st.editing = false; st.dirty = false;
+      applyState(r); st.adm = null; st.draft = null; st.editing = false; st.dirty = false;
       dropPhotos(p.id);   // รูปปัญหาของโครงการถูกล้างไปพร้อมผลประเมิน
       toast(`ล้างผลการประเมินแล้ว ${r.cleared} รายการ`);
       render(false);
@@ -2426,22 +2451,26 @@ async function admClick(e){
     // ดึงข้อมูลล่าสุดก่อน เพื่อให้รายชื่อผู้ที่ยังไม่ลงคะแนนตรงกับในระบบ
     A.busy = true; renderAdmin(false);
     let fresh = true;
-    try { const r = await gs("getState", st.me.code); st.evals = r.evals; st.ses = r.sessions; } catch(err) { fresh = false; }
+    try { const r = await gs("getState", st.me.code); applyState(r); } catch(err) { fresh = false; }
     A.busy = false; renderAdmin(false); renderOthers();
     const r = remainingOf(p.id) || {n: 0, names: null, total: 0}, od = outliersOf(p.id);
     let msg = r.n ? `ยังไม่ลงคะแนน ${r.n} จาก ${r.total} ท่าน${r.names ? ":\n" + r.names.map(n => "• " + n).join("\n") : ""}`
                   : `กรรมการลงคะแนนครบ ${r.total}/${r.total} ท่านแล้ว`;
-    if (od.list.length) msg += `\n\n⚠ มีกรรมการให้คะแนนห่างจากค่ากลาง (${fmt(od.median)}) เกิน ${OUTLIER} คะแนน ${od.list.length} ท่าน:\n` + od.list.map(x => `• ${x.e.evaluator} ${x.e.total} คะแนน (${x.d > 0 ? "สูง" : "ต่ำ"}กว่าค่ากลาง ${fmt(Math.abs(x.d))})`).join("\n") + "\nควรทวนกับกรรมการก่อนปิด (เผื่อกดผิด)";
+    if (od.list.length) msg += `\n\n⚠ มีกรรมการให้คะแนนห่างจากค่ากลาง (${fmt(od.median)}) เกิน ${OUTLIER} คะแนน ${od.list.length} ท่าน:\n` + od.list.map(x => { const l = hasFeat("review") ? revLast(p.id, x.e.evaluator) : null; return `• ${x.e.evaluator} ${x.e.total} คะแนน (${x.d > 0 ? "สูง" : "ต่ำ"}กว่าค่ากลาง ${fmt(Math.abs(x.d))})${l && l.status !== "closed" ? " · " + REV_ST_TH[l.status] : ""}`; }).join("\n") + "\nควรทวนกับกรรมการก่อนปิด (เผื่อกดผิด)";
     msg += "\n\nปิดแล้วกรรมการจะบันทึก แก้ไข หรือล้างผลในโครงการนี้ไม่ได้อีก จนกว่าผู้ดูแลจะเปิดใหม่";
     if (!fresh) msg += "\n(เชื่อมต่อไม่ได้ ข้อมูลนี้อาจไม่ใช่ล่าสุด)";
-    if (!(await ask(msg, {title: `ปิดการประเมินโครงการ ${p.id}?`, ok: od.list.length ? "ปิดทั้งที่มีคะแนนห่างค่ากลาง" : r.n ? "ปิดทั้งที่ยังไม่ครบ" : "ปิดการประเมิน", danger: true}))) return;
+    const toSend = hasFeat("review") ? od.list.filter(x => { const l = revLast(p.id, x.e.evaluator); return !(l && l.status === "wait"); }).map(x => x.e.evaluator) : [];
+    const ans = await ask(msg, {title: `ปิดการประเมินโครงการ ${p.id}?`, ok: od.list.length ? "ปิดทั้งที่มีคะแนนห่างค่ากลาง" : r.n ? "ปิดทั้งที่ยังไม่ครบ" : "ปิดการประเมิน", danger: true,
+      alt: toSend.length ? `ส่งแจ้งเตือนให้ทบทวนคะแนน (${toSend.length} ท่าน) ยังไม่ปิด` : ""});
+    if (ans === "alt") { await sendRev(p, toSend); return; }
+    if (!ans) return;
   }
   A.busy = true; renderAdmin(false);
   // เรียงชื่อตามลำดับในชีต
   const ordered = scorers().map(c => c.name).filter(n => A.members.includes(n));
   try {
     const r = await gs("setSession", st.me.code, p.id, status, ordered);
-    st.evals = r.evals; st.ses = r.sessions; st.adm = null;
+    applyState(r); st.adm = null;
     toast(a === "open" ? `เปิดให้ประเมินแล้ว · ผู้เข้าร่วม ${ordered.length} ท่าน` : a === "close" ? "ปิดการประเมินแล้ว" : a === "pending" ? "กลับเป็นรอเปิดประเมินแล้ว" : "บันทึกรายชื่อแล้ว");
     render(false);
   } catch(err) {
@@ -2456,7 +2485,7 @@ async function clearMine(){
   const btn = $("clearMine"); if (btn) btn.disabled = true;
   try {
     const r = await gs("clearMyEval", st.me.code, p.id);
-    st.evals = r.evals; st.ses = r.sessions; dropLocal(p.id); st.draft = null; st.editing = false; st.dirty = false; dropPhotos(p.id);
+    applyState(r); dropLocal(p.id); st.draft = null; st.editing = false; st.dirty = false; dropPhotos(p.id);
     toast("ล้างผลของท่านแล้ว เริ่มประเมินใหม่ได้เลย");
     render(false);
   } catch(err) {
@@ -2482,7 +2511,7 @@ async function save(){
     : x.mode === "keep" ? {mode: "keep", fileId: x.fileId, caption: x.caption.trim()} : {mode: "none"});
   const withPics = !!(payload.photos && payload.photos.some(x => x.mode === "new"));
   try {
-    const r = await gsT(withPics ? 180000 : 30000, "saveEval", st.me.code, payload); st.evals = r.evals; st.ses = r.sessions;
+    const r = await gsT(withPics ? 180000 : 30000, "saveEval", st.me.code, payload); applyState(r);
     dropLocal(p.id);   // ส่งเข้าระบบสำเร็จแล้วจึงลบร่างในเครื่อง
     if (payload.photos) { delete st.photos[p.id]; setTimeout(() => loadPhotos(p.id), 50); }
     st.dirty = false; st.editing = false; st.saving = false; st.draft = null; st.restored = null;
@@ -2636,11 +2665,14 @@ function notifList(){
   if (!st.me) return [];
   const docs = (st.docs || []).filter(d => d.at && d.by !== st.me.name && Date.now() - Date.parse(d.at) < 14 * 864e5)
     .map(d => ({id: "doc:" + d.id, k: "doc", docId: d.id, body: d.name, sub: "มีเอกสารใหม่ให้ดาวน์โหลด", t: d.at}));
-  return [...docs, ...lastNotifs()].sort((a, b) => Date.parse(b.t) - Date.parse(a.t)).slice(0, 40);
+  const revs = !hasFeat("review") ? [] : [...myRevs().map(x => ({id: "rev:" + x.id + x.at, k: "rev", rev: x, pid: x.pid, body: `โครงการ ${x.pid}`, sub: `คะแนนของท่าน${x.dir === "high" ? "สูง" : "ต่ำ"}กว่าค่ากลางมากกว่า ${OUTLIER} คะแนน · แตะเพื่อทบทวน`, t: x.at})),
+    ...(st.me.admin ? (st.rev || []).filter(x => (x.status === "keep" || x.status === "edit") && x.doneAt && Date.now() - Date.parse(x.doneAt) < 14 * 864e5)
+      .map(x => ({id: "revans:" + x.id + x.doneAt, k: "revans", pid: x.pid, body: `${x.name} · โครงการ ${x.pid}`, sub: x.status === "edit" ? `แก้ไขคะแนนแล้ว ${x.score} → ${x.after}` : `ยืนยันคะแนนเดิม (${x.score})`, t: x.doneAt})) : [])];
+  return [...revs, ...docs, ...lastNotifs()].sort((a, b) => (b.k === "rev") - (a.k === "rev") || Date.parse(b.t) - Date.parse(a.t)).slice(0, 40);
 }
 function bellUpdate(ring){
   const b = $("bell"), n = $("bellN"); if (!b || !st.me) return;
-  const read = new Set(jget(rKey(), [])), L = notifList(), un = L.filter(x => !read.has(x.id)).length;
+  const read = new Set(jget(rKey(), [])), L = notifList(), un = L.filter(x => x.k === "rev" || !read.has(x.id)).length;
   n.hidden = !un; n.textContent = un > 9 ? "9+" : String(un);
   b.setAttribute("aria-label", un ? `การแจ้งเตือน ใหม่ ${un} รายการ` : "การแจ้งเตือน");
   if (ring && un > (st.bellUn || 0)) { b.classList.remove("ring"); void b.offsetWidth; b.classList.add("ring"); }
@@ -2653,14 +2685,14 @@ function openBell(){
   const when = t => { const d = new Date(t); return isNaN(d) ? "" : d.toLocaleDateString("th-TH", {day: "numeric", month: "short"}) + " " + d.toLocaleTimeString("th-TH", {hour: "2-digit", minute: "2-digit"}) + " น."; };
   const w = document.createElement("div"); w.className = "np-wrap";
   w.innerHTML = `<div class="np" role="dialog" aria-modal="true" aria-label="การแจ้งเตือน"><h3>การแจ้งเตือน <button class="linkbtn" data-x>ปิด</button></h3>
-    ${L.length ? L.map((x, i) => `<button class="it${read.has(x.id) ? "" : " unread"}" data-i="${i}"><span class="ic ${x.k}">${x.k === "doc" ? "PDF" : "1"}</span>
-      <span style="flex:1;min-width:0"><b>${x.k === "doc" ? "เอกสารใหม่: " : "เหลือท่านสุดท้าย · "}${esc(x.body)}</b><span>${esc(x.sub)}</span><small>${when(x.t)}</small></span></button>`).join("")
+    ${L.length ? L.map((x, i) => `<button class="it${read.has(x.id) && x.k !== "rev" ? "" : " unread"}" data-i="${i}"><span class="ic ${x.k}">${{doc: "PDF", rev: "!", revans: "✓"}[x.k] || "1"}</span>
+      <span style="flex:1;min-width:0"><b>${{doc: "เอกสารใหม่: ", rev: "ขอให้ทบทวนคะแนน · ", revans: "ทบทวนคะแนนแล้ว · "}[x.k] || "เหลือท่านสุดท้าย · "}${esc(x.body)}</b><span>${esc(x.sub)}</span><small>${when(x.t)}</small></span></button>`).join("")
       : `<div class="empty">ยังไม่มีการแจ้งเตือน</div>`}</div>`;
   const close = () => { w.remove(); document.removeEventListener("keydown", key); };
   const key = e => { if (e.key === "Escape") close(); };
   w.addEventListener("click", e => {
     const it = e.target.closest("[data-i]");
-    if (it) { const x = L[+it.dataset.i]; close(); if (x.k === "doc") go("docs"); else { const p = proj(x.pid); if (p) go("project", {pid: p.id, trip: p.trip}); } return; }
+    if (it) { const x = L[+it.dataset.i]; close(); if (x.k === "doc") go("docs"); else if (x.k === "rev") revDialog(x.rev); else { const p = proj(x.pid); if (p) go("project", {pid: p.id, trip: p.trip}); } return; }
     if (e.target === w || e.target.closest("[data-x]")) close();
   });
   document.addEventListener("keydown", key);
@@ -3023,8 +3055,48 @@ async function exportXlsx(){
 // กรรมการที่ยังไม่ลงคะแนนเอง เมื่อท่านเป็นหนึ่งใน 3 ท่านสุดท้าย · กรรมการที่ลงคะแนนแล้วจะไม่เห็นการแจ้งเตือนนี้
 // เตือนครั้งเดียวต่อเหตุการณ์ (ถ้าเงื่อนไขหายไปแล้วกลับมาใหม่ จะเตือนอีกครั้ง)
 const AKEY = (pid, k) => `alert:${st.me.code}:${pid}:${k}`;
+/* ---------- แจ้งทบทวนคะแนน (ผู้ดูแลระบบส่งถึงกรรมการที่ให้คะแนนห่างจากค่ากลางเกิน 10 คะแนน) ---------- */
+const REV_ST_TH = {wait: "แจ้งแล้ว · รอทบทวน", keep: "ยืนยันคะแนนเดิม", edit: "แก้ไขคะแนนแล้ว", clear: "ล้างผลแล้ว", closed: "ปิดก่อนตอบกลับ"};
+const myRevs = () => !st.me ? [] : (st.rev || []).filter(x => x.status === "wait" && ses(x.pid).status === "open" && proj(x.pid) && myEval(x.pid));
+const revLast = (pid, name) => (st.rev || []).filter(x => x.pid === pid && x.name === name).sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0];
+const REV_TXT = x => `คะแนนประเมินของท่าน (${x.score} คะแนน) ${x.dir === "high" ? "สูง" : "ต่ำ"}กว่าค่ากลางมากกว่า ${OUTLIER} คะแนน\nโปรดทบทวนคะแนนอีกครั้ง`;
+const revChip = x => !x || x.status === "closed" ? "" : `<span class="revchip ${x.status}">${REV_ST_TH[x.status]}${x.status === "edit" && x.after != null ? ` ${x.score} → ${x.after}` : ""}</span>`;
+async function revDialog(x){
+  const p = proj(x.pid); if (!p) return;
+  try { if (navigator.vibrate) navigator.vibrate([120, 60, 120]); } catch(e){}
+  const r = await ask(`${p.name}\n\n${REV_TXT(x)}\n\nถ้าตรวจแล้วคะแนนถูกต้อง กด "ยืนยันคะแนนเดิม"`,
+    {title: `ขอให้ทบทวนคะแนน โครงการ ${p.id}`, ok: "แก้ไขคะแนน", alt: "ยืนยันคะแนนเดิม", cancel: "ภายหลัง"});
+  if (r === true) revEdit(x); else if (r === "alt") revKeep(x);
+}
+async function revEdit(x){
+  const p = proj(x.pid); if (!p) return;
+  if (!(st.view === "project" && st.pid === p.id)) await go("project", {pid: p.id, trip: p.trip});
+  if (st.view === "project" && st.pid === p.id && !st.wiz && projMode(p) === "done") { st.editing = true; startDraft(p); enterWiz(); }
+}
+async function revKeep(x){
+  try {
+    const r = await gs("answerReview", st.me.code, x.id, "keep"); applyState(r);
+    toast("ยืนยันคะแนนเดิมแล้ว ผู้ดูแลระบบจะเห็นสถานะนี้"); softRender(); bellUpdate();
+  } catch(e) { toast(e.message || "ส่งไม่สำเร็จ กรุณาลองใหม่"); }
+}
+async function sendRev(p, names){
+  if (!names.length) return;
+  try {
+    const r = await gs("sendReview", st.me.code, p.id, names); applyState(r);
+    toast(r.sent ? `ส่งแจ้งเตือนให้ทบทวนคะแนนแล้ว ${r.sent} ท่าน` : "ไม่มีกรรมการที่ต้องแจ้ง (คะแนนอาจเปลี่ยนแล้ว)");
+    if (st.view === "project" && st.pid === p.id) { renderOthers(); if (st.me.admin) renderAdmin(true); }
+    bellUpdate();
+  } catch(e) { toast(e.message || "ส่งไม่สำเร็จ กรุณาลองใหม่"); }
+}
+const revBanner = p => { const x = hasFeat("review") ? myRevs().find(r => r.pid === p.id) : null;
+  return x ? `<div class="revban" role="alert"><b>ผู้ดูแลระบบขอให้ทบทวนคะแนน</b><div>${esc(REV_TXT(x)).replace(/\n/g, "<br>")}</div>
+    <div class="rb"><button class="btn" data-revedit="${esc(x.id)}">แก้ไขคะแนน</button><button class="btn ghost" data-revkeep="${esc(x.id)}">ยืนยันคะแนนเดิม</button></div></div>` : ""; };
 function checkAlerts(){
   if (!st.me || !st.B || st.dirty || st.saving || st.photoBusy || document.querySelector(".ask-wrap, .stamp-wrap, .pv-wrap, .pres, .rep-wrap")) return;
+  if (hasFeat("review") && !st.wiz) {   // แจ้งทบทวนคะแนน: เด้งทุกครั้งที่เข้าแอป (และเมื่อมีรายการใหม่) จนกว่าจะตอบกลับ
+    const seen = st.revShown || (st.revShown = new Set()), x = myRevs().find(r => !seen.has(r.id + r.at));
+    if (x) { seen.add(x.id + x.at); revDialog(x); return; }
+  }
   let next = null;
   projs().forEach(p => {
     const s = ses(p.id), r = remainingOf(p.id), on = {};
@@ -3062,9 +3134,9 @@ async function refresh(){
   st.busy = true;
   try {
     const r = await gs("getState", st.me.code);
-    const changed = JSON.stringify(r.evals) !== JSON.stringify(st.evals) || JSON.stringify(r.sessions) !== JSON.stringify(st.ses);
+    const changed = JSON.stringify(r.evals) !== JSON.stringify(st.evals) || JSON.stringify(r.sessions) !== JSON.stringify(st.ses) || JSON.stringify(r.reviews || []) !== JSON.stringify(st.rev || []);
     if (changed) photosAfterEvals(st.evals, r.evals);
-    st.evals = r.evals; st.ses = r.sessions;
+    applyState(r);
     setLive(true, "อัปเดต " + new Date().toLocaleTimeString("th-TH", {hour: "2-digit", minute: "2-digit"}));
     if (changed) softRender();
     if (PR.on) presDraw(false);
