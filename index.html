@@ -1134,6 +1134,79 @@ h2.sec.ctitle{font-size:1.1rem;margin:16px 2px 10px}
 .revchip.edit{background:var(--ok-soft,#DDF3E4);color:var(--ok)}
 .np .ic.rev{background:var(--warn);color:#fff}
 .np .ic.revans{background:var(--ok);color:#fff}
+/* ================= v29: ผลต่างจากมัธยฐาน (รายกรรมการ) ================= */
+.seg.tri{grid-template-columns:repeat(3,1fr)}
+.seg.tri button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:7px 4px;line-height:1.25;min-height:52px}
+.seg.tri .l1{font-size:.84rem;font-weight:600;white-space:nowrap}
+.seg.tri .l2{font-size:.68rem;font-weight:500;opacity:.8;white-space:nowrap}
+.dvempty{font-size:.78rem;color:var(--muted);margin:6px 2px 4px;padding:12px;border:1px dashed var(--line);border-radius:12px;text-align:center}
+.dvpick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:2px 0 8px}
+.dvpick .pk{display:flex;align-items:center;gap:6px;min-width:0;height:38px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:.74rem;cursor:pointer;text-align:left}
+.dvpick .pk svg{flex:none;width:16px;height:16px}
+.dvpick .pk b{flex:none;font-family:Roboto,"Noto Sans Thai",sans-serif;font-weight:600}
+.dvpick .pk span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+.dvpick .pk[aria-pressed="true"]{background:var(--sec-c);color:var(--on-sec-c);border-color:transparent}
+.dvpick .pk[aria-pressed="true"] span{color:inherit;opacity:.85}
+.dvpick .pk.none{opacity:.6}
+.dvpick .pkact{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
+.chips .chip.dd select{max-width:80vw}
+.dvhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:16px 2px 4px}
+.dvhead h3{margin:0;font-size:.95rem;line-height:1.4}
+.dvnote{font-size:.74rem;color:var(--muted);margin:0 2px 8px;line-height:1.55}
+.dvsub{font-size:.88rem;margin:16px 2px 6px}
+.dvsub small{font-weight:400;color:var(--muted);font-size:.72rem}
+.dvlist{display:flex;flex-direction:column}
+.dvrow{display:flex;align-items:center;gap:12px;padding:9px 2px;border-bottom:1px solid var(--line)}
+.dvrow.none{opacity:.55}
+.dvrow .cd{flex:none;font:600 .72rem Roboto,"Noto Sans Thai",sans-serif;background:var(--sec-c);color:var(--on-sec-c);border-radius:8px;padding:3px 7px}
+.dvrow .t{flex:1;min-width:0}
+.dvrow .nm{font-size:.82rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dvrow .s{font-size:.68rem;color:var(--muted)}
+.dbar{position:relative;height:6px;border-radius:3px;background:var(--surface-2);margin-top:5px}
+.dbar:before{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1.5px;background:var(--outline)}
+.dbar i{position:absolute;top:0;bottom:0;border-radius:3px}
+.dbar i.pos{background:#2A7F4F}
+.dbar i.neg{background:#B3261E}
+.dvrow .v{flex:none;font:600 1rem Roboto,"Noto Sans Thai",sans-serif;min-width:52px;text-align:right}
+.dvrow .v.hi{color:#B3261E}
+.dvrow .v.md{color:#9A6500}
+.dvleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.7rem;color:var(--muted);margin:8px 2px}
+.dvleg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:1px solid var(--line)}
+.dvleg i.lo{background:var(--surface)}.dvleg i.md{background:#FFF1D6}.dvleg i.hi{background:#FDE2E0}
+.dvbtn{display:flex;gap:6px;flex:none}
+.dvrow .cd.pj{background:var(--surface-2);color:var(--on-surface,inherit);min-width:30px;text-align:center}
+.dvp th.x,.dvp td.x{width:48px}
+.dvp th.y{font-size:10px}
+.dvp th.x,.dvp th.y{font-size:10px;line-height:1.2}
+.dvp tbody td:not(.a):not(.b):not(.c),.dvp tfoot td:not(:first-child){font-size:10.5px;padding:3px 1px;white-space:nowrap}
+.dvp .px{border-left:2px solid #8FA3BF}
+.dvp td.pa{font-weight:700}
+.dvn .ex{margin-bottom:5px}
+/* PDF แนวนอน */
+.paper.dv{width:1123px;height:794px;display:flex;flex-direction:column;overflow:hidden}
+.paper.dv .ph{padding:16px 26px 14px}
+.paper.dv .ph h2{font-size:21px}
+.paper.dv .pb{flex:1;display:block;padding:12px 22px 8px;overflow:hidden}
+.paper.dv .pf{flex:none;padding:8px 26px 12px}
+.dvp{width:100%;border-collapse:collapse;font-size:11.5px;font-family:Anuphan,Tahoma,sans-serif;table-layout:fixed}
+.dvp th,.dvp td{border:1px solid #C9D3E0;padding:3px 2px;text-align:center;line-height:1.3}
+.dvp thead th{background:#E3EAF4;color:#0F2B52;font-weight:700}
+.dvp th.a,.dvp td.a{width:46px}
+.dvp th.b,.dvp td.b{width:132px;text-align:left;padding-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dvp th.c,.dvp td.c{width:56px;font-weight:700}
+.dvp th.k{font-size:10.5px}
+.dvp td.md{background:#FFF1D6}
+.dvp td.hi{background:#FDE2E0;color:#B3261E;font-weight:700}
+.dvp tbody tr:nth-child(even) td:not(.md):not(.hi){background:#F7F9FC}
+.dvp tfoot td{font-weight:700;background:#EEF2F8}
+.dvp tfoot td:first-child{text-align:left;padding-left:6px;font-size:11px}
+.dvp tfoot tr.f2 td{font-weight:600;background:#F7F9FC}
+.dvn{margin-top:8px;font-size:10.5px;color:#3D4A5C}
+.dvn .lg{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:5px}
+.dvn .lg i{display:inline-block;width:11px;height:11px;border:1px solid #C9D3E0;vertical-align:-1px;margin-right:4px}
+.dvn .lg i.lo{background:#fff}.dvn .lg i.md{background:#FFF1D6}.dvn .lg i.hi{background:#FDE2E0}
+.dvn .nm{display:grid;grid-template-columns:repeat(4,1fr);gap:1px 12px}
+.dvn .nm b{color:#0F2B52;font-family:Roboto,Tahoma,sans-serif}
 </style>
 </head>
 <body>
@@ -1175,7 +1248,7 @@ h2.sec.ctitle{font-size:1.1rem;margin:16px 2px 10px}
 <script>
 /* ===================== สถานะ ===================== */
 const POLL_MS = 15000;
-const APP_VER = 28;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
+const APP_VER = 29;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = n => (n == null || isNaN(n)) ? "–" : (Math.round(n * 100) / 100).toLocaleString("th-TH", {maximumFractionDigits: 2});
@@ -1493,7 +1566,7 @@ async function doLogin(ini, code, silent){
 async function finishLogin(r){
   let s = r.state;
   if (!s) s = await gs("getState", r.cred);   // เซิร์ฟเวอร์รุ่นก่อนหน้า: ขอผลประเมินแยกอีกครั้ง
-  st.me = {name: r.name, scorer: r.scorer, seeNames: !!r.seeNames, admin: !!r.admin, early: r.early !== false, code: r.cred}; st.C = r.committee || [];
+  st.me = {name: r.name, scorer: r.scorer, seeNames: !!r.seeNames, admin: !!r.admin, early: r.early !== false, dev: !!r.dev, code: r.cred}; st.C = r.committee || [];
   applyState(s);
   store.set("cred", r.cred);
   setLive(true, "อัปเดต " + new Date().toLocaleTimeString("th-TH", {hour: "2-digit", minute: "2-digit"}));
@@ -2771,12 +2844,13 @@ async function saveFile(blob, name){
 
 /* ---------- สรุปรายกรรมการ ---------- */
 function renderPeople(v){
+  if (st.peopleTab === "dev" && !canDev()) st.peopleTab = "scorer";
+  if (st.peopleTab === "dev") return renderDev(v);
   const see = canSee();
   const list = see ? st.C.filter(c => st.peopleTab === "scorer" ? c.scorer : !c.scorer) : st.C;
   const P = projs();
   v.innerHTML = `<h2 class="sec" style="margin-top:4px">${see ? "สรุปรายกรรมการ" : "สรุปการประเมินของท่าน"}</h2>
-    ${see ? `<div class="seg"><button data-pt="scorer" aria-pressed="${st.peopleTab === "scorer"}">ผู้ให้คะแนน (${st.B.scorerCount})</button>
-      <button data-pt="obs" aria-pressed="${st.peopleTab === "obs"}">บันทึกข้อสังเกต (${st.B.observerCount})</button></div>`
+    ${see ? peopleSeg()
       : `<p class="muted" style="margin:-4px 2px 12px;font-size:.9rem">ท่านเห็นเฉพาะรายการของตนเอง ส่วนคะแนนของกรรมการท่านอื่นดูได้ที่หน้าโครงการและสรุปโครงการ</p>`}
     <div class="sortlbl">เรียงโครงการในแต่ละท่าน</div>
     <div class="seg sort3" role="group" aria-label="เรียงโครงการ">
@@ -2803,6 +2877,238 @@ function renderPeople(v){
     st.peopleSort = b.dataset.ps; render(false);
     document.querySelectorAll("details.pc").forEach(d => { if (open.includes(d.querySelector(".nm").textContent)) d.open = true; });
   }));
+}
+/* ---------- ผลต่างคะแนนประเมินกับค่ามัธยฐานของโครงการ (รายกรรมการ) ----------
+   ดูได้เฉพาะผู้มีสิทธิ์ (ชีต Apps Script: DEV_VIEW = 0006 0023 0026 0030 0031)
+   ผลต่าง = คะแนนรวมของกรรมการ − มัธยฐานของคะแนนรวมในโครงการนั้น · นับเฉพาะโครงการที่มีผู้ให้คะแนนอย่างน้อย 3 ท่าน */
+const canDev = () => !!(st.me && st.me.dev && hasFeat("dev"));
+const sgn = d => d == null ? "–" : (d > 0 ? "+" : d < 0 ? "−" : "") + fmt(Math.abs(d));
+const devCls = d => d == null ? "na" : Math.abs(d) > OUTLIER ? "hi" : Math.abs(d) > 5 ? "md" : "lo";
+const r2n = x => Math.sign(x) * Math.round(Math.abs(x) * 100 + 1e-7) / 100;   // ปัด 2 ตำแหน่งแบบเดียวกับ ROUND ของ Excel (.5 ปัดออกจากศูนย์)
+const devStamp = () => { const now = new Date(); return `${now.toLocaleDateString("th-TH", {day: "numeric", month: "short", year: "numeric"})} ${now.toLocaleTimeString("th-TH", {hour: "2-digit", minute: "2-digit"})} น.`; };
+// นับเฉพาะโครงการที่ "ปิดการประเมินแล้ว" และมีผู้ให้คะแนนอย่างน้อย 3 ท่าน — ตารางจะเพิ่มแถวเองเมื่อผู้ดูแลปิดโครงการ
+function devData(){
+  const cols = st.C.filter(c => c.scorer), P = projs();
+  const closed = P.filter(p => ses(p.id).status === "closed");
+  const rows = closed.map(p => {
+    const L = scored(p.id); if (L.length < 3) return null;
+    const t = L.map(e => e.total).sort((a, b) => a - b), h = t.length >> 1, med = t.length % 2 ? t[h] : (t[h - 1] + t[h]) / 2;
+    const d = {}, sc = {}; L.forEach(e => { d[e.evaluator] = e.total - med; sc[e.evaluator] = e.total; });
+    return {p, med, n: L.length, d, sc};
+  }).filter(Boolean);
+  const sum = cols.map(c => { const v = rows.map(r => r.d[c.name]).filter(x => x != null);
+    return {c, n: v.length, bias: v.length ? v.reduce((a, b) => a + b, 0) / v.length : null, abs: v.length ? v.reduce((a, b) => a + Math.abs(b), 0) / v.length : null}; });
+  // ความเข้มของกรรมการชุดที่ประเมินโครงการ = ค่าเฉลี่ยผลต่าง (นิสัยการให้คะแนน) ของกรรมการที่ประเมินโครงการนั้น
+  const bias = {}; sum.forEach(x => { if (x.bias != null) bias[x.c.name] = x.bias; });
+  rows.forEach(r => { const b = cols.filter(c => r.d[c.name] != null && bias[c.name] != null).map(c => bias[c.name]);
+    r.pN = b.length; r.pSum = b.length ? b.reduce((a, x) => a + x, 0) : null; r.pAvg = b.length ? r.pSum / b.length : null; });
+  return {cols, rows, sum, closed: closed.length, few: closed.length - rows.length, waiting: P.length - closed.length};
+}
+const codeOf = c => c.code || "";
+// ปุ่มเลือกหัวข้อในหน้า "กรรมการ" — ผู้มีสิทธิ์เห็น 3 ช่องเท่ากัน (ป้าย 2 บรรทัด) ผู้อื่นเห็น 2 ช่องแบบเดิม
+function peopleSeg(){
+  const t = st.peopleTab;
+  if (!canDev()) return `<div class="seg"><button data-pt="scorer" aria-pressed="${t === "scorer"}">ผู้ให้คะแนน (${st.B.scorerCount})</button>
+      <button data-pt="obs" aria-pressed="${t === "obs"}">บันทึกข้อสังเกต (${st.B.observerCount})</button></div>`;
+  const b = (k, l1, l2) => `<button data-pt="${k}" aria-pressed="${t === k}"><span class="l1">${l1}</span><span class="l2">${l2}</span></button>`;
+  return `<div class="seg tri">${b("scorer", "ผู้ให้คะแนน", st.B.scorerCount + " ท่าน")}${b("obs", "บันทึกข้อสังเกต", st.B.observerCount + " ท่าน")}${b("dev", "ผลต่างมัธยฐาน", "เฉพาะผู้มีสิทธิ์")}</div>`;
+}
+const CHK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+// การตั้งค่าการแสดงผลของผู้ใช้เครื่องนี้ (จำไว้ในเครื่อง)
+function devPrefs(){
+  if (!st.devP) { let x = null; try { x = JSON.parse(store.get("devPrefs") || "null"); } catch(e) {}
+    st.devP = Object.assign({show: "all", pick: [], eng: "all", sort: "order"}, x || {}); }
+  return st.devP;
+}
+const saveDevPrefs = () => store.set("devPrefs", JSON.stringify(st.devP));
+function renderDev(v){
+  const D = devData(), P = devPrefs(), r2 = x => x == null ? "–" : sgn(r2n(x));
+  const lean = x => x == null ? "" : Math.abs(x) < 2 ? "ใกล้คณะ" : x > 0 ? "ให้สูงกว่าคณะ" : "ให้ต่ำกว่าคณะ";
+  const bar = (x, full) => x == null ? "" : `<div class="dbar" aria-hidden="true"><i class="${x < 0 ? "neg" : "pos"}" style="${x < 0 ? "right:50%" : "left:50%"};width:${Math.min(50, Math.abs(x) / full * 50)}%"></i></div>`;
+  const chip = (attr, k, cur, lbl, aria) => `<button class="chip" data-${attr}="${k}" aria-pressed="${cur === k}"${aria ? ` aria-label="${aria}"` : ""}>${cur === k ? CHK : ""}${lbl}</button>`;
+  // ส่วนที่ 1: รายกรรมการ — แสดงทั้งหมด / เลือกเอง / ไม่แสดง
+  const picked = new Set(P.pick), sumShown = P.show === "all" ? D.sum : P.show === "pick" ? D.sum.filter(x => picked.has(codeOf(x.c))) : [];
+  // ส่วนที่ 2: รายโครงการ — กรองตามนายช่าง + เรียง
+  const engs = [...new Set(D.rows.map(r => r.p.eng).filter(Boolean))];
+  if (P.eng !== "all" && !engs.includes(P.eng)) P.eng = "all";
+  let pr = D.rows.filter(r => P.eng === "all" || r.p.eng === P.eng);
+  const pv = r => r.pAvg == null ? null : r2n(r.pAvg);
+  if (P.sort !== "order") pr = pr.map((r, i) => ({r, i})).sort((a, b) => (pv(a.r) == null) - (pv(b.r) == null) || (P.sort === "asc" ? pv(a.r) - pv(b.r) : pv(b.r) - pv(a.r)) || a.i - b.i).map(x => x.r);
+  v.innerHTML = `<h2 class="sec" style="margin-top:4px">สรุปรายกรรมการ</h2>${peopleSeg()}
+    <div class="dvhead"><h3>ผลต่างคะแนนประเมินกับค่ามัธยฐานของโครงการ</h3>
+      <div class="dvbtn"><button class="chip pdf" id="devXlsx"${D.rows.length ? "" : " disabled"}>${ICON.dl} Excel</button><button class="chip pdf" id="devPdf"${D.rows.length ? "" : " disabled"}>${ICON.dl} PDF</button></div></div>
+    <p class="dvnote">นับเฉพาะโครงการที่<b>ปิดการประเมินแล้ว</b> ${D.rows.length} โครงการ${D.waiting ? ` · ยังไม่ปิดอีก ${D.waiting} โครงการ (จะเพิ่มเมื่อปิด)` : ""}${D.few ? ` · ปิดแล้วแต่ผู้ให้คะแนนไม่ถึง 3 ท่าน ${D.few} โครงการ (ไม่นับ)` : ""}<br>
+      ผลต่าง = คะแนนของกรรมการ − มัธยฐานของโครงการ · <b>บวก</b> ให้สูงกว่าคณะ · <b>ลบ</b> ให้ต่ำกว่าคณะ · ตารางเต็มรายโครงการ × รายกรรมการ อยู่ในไฟล์ Excel และ PDF</p>
+    ${D.rows.length ? `
+    <h3 class="dvsub">ค่าเฉลี่ยผลต่างรายกรรมการ</h3>
+    <div class="chips" role="group" aria-label="เลือกกรรมการที่จะแสดง">${chip("dsh", "all", P.show, "แสดงทั้งหมด")}${chip("dsh", "pick", P.show, P.show === "pick" ? `เลือกเอง (${picked.size})` : "เลือกเอง")}${chip("dsh", "none", P.show, "ไม่แสดง")}</div>
+    ${P.show === "pick" ? `<div class="dvpick" role="group" aria-label="รายชื่อกรรมการ">${D.sum.map(x => { const k = codeOf(x.c), on = picked.has(k);
+        return `<button class="pk${x.n ? "" : " none"}" data-dpk="${esc(k)}" aria-pressed="${on}">${on ? CHK : ""}<b>${esc(k)}</b><span>${esc(x.c.name)}</span></button>`; }).join("")}
+      <div class="pkact"><button class="chip" data-dpa="all">เลือกทั้งหมด</button><button class="chip" data-dpa="none">ล้างที่เลือก</button></div></div>` : ""}
+    ${P.show === "none" ? `<p class="dvempty">ซ่อนรายกรรมการไว้ · แตะ "แสดงทั้งหมด" หรือ "เลือกเอง" เพื่อดู</p>`
+      : sumShown.length ? `<div class="dvlist">${sumShown.map(x => `<div class="dvrow${x.n ? "" : " none"}"><span class="cd">${esc(codeOf(x.c))}</span>
+      <div class="t"><div class="nm">${esc(x.c.name)}</div><div class="s">${x.n ? `${x.n} โครงการ · |ผลต่าง| เฉลี่ย ${fmt(x.abs)} · ${lean(x.bias)}` : "ยังไม่มีโครงการที่นับได้"}</div>
+        ${x.n ? bar(x.bias, OUTLIER) : ""}</div>
+      <b class="v ${devCls(x.bias)}">${r2(x.bias)}</b></div>`).join("")}</div>`
+      : `<p class="dvempty">ยังไม่ได้เลือกกรรมการ · แตะรหัสด้านบนเพื่อเลือก</p>`}
+    <h3 class="dvsub">ความเข้มของกรรมการชุดที่ประเมิน (รายโครงการ)</h3>
+    <div class="chips" role="group" aria-label="เลือกนายช่างโครงการ">
+      <label class="chip dd"><select data-deng aria-label="เลือกนายช่างโครงการ"><option value="all"${P.eng === "all" ? " selected" : ""}>นายช่างทุกท่าน</option>
+        ${engs.map(n => `<option value="${esc(n)}"${P.eng === n ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label></div>
+    <div class="chips" role="group" aria-label="เรียงโครงการ">${chip("dso", "order", P.sort, "ลำดับโครงการ")}${chip("dso", "asc", P.sort, "น้อย → มาก", "เฉลี่ยต่อคนน้อยไปมาก")}${chip("dso", "desc", P.sort, "มาก → น้อย", "เฉลี่ยต่อคนมากไปน้อย")}</div>
+    <p class="dvnote">เฉลี่ยต่อคน = รวม "ค่าเฉลี่ยผลต่าง" ของกรรมการที่ประเมินโครงการนั้น ÷ จำนวนกรรมการ · <b>ลบ</b> ได้กรรมการชุดที่ให้คะแนนเข้ม · <b>บวก</b> ได้กรรมการชุดที่ใจดี · ใช้ดูแนวโน้มประกอบ ไม่ใช่ปรับคะแนน</p>
+    <div class="dvlist">${pr.map(r => `<div class="dvrow"><span class="cd pj">${esc(r.p.id)}</span>
+      <div class="t"><div class="nm">${esc(r.p.eng || r.p.name)}</div><div class="s">มัธยฐาน ${fmt(r.med)} · ${r.pN} คน · ผลรวม ${r2(r.pSum)}</div>${bar(r.pAvg, 5)}</div>
+      <b class="v">${r2(r.pAvg)}</b></div>`).join("")}</div>
+    <div class="dvleg"><span><i class="lo"></i>ห่างไม่เกิน 5</span><span><i class="md"></i>ห่าง 5–10</span><span><i class="hi"></i>ห่างเกิน ${OUTLIER} คะแนน</span><span>(สีของตัวเลขค่าเฉลี่ยผลต่างรายกรรมการ)</span></div>`
+    : `<div class="card empty">${D.closed ? "โครงการที่ปิดแล้วยังมีผู้ให้คะแนนไม่ถึง 3 ท่าน" : "ยังไม่มีโครงการที่ปิดการประเมิน ข้อมูลจะแสดงเมื่อผู้ดูแลปิดการประเมินโครงการแรก"}</div>`}`;
+  v.querySelectorAll("[data-pt]").forEach(b => b.addEventListener("click", () => { st.peopleTab = b.dataset.pt; render(false); }));
+  const upd = f => { f(); saveDevPrefs(); render(false); };
+  v.querySelectorAll("[data-dsh]").forEach(b => b.addEventListener("click", () => upd(() => { P.show = b.dataset.dsh; })));
+  v.querySelectorAll("[data-dpk]").forEach(b => b.addEventListener("click", () => upd(() => { const k = b.dataset.dpk, s = new Set(P.pick); s.has(k) ? s.delete(k) : s.add(k); P.pick = D.sum.map(x => codeOf(x.c)).filter(c => s.has(c)); })));
+  v.querySelectorAll("[data-dpa]").forEach(b => b.addEventListener("click", () => upd(() => { P.pick = b.dataset.dpa === "all" ? D.sum.map(x => codeOf(x.c)) : []; })));
+  v.querySelectorAll("[data-dso]").forEach(b => b.addEventListener("click", () => upd(() => { P.sort = b.dataset.dso; })));
+  const se = v.querySelector("[data-deng]"); if (se) se.addEventListener("change", () => upd(() => { P.eng = se.value; }));
+  const run = (id, busy, fn, fail) => { const b = $(id); if (b) b.addEventListener("click", async e => {
+    const el = e.currentTarget, label = el.innerHTML; el.disabled = true; el.textContent = busy;
+    try { await fn(); }
+    catch(err) { toast(/lib/.test(err && err.message) ? "โหลดเครื่องมือสร้างไฟล์ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ต" : fail); }
+    finally { el.disabled = false; el.innerHTML = label; } }); };
+  run("devPdf", "กำลังสร้าง PDF…", exportDevPdf, "สร้างไฟล์ PDF ไม่สำเร็จ กรุณาลองใหม่");
+  run("devXlsx", "กำลังสร้าง Excel…", exportDevXlsx, "สร้างไฟล์ Excel ไม่สำเร็จ กรุณาลองใหม่");
+}
+// PDF แนวนอน (A4) ตารางแบบเดียวกับ Excel: แถว = โครงการ, คอลัมน์ = รหัสกรรมการ + ความเข้มของกรรมการชุดที่ประเมิน
+function devPdfHtml(){
+  const D = devData(), r2 = x => x == null ? "–" : sgn(r2n(x)), stamp = devStamp();
+  const head = `<tr><th class="a" rowspan="2">ลำดับ<br>โครงการ</th><th class="b" rowspan="2">นายช่างโครงการ</th><th class="c" rowspan="2">มัธยฐาน<br>ของโครงการ</th>
+      <th colspan="${D.cols.length}">ผลต่างคะแนนประเมิน กับ ค่ามัธยฐานของโครงการ (รหัสกรรมการ)</th><th class="px" colspan="3">ความเข้มของกรรมการ<br>ชุดที่ประเมิน</th></tr>
+    <tr>${D.cols.map(c => `<th class="k">${esc(codeOf(c))}</th>`).join("")}<th class="x px">ผลรวม</th><th class="y">จำนวน<br>(คน)</th><th class="x">เฉลี่ย<br>ต่อคน</th></tr>`;
+  const body = D.rows.map(r => `<tr><td class="a">${esc(r.p.id)}</td><td class="b">${esc(r.p.eng || "–")}</td><td class="c">${fmt(r.med)}</td>${D.cols.map(c => `<td class="${devCls(r.d[c.name])}">${r.d[c.name] == null ? "–" : sgn(r.d[c.name])}</td>`).join("")}<td class="px">${r2(r.pSum)}</td><td>${r.pN}</td><td class="pa">${r2(r.pAvg)}</td></tr>`).join("");
+  const blank = `<td class="px" colspan="3"></td>`;
+  const foot = `<tr class="f1"><td colspan="3">ค่าเฉลี่ยผลต่าง (ผลรวมผลต่าง ÷ จำนวนโครงการที่ประเมิน)</td>${D.sum.map(x => `<td class="${devCls(x.bias)}">${r2(x.bias)}</td>`).join("")}${blank}</tr>
+    <tr class="f2"><td colspan="3">ค่าเฉลี่ยผลต่างแบบไม่คิดเครื่องหมาย |ผลต่าง|</td>${D.sum.map(x => `<td>${x.abs == null ? "–" : fmt(x.abs)}</td>`).join("")}${blank}</tr>
+    <tr class="f2"><td colspan="3">จำนวนโครงการที่ประเมิน</td>${D.sum.map(x => `<td>${x.n}</td>`).join("")}${blank}</tr>`;
+  return `<div class="paper dv"><div class="ph"><small>สรุปผลการประเมินโครงการก่อสร้าง · ทุกทริป · เฉพาะผู้มีสิทธิ์</small><h2>ผลต่างคะแนนประเมิน กับ ค่ามัธยฐานของโครงการ (รายกรรมการ)</h2>
+      <small>นับเฉพาะโครงการที่ปิดการประเมินแล้ว และมีผู้ให้คะแนนอย่างน้อย 3 ท่าน · ${D.rows.length} โครงการ${D.waiting ? ` · ยังไม่ปิด ${D.waiting} โครงการ` : ""} · ข้อมูล ณ ${stamp}</small></div>
+    <div class="pb"><table class="dvp"><colgroup><col style="width:46px"><col style="width:132px"><col style="width:56px">${D.cols.map(() => "<col>").join("")}<col style="width:52px"><col style="width:40px"><col style="width:50px"></colgroup><thead>${head}</thead><tbody>${body}</tbody><tfoot>${foot}</tfoot></table>
+      <div class="dvn"><div class="lg"><span><i class="lo"></i>ห่างจากมัธยฐานไม่เกิน 5 คะแนน</span><span><i class="md"></i>ห่าง 5–10 คะแนน</span><span><i class="hi"></i>ห่างเกิน ${OUTLIER} คะแนน</span>
+        <span>บวก (+) = ให้สูงกว่ามัธยฐาน · ลบ (−) = ให้ต่ำกว่ามัธยฐาน · "–" = ไม่ได้ร่วมประเมิน</span></div>
+        <div class="ex">ความเข้มของกรรมการชุดที่ประเมิน: ผลรวม = รวม "ค่าเฉลี่ยผลต่าง" ของกรรมการที่ประเมินโครงการนั้น · เฉลี่ยต่อคน = ผลรวม ÷ จำนวนกรรมการ (ใช้เทียบข้ามโครงการ) · ลบ = ได้กรรมการชุดที่ให้คะแนนเข้ม · บวก = ได้กรรมการชุดที่ใจดี</div>
+        <div class="nm">${D.cols.map(c => `<span><b>${esc(codeOf(c))}</b> ${esc(c.name)}</span>`).join("")}</div></div></div>
+    <div class="pf"><span>ข้อมูล ณ ${stamp}</span><span>${esc(st.B.title || "")}</span><span class="pgno"></span></div></div>`;
+}
+// แบ่งแถวโครงการลงหลายหน้าตามความสูงจริง (หัวตารางซ้ำทุกหน้า แถวสรุปและคำอธิบายอยู่หน้าสุดท้าย)
+function paginateDev(root){
+  const src = root.querySelector(".paper.dv"), tb = src.querySelector("tbody"), rows = [...tb.children];
+  const tail = [src.querySelector("tfoot"), src.querySelector(".dvn")];
+  const blank = src.cloneNode(true); blank.querySelector("tbody").innerHTML = "";
+  blank.querySelector(".ph h2").textContent += " (ต่อ)";
+  let page = src, body = tb; body.innerHTML = ""; tail.forEach(x => x.remove());
+  const over = pg => pg.scrollHeight > pg.clientHeight + 1;
+  rows.forEach((r, i) => {
+    body.appendChild(r);
+    if (body.children.length > 1 && over(page)) {
+      r.remove(); const pg = blank.cloneNode(true); pg.querySelector("tfoot").remove(); pg.querySelector(".dvn").remove();
+      page.after(pg); page = pg; body = pg.querySelector("tbody"); body.appendChild(r);
+    }
+  });
+  page.querySelector("table").appendChild(tail[0]); page.querySelector(".pb").appendChild(tail[1]);
+  if (over(page)) {
+    tail.forEach(x => x.remove()); const pg = blank.cloneNode(true); pg.querySelector("tbody").innerHTML = "";
+    pg.querySelector("tfoot").remove(); pg.querySelector(".dvn").remove(); page.after(pg);
+    pg.querySelector("table").appendChild(tail[0]); pg.querySelector(".pb").appendChild(tail[1]);
+  }
+}
+const devFileDate = () => new Date().toISOString().slice(0, 10);
+async function exportDevPdf(){
+  await loadLib("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js", () => !!window.html2canvas);
+  await loadLib("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js", () => !!(window.jspdf && window.jspdf.jsPDF));
+  if (document.fonts && document.fonts.ready) await document.fonts.ready;
+  const box = document.createElement("div"); box.style.cssText = "position:fixed;left:-10000px;top:0;width:1123px;z-index:-1";
+  box.innerHTML = devPdfHtml(); document.body.appendChild(box);
+  try {
+    paginateDev(box); numberPages(box);
+    await saveFile(await papersPdf([...box.querySelectorAll(".paper")], "landscape"), `ผลต่างจากมัธยฐาน_รายกรรมการ_${devFileDate()}.pdf`);
+  } finally { box.remove(); }
+}
+/* Excel: รูปแบบเดียวกับไฟล์ตัวอย่างที่อนุมัติ — ทุกช่องเป็นสูตร (แก้คะแนนในแผ่น "คะแนนรวม" แล้วคำนวณใหม่เอง) พร้อมค่าที่คำนวณไว้แล้ว */
+async function exportDevXlsx(){
+  await loadLib("https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js", () => !!window.ExcelJS);
+  const D = devData(), stamp = devStamp(), cols = D.cols, nC = cols.length, rows = D.rows;
+  const L = n => { let s = ""; while (n > 0) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = (n - 1 - m) / 26; } return s; };
+  const F = "Arial", rgb = h => ({argb: "FF" + h});
+  const thin = {style: "thin", color: rgb("C9D3E0")}, B = {top: thin, left: thin, bottom: thin, right: thin};
+  const fill = h => ({type: "pattern", pattern: "solid", fgColor: rgb(h)});
+  const ctr = {horizontal: "center", vertical: "middle", wrapText: true};
+  const wb = new ExcelJS.Workbook(); wb.creator = "แอปประเมินโครงการ 2570";
+  const ws = wb.addWorksheet("ผลต่างจากมัธยฐาน"), wr = wb.addWorksheet("คะแนนรวม"), wn = wb.addWorksheet("รหัสกรรมการ");
+  // --- คะแนนรวม (ต้นทาง) ---
+  const R0 = 4, SRC = "'คะแนนรวม'!";
+  wr.getCell("A1").value = "คะแนนรวม (เต็ม 100) ของกรรมการแต่ละท่าน · โครงการที่ปิดการประเมินแล้ว"; wr.getCell("A1").font = {name: F, bold: true, size: 12};
+  wr.getCell("A2").value = `ข้อมูลจากแอป ณ ${stamp} · แก้ตัวเลขในไฟล์นี้เพื่อทดลองคำนวณได้ (ไม่มีผลกับข้อมูลในแอป) · เว้นว่าง = ไม่ได้ร่วมประเมิน`; wr.getCell("A2").font = {name: F, size: 10, color: rgb("566475")};
+  ["ลำดับโครงการ", "นายช่างโครงการ", ...cols.map(codeOf)].forEach((h, j) => { const c = wr.getCell(R0, j + 1); c.value = h; c.font = {name: F, bold: true, size: 10}; c.fill = fill("E3EAF4"); c.alignment = ctr; c.border = B; });
+  rows.forEach((r, i) => { const R = R0 + 1 + i;
+    [r.p.id, r.p.eng || ""].forEach((v, j) => { const c = wr.getCell(R, j + 1); c.value = v; c.font = {name: F, size: 10}; c.border = B; c.alignment = {vertical: "middle", horizontal: j ? "left" : "center"}; });
+    cols.forEach((col, j) => { const c = wr.getCell(R, 3 + j); const v = r.sc[col.name]; if (v != null) c.value = v; c.font = {name: F, size: 10, color: rgb("0000FF")}; c.alignment = ctr; c.border = B; }); });
+  wr.getColumn(1).width = 12; wr.getColumn(2).width = 30; for (let j = 0; j < nC; j++) wr.getColumn(3 + j).width = 7;
+  wr.views = [{state: "frozen", xSplit: 2, ySplit: R0}];
+  // --- ผลต่างจากมัธยฐาน ---
+  const H1 = 4, H2 = 5, first = 6, last = first + rows.length - 1, f1 = last + 1, f2 = last + 2, f3 = last + 3;
+  const cS = 4 + nC, cN = 5 + nC, cA = 6 + nC;   // คอลัมน์ ผลรวม / จำนวน / เฉลี่ยต่อคน
+  const codeRng = r => `D${r}:${L(3 + nC)}${r}`, biasRng = `$D$${f1}:$${L(3 + nC)}$${f1}`;
+  ws.getCell("A1").value = "ผลต่างคะแนนประเมิน กับ ค่ามัธยฐานของโครงการ (รายกรรมการ)"; ws.getCell("A1").font = {name: F, bold: true, size: 14, color: rgb("0F2B52")};
+  ws.getCell("A2").value = `นับเฉพาะโครงการที่ปิดการประเมินแล้ว และมีผู้ให้คะแนนอย่างน้อย 3 ท่าน · ${rows.length} โครงการ${D.waiting ? ` · ยังไม่ปิด ${D.waiting} โครงการ` : ""} · ข้อมูล ณ ${stamp} · คะแนนต้นทางอยู่ในแผ่นงาน "คะแนนรวม"`;
+  ws.getCell("A2").font = {name: F, size: 10, color: rgb("566475")};
+  [[1, "ลำดับ\nโครงการ"], [2, "นายช่างโครงการ"], [3, "มัธยฐาน\nของโครงการ"]].forEach(([c, t]) => { ws.mergeCells(H1, c, H2, c); ws.getCell(H1, c).value = t; });
+  ws.mergeCells(H1, 4, H1, 3 + nC); ws.getCell(H1, 4).value = "ผลต่างคะแนนประเมิน กับ ค่ามัธยฐานของโครงการ (รหัสกรรมการ)";
+  ws.mergeCells(H1, cS, H1, cA); ws.getCell(H1, cS).value = "ความเข้มของกรรมการชุดที่ประเมินโครงการ";
+  cols.forEach((c, j) => { ws.getCell(H2, 4 + j).value = codeOf(c); });
+  ws.getCell(H2, cS).value = "ผลรวมค่าเฉลี่ย"; ws.getCell(H2, cN).value = "จำนวนกรรมการ"; ws.getCell(H2, cA).value = "เฉลี่ยต่อคน";
+  for (const R of [H1, H2]) for (let c = 1; c <= cA; c++) { const x = ws.getCell(R, c); x.font = {name: F, bold: true, size: 10, color: rgb("0F2B52")}; x.fill = fill("E3EAF4"); x.alignment = ctr; x.border = B; }
+  ws.getRow(H1).height = 22; ws.getRow(H2).height = 30;
+  const cell = (R, c, v, o = {}) => { const x = ws.getCell(R, c); x.value = v; x.font = {name: F, size: 10, ...(o.font || {})}; x.border = B;
+    x.alignment = {vertical: "middle", horizontal: o.left ? "left" : "center", wrapText: !!o.wrap}; if (o.fmt) x.numFmt = o.fmt; if (o.fill) x.fill = fill(o.fill); return x; };
+  const SG1 = "+0.0;-0.0;0", SG2 = "+0.00;-0.00;0.00", dash = "–";
+  rows.forEach((r, i) => { const R = first + i, S = R0 + 1 + i;
+    cell(R, 1, {formula: `${SRC}A${S}`, result: r.p.id}, {font: {color: rgb("008000")}});
+    cell(R, 2, {formula: `${SRC}B${S}`, result: r.p.eng || ""}, {left: true, font: {color: rgb("008000")}});
+    cell(R, 3, {formula: `IF(COUNT(${SRC}C${S}:${L(2 + nC)}${S})<3,"${dash}",MEDIAN(${SRC}C${S}:${L(2 + nC)}${S}))`, result: r.med}, {font: {bold: true}, fmt: "0.0"});
+    cols.forEach((c, j) => { const s = `${SRC}${L(3 + j)}${S}`, d = r.d[c.name];
+      cell(R, 4 + j, {formula: `IF(OR(${s}="",NOT(ISNUMBER($C${R}))),"${dash}",${s}-$C${R})`, result: d == null ? dash : d}, {fmt: SG1}); });
+    cell(R, cS, {formula: `IF(COUNT(${codeRng(R)})=0,"${dash}",ROUND(SUMIF(${codeRng(R)},"<>${dash}",${biasRng}),2))`, result: r.pSum == null ? dash : r2n(r.pSum)}, {fmt: SG2});
+    cell(R, cN, {formula: `COUNT(${codeRng(R)})`, result: r.n}, {fmt: "0"});
+    cell(R, cA, {formula: `IF(${L(cN)}${R}=0,"${dash}",ROUND(SUMIF(${codeRng(R)},"<>${dash}",${biasRng})/${L(cN)}${R},2))`, result: r.pAvg == null ? dash : r2n(r.pAvg)}, {fmt: SG2, font: {bold: true}}); });
+  [[f1, "ค่าเฉลี่ยผลต่าง (ผลรวมผลต่าง ÷ จำนวนโครงการที่ประเมิน)"], [f2, "ค่าเฉลี่ยผลต่างแบบไม่คิดเครื่องหมาย |ผลต่าง|"], [f3, "จำนวนโครงการที่ประเมิน"]].forEach(([R, t]) => {
+    ws.mergeCells(R, 1, R, 3); cell(R, 1, t, {left: true, wrap: true, font: {bold: true}, fill: "EEF2F8"}); });
+  D.sum.forEach((x, j) => { const col = L(4 + j), rg = `${col}${first}:${col}${last}`;
+    cell(f1, 4 + j, {formula: `IF(COUNT(${rg})=0,"${dash}",AVERAGE(${rg}))`, result: x.bias == null ? dash : x.bias}, {fmt: SG2, font: {bold: true}, fill: "EEF2F8"});
+    cell(f2, 4 + j, {formula: `IF(COUNT(${rg})=0,"${dash}",(SUMIF(${rg},">0")-SUMIF(${rg},"<0"))/COUNT(${rg}))`, result: x.abs == null ? dash : x.abs}, {fmt: "0.00", font: {bold: true}, fill: "EEF2F8"});
+    cell(f3, 4 + j, {formula: `COUNT(${rg})`, result: x.n}, {fmt: "0", font: {bold: true}, fill: "EEF2F8"}); });
+  for (const R of [f1, f2, f3]) { ws.mergeCells(R, cS, R, cA); cell(R, cS, null, {fill: "EEF2F8"}); }
+  ws.getRow(f1).height = 30;
+  const ref = `D${first}:${L(3 + nC)}${f1}`, tl = `D${first}`;
+  ws.addConditionalFormatting({ref, rules: [
+    {type: "expression", priority: 1, formulae: [`AND(ISNUMBER(${tl}),ABS(${tl})>${OUTLIER})`], style: {fill: {type: "pattern", pattern: "solid", bgColor: rgb("FDE2E0")}, font: {color: rgb("B3261E"), bold: true}}},
+    {type: "expression", priority: 2, formulae: [`AND(ISNUMBER(${tl}),ABS(${tl})>5,ABS(${tl})<=${OUTLIER})`], style: {fill: {type: "pattern", pattern: "solid", bgColor: rgb("FFF1D6")}}}]});
+  const note = (R, t) => { const x = ws.getCell(R, 1); x.value = t; x.font = {name: F, size: 9, color: rgb("3D4A5C")}; };
+  let R = f3 + 2;
+  note(R++, `สีพื้น: ขาว = ห่างจากมัธยฐานไม่เกิน 5 คะแนน · เหลือง = ห่าง 5–10 คะแนน · แดง = ห่างเกิน ${OUTLIER} คะแนน · บวก (+) = ให้สูงกว่ามัธยฐาน · ลบ (−) = ให้ต่ำกว่ามัธยฐาน · "–" = ไม่ได้ร่วมประเมิน`);
+  note(R++, 'สูตร: ผลต่าง = คะแนนของกรรมการ − มัธยฐานของโครงการ · ค่าเฉลี่ยผลต่าง = AVERAGE (ข้ามช่อง "–") · |ผลต่าง| เฉลี่ย = ผลรวมค่าสัมบูรณ์ ÷ จำนวนโครงการ');
+  note(R++, 'ความเข้มของกรรมการชุดที่ประเมินโครงการ: ผลรวมค่าเฉลี่ย = รวม "ค่าเฉลี่ยผลต่าง" ของกรรมการที่ประเมินโครงการนั้น · เฉลี่ยต่อคน = ผลรวม ÷ จำนวนกรรมการ (ใช้เทียบข้ามโครงการ) · ค่าลบ = ได้กรรมการชุดที่ให้คะแนนเข้ม · ค่าบวก = ได้กรรมการชุดที่ใจดี');
+  const hx = ws.getCell(R++, 1); hx.value = "รหัสกรรมการ"; hx.font = {name: F, size: 10, bold: true, color: rgb("0F2B52")};
+  cols.forEach((c, k) => { const x = ws.getCell(R + Math.floor(k / 4), 1 + (k % 4) * 7); x.value = `${codeOf(c)} ${c.name}`; x.font = {name: F, size: 9}; });
+  ws.getColumn(1).width = 10; ws.getColumn(2).width = 28; ws.getColumn(3).width = 11;
+  for (let j = 0; j < nC; j++) ws.getColumn(4 + j).width = 6.8;
+  ws.getColumn(cS).width = 12; ws.getColumn(cN).width = 10; ws.getColumn(cA).width = 11;
+  ws.views = [{state: "frozen", xSplit: 3, ySplit: H2}];
+  ws.pageSetup = {paperSize: 9, orientation: "landscape", fitToPage: true, fitToWidth: 1, fitToHeight: 0, printTitlesRow: `${H1}:${H2}`};
+  // --- รหัสกรรมการ ---
+  ["รหัส", "ชื่อ"].forEach((h, j) => { const x = wn.getCell(1, j + 1); x.value = h; x.font = {name: F, bold: true}; x.fill = fill("E3EAF4"); x.border = B; });
+  cols.forEach((c, i) => { wn.getCell(i + 2, 1).value = codeOf(c); wn.getCell(i + 2, 2).value = c.name; wn.getCell(i + 2, 1).font = wn.getCell(i + 2, 2).font = {name: F}; });
+  wn.getColumn(2).width = 34;
+  wb.calcProperties = {fullCalcOnLoad: true};
+  const buf = await wb.xlsx.writeBuffer();
+  await saveFile(new Blob([buf], {type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}), `ผลต่างจากมัธยฐาน_รายกรรมการ_${devFileDate()}.xlsx`);
 }
 // เรียงโครงการของกรรมการหนึ่งท่าน: ตามลำดับโครงการ หรือตามคะแนน (โครงการที่ยังไม่มีคะแนนอยู่ท้าย เรียงตามลำดับโครงการ)
 function sortByScore(P, mine){
@@ -2983,8 +3289,8 @@ function numberPages(root){
   const papers = root.querySelectorAll(".paper");
   papers.forEach((el, k) => { const n = el.querySelector(".pgno"); if (n) n.textContent = papers.length > 1 ? `หน้า ${k + 1}/${papers.length}` : ""; });
 }
-async function papersPdf(papers){
-  const {jsPDF} = window.jspdf, pdf = new jsPDF({unit: "mm", format: "a4", orientation: "portrait"}), pw = 210, ph = 297;
+async function papersPdf(papers, orient){
+  const land = orient === "landscape", {jsPDF} = window.jspdf, pdf = new jsPDF({unit: "mm", format: "a4", orientation: land ? "landscape" : "portrait"}), pw = land ? 297 : 210, ph = land ? 210 : 297;
   for (let i = 0; i < papers.length; i++) {
     const canvas = await html2canvas(papers[i], {scale: 2, backgroundColor: "#ffffff", useCORS: true, logging: false});
     if (i) pdf.addPage();
