@@ -1175,7 +1175,7 @@ h2.sec.ctitle{font-size:1.1rem;margin:16px 2px 10px}
 <script>
 /* ===================== สถานะ ===================== */
 const POLL_MS = 15000;
-const APP_VER = 26;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
+const APP_VER = 28;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = n => (n == null || isNaN(n)) ? "–" : (Math.round(n * 100) / 100).toLocaleString("th-TH", {maximumFractionDigits: 2});
@@ -1248,7 +1248,7 @@ function evalBlock(p){
   return s.status === "open" ? "" : (s.status === "closed" ? "โครงการนี้ปิดการประเมินแล้ว" : "โครงการนี้ยังไม่เปิดให้ประเมิน");
 }
 const canSee = () => !!(st.me && st.me.seeNames);
-const OUTLIER = 10;   // คะแนนรวมห่างจากค่ากลาง (มัธยฐาน) ของโครงการตั้งแต่เท่านี้ขึ้นไป ขึ้นเตือนให้ผู้ดูแลทวน
+const OUTLIER = 10;   // คะแนนรวมห่างจากมัธยฐาน ของโครงการตั้งแต่เท่านี้ขึ้นไป ขึ้นเตือนให้ผู้ดูแลทวน
 const tripProjs = no => projs().filter(p => p.trip === no);
 // ผลของกรรมการท่านอื่นที่ซ่อนไว้ (hidden) มาจากเซิร์ฟเวอร์เป็นเพียง "ประเมินแล้ว" ไม่มีคะแนน — ไม่นำมาแสดง ใช้นับจำนวนเท่านั้น
 const evalsFor = pid => st.evals.filter(e => e.projectId === pid && !e.hidden);
@@ -1273,7 +1273,7 @@ function remainingOf(pid){
   if (s.members && vis(pid)) { const done = sc.map(e => e.evaluator), names = s.members.filter(n => !done.includes(n)); return {n: names.length, names, total: s.count}; }
   return {n: s.count - Math.min(doneN(pid), s.count), names: null, total: s.count};
 }
-// คะแนนที่ห่างจากค่ากลางของโครงการมาก (ต้องมีผู้ลงคะแนนอย่างน้อย 3 ท่าน)
+// คะแนนที่ห่างจากมัธยฐานของโครงการมาก (ต้องมีผู้ลงคะแนนอย่างน้อย 3 ท่าน)
 function outliersOf(pid){
   const sc = scored(pid); if (sc.length < 3) return {median: null, list: []};
   const t = sc.map(e => e.total).sort((a, b) => a - b), m = t.length;
@@ -2101,12 +2101,12 @@ function renderOthers(){
     const mx = p.type ? maxOf(p.type) : {};
     const od = st.me.admin ? outliersOf(p.id) : {list: []}, odd = new Map(od.list.map(x => [x.e, x.d]));
     const toSend = hasFeat("review") && st.me.admin && ses(p.id).status === "open" ? od.list.filter(x => { const l = revLast(p.id, x.e.evaluator); return !(l && l.status === "wait"); }) : [];
-    if (od.list.length) h += `<div class="banner">⚠ มีคะแนนที่ห่างจากค่ากลางของโครงการ (${fmt(od.median)}) เกิน ${OUTLIER} คะแนน ${od.list.length} ท่าน ควรทวนกับกรรมการก่อนปิดการประเมิน (เผื่อกดผิด)
+    if (od.list.length) h += `<div class="banner">⚠ มีคะแนนที่ห่างจากมัธยฐานของโครงการ (${fmt(od.median)}) เกิน ${OUTLIER} คะแนน ${od.list.length} ท่าน ควรทวนกับกรรมการก่อนปิดการประเมิน (เผื่อกดผิด)
       ${toSend.length ? `<button class="btn revsend" id="sendRev" data-names="${esc(JSON.stringify(toSend.map(x => x.e.evaluator)))}">ส่งแจ้งเตือนให้ทบทวนคะแนน (${toSend.length} ท่าน)</button>` : ""}</div>`;
     h += `<div class="elist">${sc.map(e => { const me = !!(st.me && e.evaluator === st.me.name);
       const sub = [cxOn && e.complexity ? `ความยุ่งยาก ${fmt(e.complexity)} <span class="cxstar">★</span>` : "", e.at ? dShort(e.at) : ""].filter(Boolean).join(" · ");
       return `<div class="erow${me ? " me" : ""}${odd.has(e) ? " odd" : ""}">${avatarHtml(e.evaluator)}
-        <div class="t"><div class="n">${esc(e.evaluator)}${me ? " (ท่าน)" : ""}</div>${sub ? `<div class="s">${sub}</div>` : ""}${odd.has(e) ? `<span class="oflag">⚠ ${odd.get(e) > 0 ? "สูง" : "ต่ำ"}กว่าค่ากลาง ${fmt(Math.abs(odd.get(e)))} คะแนน</span>` : ""}</div>
+        <div class="t"><div class="n">${esc(e.evaluator)}${me ? " (ท่าน)" : ""}</div>${sub ? `<div class="s">${sub}</div>` : ""}${odd.has(e) ? `<span class="oflag">⚠ ${odd.get(e) > 0 ? "สูง" : "ต่ำ"}กว่ามัธยฐาน (${fmt(od.median)}) ${fmt(Math.abs(odd.get(e)))} คะแนน</span>` : ""}</div>
         ${st.me.admin && hasFeat("review") ? revChip(revLast(p.id, e.evaluator)) : ""}<b class="num">${e.total}</b></div>`; }).join("")}</div>
       <details class="crit-det"><summary>ดูคะแนนเฉลี่ยรายหัวข้อ</summary>
       <table class="tbl" style="margin-top:6px"><tbody>${st.B.criteria.map(c => `<tr><td>${esc(c.label)}</td><td class="r">${fmt(sc.reduce((a, e) => a + (+e.scores[c.key] || 0), 0) / sc.length)} / ${mx[c.key] ?? "–"}</td></tr>`).join("")}</tbody></table></details>`;
@@ -2456,11 +2456,11 @@ async function admClick(e){
     const r = remainingOf(p.id) || {n: 0, names: null, total: 0}, od = outliersOf(p.id);
     let msg = r.n ? `ยังไม่ลงคะแนน ${r.n} จาก ${r.total} ท่าน${r.names ? ":\n" + r.names.map(n => "• " + n).join("\n") : ""}`
                   : `กรรมการลงคะแนนครบ ${r.total}/${r.total} ท่านแล้ว`;
-    if (od.list.length) msg += `\n\n⚠ มีกรรมการให้คะแนนห่างจากค่ากลาง (${fmt(od.median)}) เกิน ${OUTLIER} คะแนน ${od.list.length} ท่าน:\n` + od.list.map(x => { const l = hasFeat("review") ? revLast(p.id, x.e.evaluator) : null; return `• ${x.e.evaluator} ${x.e.total} คะแนน (${x.d > 0 ? "สูง" : "ต่ำ"}กว่าค่ากลาง ${fmt(Math.abs(x.d))})${l && l.status !== "closed" ? " · " + REV_ST_TH[l.status] : ""}`; }).join("\n") + "\nควรทวนกับกรรมการก่อนปิด (เผื่อกดผิด)";
+    if (od.list.length) msg += `\n\n⚠ มีกรรมการให้คะแนนห่างจากมัธยฐาน (${fmt(od.median)}) เกิน ${OUTLIER} คะแนน ${od.list.length} ท่าน:\n` + od.list.map(x => { const l = hasFeat("review") ? revLast(p.id, x.e.evaluator) : null; return `• ${x.e.evaluator} ${x.e.total} คะแนน (${x.d > 0 ? "สูง" : "ต่ำ"}กว่ามัธยฐาน ${fmt(Math.abs(x.d))})${l && l.status !== "closed" ? " · " + REV_ST_TH[l.status] : ""}`; }).join("\n") + "\nควรทวนกับกรรมการก่อนปิด (เผื่อกดผิด)";
     msg += "\n\nปิดแล้วกรรมการจะบันทึก แก้ไข หรือล้างผลในโครงการนี้ไม่ได้อีก จนกว่าผู้ดูแลจะเปิดใหม่";
     if (!fresh) msg += "\n(เชื่อมต่อไม่ได้ ข้อมูลนี้อาจไม่ใช่ล่าสุด)";
     const toSend = hasFeat("review") ? od.list.filter(x => { const l = revLast(p.id, x.e.evaluator); return !(l && l.status === "wait"); }).map(x => x.e.evaluator) : [];
-    const ans = await ask(msg, {title: `ปิดการประเมินโครงการ ${p.id}?`, ok: od.list.length ? "ปิดทั้งที่มีคะแนนห่างค่ากลาง" : r.n ? "ปิดทั้งที่ยังไม่ครบ" : "ปิดการประเมิน", danger: true,
+    const ans = await ask(msg, {title: `ปิดการประเมินโครงการ ${p.id}?`, ok: od.list.length ? "ปิดทั้งที่มีคะแนนห่างมัธยฐาน" : r.n ? "ปิดทั้งที่ยังไม่ครบ" : "ปิดการประเมิน", danger: true,
       alt: toSend.length ? `ส่งแจ้งเตือนให้ทบทวนคะแนน (${toSend.length} ท่าน) ยังไม่ปิด` : ""});
     if (ans === "alt") { await sendRev(p, toSend); return; }
     if (!ans) return;
@@ -2665,7 +2665,7 @@ function notifList(){
   if (!st.me) return [];
   const docs = (st.docs || []).filter(d => d.at && d.by !== st.me.name && Date.now() - Date.parse(d.at) < 14 * 864e5)
     .map(d => ({id: "doc:" + d.id, k: "doc", docId: d.id, body: d.name, sub: "มีเอกสารใหม่ให้ดาวน์โหลด", t: d.at}));
-  const revs = !hasFeat("review") ? [] : [...myRevs().map(x => ({id: "rev:" + x.id + x.at, k: "rev", rev: x, pid: x.pid, body: `โครงการ ${x.pid}`, sub: `คะแนนของท่าน${x.dir === "high" ? "สูง" : "ต่ำ"}กว่าค่ากลางมากกว่า ${OUTLIER} คะแนน · แตะเพื่อทบทวน`, t: x.at})),
+  const revs = !hasFeat("review") ? [] : [...myRevs().map(x => ({id: "rev:" + x.id + x.at, k: "rev", rev: x, pid: x.pid, body: `โครงการ ${x.pid}`, sub: `คะแนนของท่าน${x.dir === "high" ? "สูง" : "ต่ำ"}กว่ามัธยฐานมากกว่า ${OUTLIER} คะแนน · แตะเพื่อทบทวน`, t: x.at})),
     ...(st.me.admin ? (st.rev || []).filter(x => (x.status === "keep" || x.status === "edit") && x.doneAt && Date.now() - Date.parse(x.doneAt) < 14 * 864e5)
       .map(x => ({id: "revans:" + x.id + x.doneAt, k: "revans", pid: x.pid, body: `${x.name} · โครงการ ${x.pid}`, sub: x.status === "edit" ? `แก้ไขคะแนนแล้ว ${x.score} → ${x.after}` : `ยืนยันคะแนนเดิม (${x.score})`, t: x.doneAt})) : [])];
   return [...revs, ...docs, ...lastNotifs()].sort((a, b) => (b.k === "rev") - (a.k === "rev") || Date.parse(b.t) - Date.parse(a.t)).slice(0, 40);
@@ -3055,16 +3055,17 @@ async function exportXlsx(){
 // กรรมการที่ยังไม่ลงคะแนนเอง เมื่อท่านเป็นหนึ่งใน 3 ท่านสุดท้าย · กรรมการที่ลงคะแนนแล้วจะไม่เห็นการแจ้งเตือนนี้
 // เตือนครั้งเดียวต่อเหตุการณ์ (ถ้าเงื่อนไขหายไปแล้วกลับมาใหม่ จะเตือนอีกครั้ง)
 const AKEY = (pid, k) => `alert:${st.me.code}:${pid}:${k}`;
-/* ---------- แจ้งทบทวนคะแนน (ผู้ดูแลระบบส่งถึงกรรมการที่ให้คะแนนห่างจากค่ากลางเกิน 10 คะแนน) ---------- */
+/* ---------- แจ้งทบทวนคะแนน (ผู้ดูแลระบบส่งถึงกรรมการที่ให้คะแนนห่างจากมัธยฐานเกิน 10 คะแนน) ---------- */
 const REV_ST_TH = {wait: "แจ้งแล้ว · รอทบทวน", keep: "ยืนยันคะแนนเดิม", edit: "แก้ไขคะแนนแล้ว", clear: "ล้างผลแล้ว", closed: "ปิดก่อนตอบกลับ"};
-const myRevs = () => !st.me ? [] : (st.rev || []).filter(x => x.status === "wait" && ses(x.pid).status === "open" && proj(x.pid) && myEval(x.pid));
+// ผู้ดูแลระบบได้รับรายการของทุกคน (มีชื่อ) จึงต้องคัดเฉพาะที่ส่งถึงตนเอง · กรรมการได้รับเฉพาะของตนเองอยู่แล้ว (ไม่มีชื่อ)
+const myRevs = () => !st.me ? [] : (st.rev || []).filter(x => x.status === "wait" && (!x.name || x.name === st.me.name) && ses(x.pid).status === "open" && proj(x.pid) && myEval(x.pid));
 const revLast = (pid, name) => (st.rev || []).filter(x => x.pid === pid && x.name === name).sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0];
-const REV_TXT = x => `คะแนนประเมินของท่าน (${x.score} คะแนน) ${x.dir === "high" ? "สูง" : "ต่ำ"}กว่าค่ากลางมากกว่า ${OUTLIER} คะแนน\nโปรดทบทวนคะแนนอีกครั้ง`;
+const REV_TXT = x => `คะแนนประเมินของท่าน (${x.score} คะแนน) ${x.dir === "high" ? "สูง" : "ต่ำ"}กว่ามัธยฐานมากกว่า ${OUTLIER} คะแนน\nโปรดทบทวนคะแนนอีกครั้ง`;
 const revChip = x => !x || x.status === "closed" ? "" : `<span class="revchip ${x.status}">${REV_ST_TH[x.status]}${x.status === "edit" && x.after != null ? ` ${x.score} → ${x.after}` : ""}</span>`;
 async function revDialog(x){
   const p = proj(x.pid); if (!p) return;
   try { if (navigator.vibrate) navigator.vibrate([120, 60, 120]); } catch(e){}
-  const r = await ask(`${p.name}\n\n${REV_TXT(x)}\n\nถ้าตรวจแล้วคะแนนถูกต้อง กด "ยืนยันคะแนนเดิม"`,
+  const r = await ask(`${p.name}\n\n${REV_TXT(x)}\n\n(มัธยฐาน คือคะแนนที่อยู่ตรงกลาง เมื่อเรียงคะแนนของกรรมการทุกท่าน)\n\nถ้าตรวจแล้วคะแนนถูกต้อง กด "ยืนยันคะแนนเดิม"`,
     {title: `ขอให้ทบทวนคะแนน โครงการ ${p.id}`, ok: "แก้ไขคะแนน", alt: "ยืนยันคะแนนเดิม", cancel: "ภายหลัง"});
   if (r === true) revEdit(x); else if (r === "alt") revKeep(x);
 }
