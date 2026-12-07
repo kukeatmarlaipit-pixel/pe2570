@@ -1327,7 +1327,7 @@ h2.sec.ctitle{font-size:1.1rem;margin:16px 2px 10px}
 <script>
 /* ===================== สถานะ ===================== */
 const POLL_MS = 15000;
-const APP_VER = 31;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
+const APP_VER = 32;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = n => (n == null || isNaN(n)) ? "–" : (Math.round(n * 100) / 100).toLocaleString("th-TH", {maximumFractionDigits: 2});
@@ -1356,13 +1356,42 @@ async function gsT(ms, fn, ...args){
   try {
     // text/plain เพื่อไม่ให้เบราว์เซอร์ต้องขออนุญาตก่อนส่ง (Apps Script ไม่รองรับ)
     r = await fetch(API_URL, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"},
-      body: JSON.stringify({fn, args}), redirect: "follow", signal: ctl ? ctl.signal : undefined});
+      body: JSON.stringify(st.sid ? {fn, args, sid: st.sid} : {fn, args}), redirect: "follow", signal: ctl ? ctl.signal : undefined});
   } catch(e) { throw new Error("offline"); }
   finally { if (timer) clearTimeout(timer); }
   let j;
   try { j = await r.json(); } catch(e) { throw new Error("offline"); }
+  if (j && j.error === "SESSION_REPLACED") { sessionReplaced(j.replaced); throw new Error("ออกจากระบบแล้ว: รหัสนี้ถูกใช้เข้าสู่ระบบจากอุปกรณ์อื่น"); }
   if (!j || !j.ok) throw new Error((j && j.error) || "เกิดข้อผิดพลาด");
   return j.data;
+}
+/* ---------- v32: 1 รหัส ใช้ได้ทีละ 1 อุปกรณ์ ---------- */
+// ชื่ออุปกรณ์แบบย่อ (บันทึกในชีต "บันทึกการเข้าใช้" และแจ้งเครื่องที่ถูกแทนที่) — ไม่มีข้อมูลส่วนตัว
+function devInfo(){
+  const u = navigator.userAgent || "";
+  const os = /iPad/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? "iPad" : /iPhone/.test(u) ? "iPhone" : /Android/.test(u) ? "Android"
+    : /Windows/.test(u) ? "Windows" : /Mac OS X|Macintosh/.test(u) ? "Mac" : /Linux/.test(u) ? "Linux" : "อุปกรณ์อื่น";
+  const br = /SamsungBrowser/.test(u) ? "Samsung Internet" : /Edg\//.test(u) ? "Edge" : /Line\//.test(u) ? "LINE" : /FBAN|FBAV/.test(u) ? "Facebook"
+    : /CriOS|Chrome\//.test(u) ? "Chrome" : /FxiOS|Firefox\//.test(u) ? "Firefox" : /Safari\//.test(u) ? "Safari" : "เบราว์เซอร์";
+  let app = false; try { app = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch(e) {}
+  return `${os} · ${br}${app ? " (แอป)" : ""}`;
+}
+const fmtAt = ms => { try { const d = new Date(ms); return `${d.toLocaleDateString("th-TH", {day: "numeric", month: "short"})} เวลา ${d.toLocaleTimeString("th-TH", {hour: "2-digit", minute: "2-digit"})} น.`; } catch(e) { return ""; } };
+// ล้างสถานะผู้ใช้ในเครื่อง (ผลประเมินที่กรอกค้างยังเก็บอยู่ในเครื่อง เข้าสู่ระบบอีกครั้งจะกรอกต่อได้)
+function clearSignIn(){
+  if (st.me) { store.del(docsKey()); store.del(nKey()); }
+  st.restored = null; st.photos = {}; st.docs = null; st.docsTry = 0; st.av = {}; fullCache.clear(); st.me = null; st.C = null; st.evals = []; st.ses = {}; st.adm = null; st.dirty = false; st.draft = null;
+  store.del("cred"); store.del("sid"); st.sid = null;
+}
+// เครื่องนี้ถูกแทนที่: ออกจากระบบทันที ต้องกรอกรหัสเองจึงเข้าได้อีก (ไม่เข้าเองอัตโนมัติ กันสองเครื่องแย่งกันไปมา)
+function sessionReplaced(by){
+  if (st.kicked) return; st.kicked = true;
+  by = by || {};
+  document.querySelectorAll(".ask-wrap").forEach(x => x.remove());
+  clearSignIn(); try { closeSheet(); } catch(e) {}
+  st.view = "dash"; render(true);
+  ask(`มีการเข้าสู่ระบบด้วยรหัสของท่านจากอุปกรณ์อื่น${by.dev ? ` (${by.dev})` : ""}${by.at ? ` เมื่อ ${fmtAt(by.at)}` : ""} ระบบจึงออกจากระบบในเครื่องนี้\n\nผลการประเมินที่กรอกค้างไว้ยังเก็บอยู่ในเครื่องนี้\nหากไม่ใช่ท่าน: เข้าสู่ระบบอีกครั้ง (อุปกรณ์อื่นจะถูกออกจากระบบ) และแจ้งผู้ดูแลระบบ`,
+    {title: "ออกจากระบบแล้ว", ok: "เข้าใจแล้ว", only: true}).then(() => { st.kicked = false; });
 }
 function setLive(on, t){ const l = $("live"); l.classList.toggle("on", on); l.lastElementChild.textContent = t; }
 function applyState(r){ st.evals = r.evals; st.ses = r.sessions; st.rev = r.reviews || []; }
@@ -1514,14 +1543,14 @@ function ask(msg, opt = {}){
     w.innerHTML = `<div class="ask" role="alertdialog" aria-modal="true" aria-labelledby="askT">
       <div id="askT" class="ask-t">${esc(opt.title || "ยืนยัน")}</div>
       <div class="ask-m">${esc(msg).replace(/\n/g, "<br>")}</div>
-      <div class="ask-b${opt.alt ? " three" : ""}">${opt.alt ? `<button class="btn alt" data-r="2">${esc(opt.alt)}</button>` : ""}<button class="btn ghost" data-r="0">${esc(opt.cancel || "ยกเลิก")}</button>
+      <div class="ask-b${opt.alt ? " three" : ""}">${opt.alt ? `<button class="btn alt" data-r="2">${esc(opt.alt)}</button>` : ""}${opt.only ? "" : `<button class="btn ghost" data-r="0">${esc(opt.cancel || "ยกเลิก")}</button>`}
         <button class="btn ${opt.danger ? "danger" : "ok"}" data-r="1">${esc(opt.ok || "ยืนยัน")}</button></div></div>`;
     const done = v => { w.remove(); document.removeEventListener("keydown", key); res(v); };
     const key = e => { if (e.key === "Escape") done(false); };
     w.addEventListener("click", e => { const b = e.target.closest("[data-r]"); if (b) done(b.dataset.r === "1" ? true : b.dataset.r === "2" ? "alt" : false); else if (e.target === w) done(false); });
     document.addEventListener("keydown", key);
     document.body.appendChild(w);
-    w.querySelector('[data-r="0"]').focus();
+    w.querySelector(opt.only ? '[data-r="1"]' : '[data-r="0"]').focus();
   });
 }
 
@@ -1627,7 +1656,7 @@ async function doLogin(ini, code, silent){
   if (code.length < 4) { if (!silent) $("lerr").textContent = "กรุณากรอกรหัสให้ครบ 4 หลัก"; return; }
   if (!silent) { $("lerr").textContent = "กำลังตรวจสอบ…"; $("lbtn").disabled = true; }
   try {
-    const r = await gs("login", ini, code);
+    const r = await gs("login", ini, code, devInfo());
     if (!r || !r.ok) {
       store.del("cred");
       if (!silent) { $("lerr").textContent = "ชื่อผู้ประเมินหรือรหัสไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง"; $("lbtn").disabled = true; $("lbtn").classList.remove("ok");
@@ -1643,11 +1672,13 @@ async function doLogin(ini, code, silent){
 
 // เข้าสู่ระบบสำเร็จ: แสดงหน้าแรกเมื่อได้ผลประเมินล่าสุดจากเซิร์ฟเวอร์แล้วเท่านั้น (ไม่แสดงตัวเลขเก่า)
 async function finishLogin(r){
+  if (r.sid) st.sid = r.sid;
   let s = r.state;
   if (!s) s = await gs("getState", r.cred);   // เซิร์ฟเวอร์รุ่นก่อนหน้า: ขอผลประเมินแยกอีกครั้ง
   st.me = {name: r.name, scorer: r.scorer, seeNames: !!r.seeNames, admin: !!r.admin, early: r.early !== false, dev: !!r.dev, code: r.cred}; st.C = r.committee || [];
   applyState(s);
   store.set("cred", r.cred);
+  if (r.sid) { st.sid = r.sid; store.set("sid", r.sid); }
   setLive(true, "อัปเดต " + new Date().toLocaleTimeString("th-TH", {hour: "2-digit", minute: "2-digit"}));
   st.view = "dash"; render(true);
   setTimeout(checkAlerts, 800);
@@ -3942,8 +3973,8 @@ $("fsbtn").addEventListener("click", () => {
 $("bell").addEventListener("click", openBell);
 $("logout").addEventListener("click", async () => {
   if (!(await ask(st.dirty ? "ผลการประเมินที่กรอกยังไม่ได้ส่งเข้าระบบ (เก็บไว้ในเครื่องนี้ เข้าสู่ระบบอีกครั้งจะกรอกต่อได้)\nครั้งต่อไปต้องกรอกชื่อผู้ประเมินและรหัสใหม่" : "ครั้งต่อไปต้องกรอกชื่อผู้ประเมินและรหัสใหม่", {title: "ออกจากระบบ?", ok: "ออกจากระบบ", danger: st.dirty}))) return;
-  if (st.me) { store.del(docsKey()); store.del(nKey()); }
-  st.restored = null; st.photos = {}; st.docs = null; st.docsTry = 0; st.av = {}; fullCache.clear(); st.me = null; st.C = null; st.evals = []; st.ses = {}; st.adm = null; st.dirty = false; st.draft = null; store.del("cred"); closeSheet(); st.view = "dash"; render(true);
+  if (st.me && st.sid) gs("logout", st.me.code, st.sid).catch(() => {});   // บันทึก "ออกจากระบบ" และปล่อยรหัสให้อุปกรณ์อื่น
+  clearSignIn(); closeSheet(); st.view = "dash"; render(true);
 });
 document.querySelectorAll(".tabbar button").forEach(b => b.addEventListener("click", () => go(b.dataset.tab, {})));
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") refresh(); });
@@ -4002,13 +4033,14 @@ if ("serviceWorker" in navigator) {
     let r = null;
     if (sm) {
       // เรียกเซิร์ฟเวอร์ครั้งเดียว: ข้อมูลตั้งต้น + ตรวจรหัส + ผลประเมินล่าสุด
-      try { r = await gs("start", sm[1], sm[2]); }
+      try { r = await gs("start", sm[1], sm[2], store.get("sid") || "", devInfo()); }
       catch(e) { if (!/ไม่รู้จักคำสั่ง/.test(e.message)) throw e; }   // เซิร์ฟเวอร์รุ่นก่อนหน้า
     }
     if (r) {
       st.B = r.boot; setLive(true, "เชื่อมต่อแล้ว");
       if (r.auth && r.auth.ok) await finishLogin(r.auth);
-      else { store.del("cred"); render(); }
+      else if (r.auth && r.auth.replaced) sessionReplaced(r.auth.replaced);
+      else { store.del("cred"); store.del("sid"); render(); }
     } else {
       st.B = await gs("getBootstrap");
       setLive(true, "เชื่อมต่อแล้ว");
