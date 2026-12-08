@@ -2551,7 +2551,7 @@ function tripData(no){
   const named = canSee(), P = tripProjs(no).filter(p => scored(p.id).length);
   const rows = P.map(p => {
     const sc = scored(p.id), tt = sc.map(e => e.total).sort((a, b) => a - b), mx = p.type ? maxOf(p.type) : {};
-    return {p, sc, s: statsOf(p.id), med: quant(tt, .5), q1: quant(tt, .25), q3: quant(tt, .75), out: outliersOf(p.id).list, cx: avgCx(p.id), mx};
+    return {p, sc, ev: vis(p.id) ? evalsFor(p.id) : [], s: statsOf(p.id), med: quant(tt, .5), q1: quant(tt, .25), q3: quant(tt, .75), out: outliersOf(p.id).list, cx: avgCx(p.id), mx};
   });
   const all = rows.flatMap(r => r.sc);
   const mean = rows.reduce((a, r) => a + r.s.mean, 0) / rows.length;
@@ -2565,15 +2565,15 @@ function tripData(no){
   }).filter(x => x.pct != null);
   const weak = crit.slice().sort((a, b) => a.pct - b.pct)[0] || null;
   const weakProj = weak ? rows.map((r, i) => ({r, v: weak.per[i]})).filter(x => x.v != null).sort((a, b) => a.v - b.v)[0] : null;
-  // ข้อด้อยที่พบซ้ำหลายโครงการ
-  const keys = [...new Set(all.flatMap(e => e.cons || []))];
+  // ข้อด้อยที่พบซ้ำหลายโครงการ: นับจากผลของทุกคนที่บันทึก (รวมผู้บันทึกข้อดีข้อด้อยที่ไม่ให้คะแนน) เหมือนใบสรุปรายโครงการ
+  const allEv = rows.flatMap(r => r.ev), keys = [...new Set(allEv.flatMap(e => e.cons || []))];
   const rec = keys.map(k => {
-    const ps = rows.filter(r => r.sc.filter(e => (e.cons || []).includes(k)).length >= Math.min(REC_MIN, r.sc.length)).map(r => r.p.id);
-    return {k, ps, n: all.filter(e => (e.cons || []).includes(k)).length};
+    const ps = rows.filter(r => r.ev.filter(e => (e.cons || []).includes(k)).length >= REC_MIN).map(r => r.p.id);
+    return {k, ps, n: allEv.filter(e => (e.cons || []).includes(k)).length};
   }).filter(x => x.ps.length >= 2).sort((a, b) => b.ps.length - a.ps.length || b.n - a.n).slice(0, 3);
   // ข้อเสนอแนะจากผู้รับจ้าง: นับจำนวนโครงการที่มีกรรมการบันทึกไว้
-  const ctrK = [...new Set(all.flatMap(e => e.ctr || []))];
-  const ctr = ctrK.map(k => ({k, n: rows.filter(r => r.sc.some(e => (e.ctr || []).includes(k))).length})).sort((a, b) => b.n - a.n).slice(0, 3);
+  const ctrK = [...new Set(allEv.flatMap(e => e.ctr || []))];
+  const ctr = ctrK.map(k => ({k, n: rows.filter(r => r.ev.some(e => (e.ctr || []).includes(k))).length})).sort((a, b) => b.n - a.n).slice(0, 3);
   const people = named ? [...new Set(all.map(e => e.evaluator))].sort((a, b) => { const x = order(a), y = order(b); return (x < 0 ? 999 : x) - (y < 0 ? 999 : y); }) : [];
   const nPeople = named ? people.length : Math.max(...rows.map(r => r.sc.length));
   return {no, t: trip(no), named, rows, all, mean, hi: byMean[0], lo: byMean[byMean.length - 1], wide, weak, weakProj, rec, ctr, people, nPeople, nProj: tripProjs(no).length};
@@ -2639,7 +2639,7 @@ function tripReportHtml(no){
     <div><small>เห็นต่างมากสุด</small><b>${d.wide ? d.wide.s.cv.toFixed(1) + "%" : "–"}</b><span>${d.wide ? "CV ของ " + esc(d.wide.p.id) : "ผู้ประเมินไม่พอคำนวณ"}</span></div></div>`;
   const lg = `<div class="trlg">${d.named ? `<span><i class="dot"></i>คะแนนของกรรมการ 1 ท่าน</span>` : `<span><i class="dot"></i>คะแนนของกรรมการ 1 ท่าน (ไม่ระบุชื่อ)</span>${st.me && st.me.scorer ? `<span><i class="me"></i>คะแนนของท่าน</span>` : ""}`}
     <span><b class="st">★</b>ความยุ่งยากเฉลี่ย (ไม่รวมในคะแนน)</span><span><i class="box"></i>กลางครึ่งหนึ่ง (Q1–Q3) และ ┃ มัธยฐาน</span><span><i class="dia"></i>ค่าเฉลี่ย</span><span><i class="ring"></i>ห่างมัธยฐานเกิน ${OUTLIER}</span></div>`;
-  const rec = `<div class="full"><h4>ปัญหาที่พบซ้ำหลายโครงการ <small class="trnote">นับเมื่อกรรมการในโครงการเลือกข้อด้อยเดียวกันตั้งแต่ ${REC_MIN} ท่าน</small></h4>${d.rec.length ? `<ul class="trrec">${d.rec.map(x => `<li><span>${esc(x.k)}</span><span class="pj">${x.ps.map(p => `<b>${esc(p)}</b>`).join("")}<em>${x.ps.length}/${d.rows.length} โครงการ</em></span></li>`).join("")}</ul>`
+  const rec = `<div class="full"><h4>ปัญหาที่พบซ้ำหลายโครงการ <small class="trnote">นับเมื่อกรรมการในโครงการเลือกข้อด้อยเดียวกันตั้งแต่ ${REC_MIN} ท่าน (รวมผู้บันทึกที่ไม่ให้คะแนน)</small></h4>${d.rec.length ? `<ul class="trrec">${d.rec.map(x => `<li><span>${esc(x.k)}</span><span class="pj">${x.ps.map(p => `<b>${esc(p)}</b>`).join("")}<em>${x.ps.length}/${d.rows.length} โครงการ</em></span></li>`).join("")}</ul>`
     : `<div class="trnone">ไม่พบข้อด้อยที่ซ้ำกันตั้งแต่ 2 โครงการขึ้นไป</div>`}</div>`;
   let low;
   if (d.named) {
