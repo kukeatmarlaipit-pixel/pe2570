@@ -291,6 +291,8 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .chk[aria-pressed="true"].pro .box{background:var(--ok);border-color:var(--ok)}
 .chk[aria-pressed="true"].con{border-color:var(--bad);background:var(--bad-soft)}
 .chk[aria-pressed="true"].con .box{background:var(--bad);border-color:var(--bad)}
+.chk[aria-pressed="true"].ctr{border-color:var(--warn);background:var(--warn-soft)}
+.chk[aria-pressed="true"].ctr .box{background:var(--warn);border-color:var(--warn)}
 .grp{margin-bottom:18px}
 .grp h4{margin:0 0 8px;font-size:.98rem;display:flex;align-items:center;gap:8px}
 .grp h4 .dot{width:10px;height:10px;border-radius:50%}
@@ -368,7 +370,7 @@ label.fl em{font-style:normal;color:var(--bad);font-weight:500}
 .others h3{font-family:Roboto,"Noto Sans Thai",sans-serif;font-size:1.05rem;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .others h3 small{font-family:"Noto Sans Thai";font-weight:500;color:var(--muted);font-size:.93rem}
 .tally{display:grid;grid-template-columns:1fr auto;gap:6px 10px;font-size:.9rem;align-items:center}
-.tally .bar{grid-column:1/-1;height:6px;border-radius:3px;background:var(--surface-2);margin-top:-2px;overflow:hidden}
+.tally .bar{display:block;padding:0;border:0;grid-column:1/-1;height:6px;border-radius:3px;background:var(--surface-2);margin-top:-2px;overflow:hidden}
 .tally .bar i{display:block;height:100%}
 
 /* ---------- แท็บล่าง ---------- */
@@ -1327,7 +1329,7 @@ h2.sec.ctitle{font-size:1.1rem;margin:16px 2px 10px}
 <script>
 /* ===================== สถานะ ===================== */
 const POLL_MS = 15000;
-const APP_VER = 32;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
+const APP_VER = 33;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = n => (n == null || isNaN(n)) ? "–" : (Math.round(n * 100) / 100).toLocaleString("th-TH", {maximumFractionDigits: 2});
@@ -1518,7 +1520,7 @@ function saveLocal(){
   if (!st.draft || !st.me) return;
   const d = st.draft;
   const base = {pid: d.pid, scores: d.scores, complexity: d.complexity, cxParts: d.cxParts, pros: d.pros, prosOther: d.prosOther, cons: d.cons,
-    consOther: d.consOther, problems: d.problems, step: st.step, at: Date.now()};
+    consOther: d.consOther, problems: d.problems, ctr: d.ctr, ctrOther: d.ctrOther, step: st.step, at: Date.now()};
   try { store.set(DKEY(d.pid), JSON.stringify({...base, photos: d.photos || null}), true); }
   catch(e) {   // พื้นที่ในเครื่องไม่พอเก็บรูป: เก็บส่วนอื่นไว้ก่อน รูปใหม่ต้องเลือกอีกครั้งถ้าแอปถูกปิด
     try { store.set(DKEY(d.pid), JSON.stringify({...base, photos: d.photos ? d.photos.map(x => x.mode === "new" ? {mode: "lost", caption: x.caption} : x) : null}), true); } catch(e2) {}
@@ -1907,7 +1909,8 @@ function startDraft(p, fresh){
       complexity: ld.complexity >= 1 && ld.complexity <= 5 ? ld.complexity : (me0 && me0.complexity) || 1,
       cxParts: Array.isArray(ld.cxParts) && ld.cxParts.length === 4 ? ld.cxParts.map(v => v >= 1 && v <= 5 ? Math.round(v) : 0) : (me0 && Array.isArray(me0.cxParts) ? [...me0.cxParts] : [0, 0, 0, 0]),
       pros: Array.isArray(ld.pros) ? [...ld.pros] : [], prosOther: arr(ld.prosOther, 2),
-      cons: Array.isArray(ld.cons) ? [...ld.cons] : [], consOther: arr(ld.consOther, 2), problems: arr(ld.problems, 3)};
+      cons: Array.isArray(ld.cons) ? [...ld.cons] : [], consOther: arr(ld.consOther, 2), problems: arr(ld.problems, 3),
+      ctr: Array.isArray(ld.ctr) ? [...ld.ctr] : (me0 && Array.isArray(me0.ctr) ? [...me0.ctr] : []), ctrOther: typeof ld.ctrOther === "string" ? ld.ctrOther : (me0 && me0.ctrOther) || ""};
     st.photoLost = false;
     if (st.me.scorer && hasFeat("photos")) {
       if (Array.isArray(ld.photos) && ld.photos.length === 2) {
@@ -1933,7 +1936,8 @@ function startDraft(p, fresh){
     cxParts: e && Array.isArray(e.cxParts) && e.cxParts.length === 4 ? [...e.cxParts] : [0, 0, 0, 0],   // 4 ด้าน: 0 = ยังไม่ให้
     pros: e ? [...e.pros] : [], prosOther: e ? [...e.prosOther] : ["", ""],
     cons: e ? [...e.cons] : [], consOther: e ? [...e.consOther] : ["", ""],
-    problems: e ? [...e.problems, "", "", ""].slice(0, 3) : ["", "", ""]
+    problems: e ? [...e.problems, "", "", ""].slice(0, 3) : ["", "", ""],
+    ctr: e && Array.isArray(e.ctr) ? [...e.ctr] : [], ctrOther: (e && e.ctrOther) || ""
   };
   if (st.me.scorer && hasFeat("photos")) initPhotos(p);
   st.step = 0;
@@ -1948,8 +1952,9 @@ function initPhotos(p){
     return x ? {mode: "keep", fileId: x.fileId, thumb: x.thumb, caption: x.caption} : none(); });
 }
 const hasFeat = f => !!(st.B && Array.isArray(st.B.features) && st.B.features.includes(f));   // เซิร์ฟเวอร์รุ่นเก่ายังไม่มีรูป/เอกสาร
-const stepList = () => st.me.scorer ? ["score", "pc", "prob", ...(hasFeat("photos") ? ["photo"] : []), "review"] : ["pc", "prob", "review"];
-const STEP_TH = {score: "ให้คะแนน", pc: "ข้อดี / ข้อด้อย", prob: "ปัญหาที่พบ", photo: "รูปปัญหา", review: "ตรวจสอบและบันทึก"};
+const ctrStep = () => hasFeat("ctr") ? ["ctr"] : [];   // ข้อเสนอแนะจากผู้รับจ้าง (เซิร์ฟเวอร์รุ่นเก่ายังไม่มี)
+const stepList = () => st.me.scorer ? ["score", "pc", "prob", ...(hasFeat("photos") ? ["photo"] : []), ...ctrStep(), "review"] : ["pc", "prob", ...ctrStep(), "review"];
+const STEP_TH = {score: "ให้คะแนน", pc: "ข้อดี / ข้อด้อย", prob: "ปัญหาที่พบ", photo: "รูปปัญหา", ctr: "ข้อเสนอแนะผู้รับจ้าง", review: "ตรวจสอบและบันทึก"};
 const imgSrc = b64 => b64 ? (String(b64).startsWith("data:") ? b64 : "data:image/jpeg;base64," + b64) : "";
 const photoOk = () => !st.draft.photos ? false : st.draft.photos.every(x => x.mode === "none" || x.caption.trim());
 const draftTotal = () => st.B.criteria.reduce((a, c) => a + (st.draft.scores[c.key] || 0), 0);
@@ -2023,6 +2028,12 @@ function renderWizard(){
     body = `<h3>ปัญหาที่พบในโครงการ</h3><p class="hint">พิมพ์อย่างน้อย 1 ข้อ จึงจะไปขั้นตอนถัดไปได้</p>
       ${[0,1,2].map(i => `<label class="fl" for="pb${i}">ปัญหาที่ ${i+1} ${i === 0 ? "<em>(จำเป็น)</em>" : `<span class="muted" style="font-weight:500">(ถ้ามี)</span>`}</label>
         ${micBtn("pb" + i)}<textarea class="field" id="pb${i}" data-pb="${i}" maxlength="1000" placeholder="${i === 0 ? "เช่น ระบบระบายน้ำชั่วคราวไม่เพียงพอ น้ำท่วมขังในพื้นที่ก่อสร้าง" : ""}">${esc(st.draft.problems[i])}</textarea>`).join("")}`;
+  } else if (cur === "ctr") {
+    const opts = (st.B.options && st.B.options.ctr) || [];
+    body = `<h3>ข้อเสนอแนะจากผู้รับจ้าง</h3><p class="hint">สอบถามจากผู้รับจ้าง · ติ๊กได้มากกว่า 1 ข้อ หรือไม่ติ๊กเลยก็ได้</p>
+      <div class="grp"><div class="chips">${opts.map(x => `<button type="button" class="chk ctr" data-pc="ctr" data-v="${esc(x)}" aria-pressed="${st.draft.ctr.includes(x)}"><span class="box">${ICON.check}</span><span>${esc(x)}</span></button>`).join("") || `<span class="muted">ยังไม่มีรายการ</span>`}</div>
+        <label class="fl" for="ctro" style="margin-top:12px">อื่น ๆ ระบุ <span class="muted" style="font-weight:500">(ถ้ามี)</span></label>
+        ${micBtn("ctro")}<textarea class="field" id="ctro" data-ctro="1" maxlength="500" placeholder="พิมพ์ข้อเสนอแนะอื่นของผู้รับจ้าง">${esc(st.draft.ctrOther)}</textarea></div>`;
   } else if (cur === "photo") {
     const ph = st.draft.photos;
     body = `<h3>รูปหน้างานที่มีปัญหา</h3><p class="hint">ไม่บังคับ · ใส่ได้ 2 รูป รูปละ 1 ข้อ ถ้าใส่รูปแล้วต้องเขียนคำอธิบายใต้รูป · ถ้าไม่มีรูปกด "ถัดไป" ได้เลย</p>
@@ -2060,6 +2071,7 @@ function renderWizard(){
       ${pics ? `<section class="rvb"><div class="rvh"><b>รูปปัญหา ${pics.length} รูป</b>${eb("photo")}</div>${pics.length
         ? `<div class="pgrid">${pics.map(x => `<div class="pcard"><img src="${imgSrc(x.thumb)}" alt=""><div class="cap">${esc(x.caption)}</div></div>`).join("")}</div>`
         : `<div class="muted" style="font-size:.9rem">ไม่มีรูป</div>`}</section>` : ""}
+      ${steps.includes("ctr") ? `<section class="rvb"><div class="rvh"><b>ข้อเสนอแนะจากผู้รับจ้าง</b>${eb("ctr")}</div>${list(st.draft.ctr, [st.draft.ctrOther])}</section>` : ""}
     </div>`;
   }
   const last = st.step === steps.length - 1;
@@ -2085,6 +2097,7 @@ function bindMine(){
     const t = e.target;
     if (t.matches("input[type=range]")) setScore(t.dataset.k, +t.value);
     else if (t.dataset.oth) { st.draft[t.dataset.oth + "Other"][+t.dataset.i] = t.value; st.dirty = true; }
+    else if (t.dataset.ctro) { st.draft.ctrOther = t.value; st.dirty = true; }
     else if (t.dataset.pb) { st.draft.problems[+t.dataset.pb] = t.value; st.dirty = true; const n = $("next"); if (n) n.disabled = !hasProblem(); }
     else if (t.dataset.cap) {
       const x = st.draft.photos[+t.dataset.cap]; x.caption = t.value; st.dirty = true;
@@ -2105,7 +2118,7 @@ function bindMine(){
     else if (b.dataset.cx) setCx(+b.dataset.cx);
     else if (b.classList.contains("step-btn")) setScore(b.dataset.k, (st.draft.scores[b.dataset.k] || 0) + (+b.dataset.d));
     else if (b.dataset.pc) {
-      const arr = b.dataset.pc === "pro" ? st.draft.pros : st.draft.cons, v = b.dataset.v, i = arr.indexOf(v);
+      const arr = b.dataset.pc === "pro" ? st.draft.pros : b.dataset.pc === "ctr" ? st.draft.ctr : st.draft.cons, v = b.dataset.v, i = arr.indexOf(v);
       if (i >= 0) arr.splice(i, 1); else arr.push(v);
       b.setAttribute("aria-pressed", String(i < 0)); st.dirty = true; saveLocal();
     }
@@ -2257,6 +2270,8 @@ function mineSummary0(p, canEdit){
     ${items.length ? `<div style="margin-top:12px;display:flex;flex-direction:column;gap:6px">${items.map(([c, x]) =>
       `<div style="font-size:.92rem;display:flex;gap:8px"><span style="color:var(--${c});font-weight:700">${c === "ok" ? "+" : "−"}</span><span>${esc(x)}</span></div>`).join("")}</div>` : ""}
     <div style="margin-top:12px;font-size:.92rem"><b>ปัญหาที่พบ</b><ol style="margin:4px 0 0;padding-left:20px">${e.problems.filter(Boolean).map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>
+    ${hasFeat("ctr") ? (() => { const c = [...(e.ctr || []), ...(e.ctrOther ? ["อื่น ๆ: " + e.ctrOther] : [])];
+      return `<div style="margin-top:12px;font-size:.92rem"><b>ข้อเสนอแนะจากผู้รับจ้าง</b>${c.length ? `<ul style="margin:4px 0 0;padding-left:20px">${c.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<div class="muted">ไม่มี</div>`}</div>`; })() : ""}
     ${st.me.scorer ? (() => { const L = st.photos[p.id]; if (!Array.isArray(L)) return "";
       const mine = L.filter(x => x.mine).sort((a, b) => a.slot - b.slot);
       return `<div style="margin-top:12px;font-size:.92rem"><b>รูปปัญหา</b>${mine.length
@@ -2553,12 +2568,13 @@ function presCelebrate(x){
   requestAnimationFrame(fr);
 }
 function tallyBlock(all){
-  const n = all.length, tp = tally(all, "pros"), tc = tally(all, "cons");
-  if (!tp.length && !tc.length) return "";
+  const n = all.length, tp = tally(all, "pros"), tc = tally(all, "cons"), tr = tally(all, "ctr");
+  if (!tp.length && !tc.length && !tr.length) return "";
   const rows = (arr, col) => arr.map(([k, c]) => `<span>${esc(k)}</span><b class="num">${c}</b><div class="bar"><i style="width:${c / n * 100}%;background:var(--${col})"></i></div>`).join("");
   return `<div style="margin-top:14px"><div class="muted" style="font-size:.93rem;margin-bottom:6px">จำนวนผู้เลือก (จาก ${n} ท่านที่ประเมิน)</div>
     ${tp.length ? `<h4 style="margin:6px 0;font-size:.93rem;color:var(--ok)">ข้อดี</h4><div class="tally">${rows(tp, "ok")}</div>` : ""}
-    ${tc.length ? `<h4 style="margin:12px 0 6px;font-size:.93rem;color:var(--bad)">ข้อด้อย</h4><div class="tally">${rows(tc, "bad")}</div>` : ""}</div>`;
+    ${tc.length ? `<h4 style="margin:12px 0 6px;font-size:.93rem;color:var(--bad)">ข้อด้อย</h4><div class="tally">${rows(tc, "bad")}</div>` : ""}
+    ${tr.length ? `<h4 style="margin:12px 0 6px;font-size:.93rem;color:var(--warn)">ข้อเสนอแนะจากผู้รับจ้าง</h4><div class="tally">${rows(tr, "warn")}</div>` : ""}</div>`;
 }
 
 /* ---------- ผู้ดูแล: เลือกผู้เข้าร่วมและเปิด/ปิดการประเมิน ---------- */
@@ -2685,6 +2701,7 @@ async function save(){
   st.saving = true; renderWizard();
   const payload = {projectId: p.id, scores: st.draft.scores, pros: st.draft.pros, prosOther: st.draft.prosOther,
     cons: st.draft.cons, consOther: st.draft.consOther, problems: st.draft.problems};
+  if (hasFeat("ctr")) { payload.ctr = [...st.draft.ctr]; payload.ctrOther = st.draft.ctrOther.trim(); }
   if (st.me.scorer && hasFeat("cx4")) {
     if (!cxDone()) { toast("กรุณาให้ดาวความยุ่งยากซับซ้อนให้ครบทั้ง 4 ด้าน"); st.step = 0; renderWizard(); return; }
     payload.cxParts = [...st.draft.cxParts]; payload.complexity = cxAvgDraft();
@@ -2776,10 +2793,11 @@ function openSheet(pid){
     ${canSee() ? `<h2 class="sec">ยังไม่ได้ประเมิน (${missing.length})</h2>
     <div class="who">${missing.map(c => `<span>${esc(c.name)}</span>`).join("") || `<span class="y">ครบทุกท่านแล้ว</span>`}</div>`
       : `<h2 class="sec">ยังไม่ได้ประเมิน (${Math.max(0, denom(pid) - (lk ? doneN(pid) : sc.length))})</h2>`}
-    ${all.length ? `<h2 class="sec">ข้อดีและข้อด้อย</h2><div class="card" style="padding:14px 16px">${tallyBlock(all) || `<span class="muted">ยังไม่มีการเลือก</span>`}
-      ${all.filter(e => e.prosOther.some(Boolean) || e.consOther.some(Boolean)).map(e => `<div style="font-size:.9rem;margin-top:10px"><b>${esc(e.evaluator)}</b>
+    ${all.length ? `<h2 class="sec">ข้อดีและข้อด้อย${hasFeat("ctr") ? " · ข้อเสนอแนะผู้รับจ้าง" : ""}</h2><div class="card" style="padding:14px 16px">${tallyBlock(all) || `<span class="muted">ยังไม่มีการเลือก</span>`}
+      ${all.filter(e => e.prosOther.some(Boolean) || e.consOther.some(Boolean) || e.ctrOther).map(e => `<div style="font-size:.9rem;margin-top:10px"><b>${esc(e.evaluator)}</b>
         ${e.prosOther.filter(Boolean).map(x => `<div><span style="color:var(--ok);font-weight:600">ข้อดีอื่น ๆ:</span> ${esc(x)}</div>`).join("")}
-        ${e.consOther.filter(Boolean).map(x => `<div><span style="color:var(--bad);font-weight:600">ข้อด้อยอื่น ๆ:</span> ${esc(x)}</div>`).join("")}</div>`).join("")}</div>
+        ${e.consOther.filter(Boolean).map(x => `<div><span style="color:var(--bad);font-weight:600">ข้อด้อยอื่น ๆ:</span> ${esc(x)}</div>`).join("")}
+        ${e.ctrOther ? `<div><span style="color:var(--warn);font-weight:600">ข้อเสนอแนะผู้รับจ้างอื่น ๆ:</span> ${esc(e.ctrOther)}</div>` : ""}</div>`).join("")}</div>
       <h2 class="sec">ปัญหาที่พบ</h2>
       ${all.map(e => `<div class="prob"><b>${esc(e.evaluator)}</b><ol>${e.problems.filter(Boolean).map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>`).join("")}` : ""}
   </div>`;
@@ -3811,12 +3829,13 @@ async function exportXlsx(){
   const X = XLSX, wb = X.utils.book_new(), C = st.B.criteria, P = projs(), r2 = n => n == null ? "" : Math.round(n * 100) / 100;
   const add = (name, aoa, w) => { const s = X.utils.aoa_to_sheet(aoa); s["!cols"] = w.map(x => ({wch: x})); X.utils.book_append_sheet(wb, s, name); };
   const tl = (l, k) => tally(l, k).map(([a, b]) => `${a} (${b})`).join("\n");
-  add("สรุปรายโครงการ", [["ทริปที่", "รหัสโครงการ", "โครงการ", "สังกัด", "จังหวัด", "ประเภทงาน", "หมายเลขทางหลวง", "กม.เริ่มต้น", "กม.สิ้นสุด", "ผู้รับจ้าง", "ประเมินแล้ว", ...C.map(c => "เฉลี่ย " + c.label), "คะแนนเฉลี่ยรวม", "SD", "CV (%)", "คะแนนต่ำสุด", "คะแนนสูงสุด", "ความยุ่งยากเฉลี่ย (1–5 ดาว)", "ข้อดี (จำนวนผู้เลือก)", "ข้อด้อย (จำนวนผู้เลือก)", "ยังไม่ประเมิน"],
+  add("สรุปรายโครงการ", [["ทริปที่", "รหัสโครงการ", "โครงการ", "สังกัด", "จังหวัด", "ประเภทงาน", "หมายเลขทางหลวง", "กม.เริ่มต้น", "กม.สิ้นสุด", "ผู้รับจ้าง", "ประเมินแล้ว", ...C.map(c => "เฉลี่ย " + c.label), "คะแนนเฉลี่ยรวม", "SD", "CV (%)", "คะแนนต่ำสุด", "คะแนนสูงสุด", "ความยุ่งยากเฉลี่ย (1–5 ดาว)", "ข้อดี (จำนวนผู้เลือก)", "ข้อด้อย (จำนวนผู้เลือก)", "ยังไม่ประเมิน", "ข้อเสนอแนะจากผู้รับจ้าง (จำนวนผู้เลือก)"],
     ...P.map(p => { const sc = scored(p.id), all = vis(p.id) ? evalsFor(p.id) : [], dn = all.map(e => e.evaluator), sx = statsOf(p.id);
       return [p.trip, p.id, p.name, p.dept, p.province, TYPE_TH[p.type] || "", (p.hw || []).join("\n"), (p.kmFrom || []).join("\n"), (p.kmTo || []).join("\n"), p.contractor || "", `${doneN(p.id)}/${denom(p.id)}`,
         ...C.map(c => sc.length ? r2(sc.reduce((a, e) => a + (+e.scores[c.key] || 0), 0) / sc.length) : ""),
-        r2(avgTotal(p.id)), sx && sx.sd != null ? r2(sx.sd) : "", sx && sx.cv != null ? r2(sx.cv) : "", sx ? sx.min : "", sx ? sx.max : "", r2(avgCx(p.id)), tl(all, "pros"), tl(all, "cons"), canSee() ? (ses(p.id).count ? ses(p.id).members : scorers().map(c => c.name)).filter(n => !dn.includes(n)).join(", ") : ""]; })],
-    [7, 11, 55, 8, 12, 12, 14, 14, 14, 40, 11, ...C.map(() => 14), 14, 9, 9, 11, 11, 14, 45, 45, 50]);
+        r2(avgTotal(p.id)), sx && sx.sd != null ? r2(sx.sd) : "", sx && sx.cv != null ? r2(sx.cv) : "", sx ? sx.min : "", sx ? sx.max : "", r2(avgCx(p.id)), tl(all, "pros"), tl(all, "cons"), canSee() ? (ses(p.id).count ? ses(p.id).members : scorers().map(c => c.name)).filter(n => !dn.includes(n)).join(", ") : "",
+        [tl(all, "ctr"), ...all.filter(e => e.ctrOther).map(e => "อื่น ๆ: " + e.ctrOther)].filter(Boolean).join("\n")]; })],
+    [7, 11, 55, 8, 12, 12, 14, 14, 14, 40, 11, ...C.map(() => 14), 14, 9, 9, 11, 11, 14, 45, 45, 50, 50]);
   add("สรุปรายกรรมการ", [["ชื่อกรรมการ", "ตำแหน่ง", "ให้คะแนน", "จำนวนโครงการ", ...P.map(p => p.id), "คะแนนเฉลี่ยที่ให้"],
     ...st.C.map(c => { const m = st.evals.filter(e => e.evaluator === c.name), sc = m.filter(e => e.total != null);
       return [c.name, c.position, c.scorer ? "ใช่" : "ไม่", `${m.length}/${P.length}`,
@@ -3824,11 +3843,11 @@ async function exportXlsx(){
         sc.length ? r2(sc.reduce((a, e) => a + e.total, 0) / sc.length) : ""]; })],
     [28, 26, 9, 13, ...P.map(() => 7), 15]);
   const ord = id => P.findIndex(p => p.id === id);
-  add("รายละเอียดผลประเมิน", [["รหัสโครงการ", "โครงการ", "กรรมการ", "ประเภทงาน", ...C.map(c => c.label), "คะแนนรวม", "ความยุ่งยาก (ดาว)", "ข้อดี", "ข้อดีอื่นๆ", "ข้อด้อย", "ข้อด้อยอื่นๆ", "ปัญหา 1", "ปัญหา 2", "ปัญหา 3"],
+  add("รายละเอียดผลประเมิน", [["รหัสโครงการ", "โครงการ", "กรรมการ", "ประเภทงาน", ...C.map(c => c.label), "คะแนนรวม", "ความยุ่งยาก (ดาว)", "ข้อดี", "ข้อดีอื่นๆ", "ข้อด้อย", "ข้อด้อยอื่นๆ", "ปัญหา 1", "ปัญหา 2", "ปัญหา 3", "ข้อเสนอแนะจากผู้รับจ้าง", "ข้อเสนอแนะอื่นๆ (ผู้รับจ้าง)"],
     ...st.evals.filter(e => !e.hidden).sort((a, b) => ord(a.projectId) - ord(b.projectId) || order(a.evaluator) - order(b.evaluator)).map(e => { const p = proj(e.projectId) || {name: ""};
       return [e.projectId, p.name, e.evaluator, TYPE_TH[e.type] || "", ...C.map(c => e.scores ? (+e.scores[c.key] || 0) : ""), e.total ?? "", e.complexity || "",
-        e.pros.join("\n"), e.prosOther.filter(Boolean).join("\n"), e.cons.join("\n"), e.consOther.filter(Boolean).join("\n"), ...[0, 1, 2].map(i => e.problems[i] || "")]; })],
-    [11, 50, 26, 12, ...C.map(() => 12), 10, 12, 40, 30, 40, 30, 40, 40, 40]);
+        e.pros.join("\n"), e.prosOther.filter(Boolean).join("\n"), e.cons.join("\n"), e.consOther.filter(Boolean).join("\n"), ...[0, 1, 2].map(i => e.problems[i] || ""), (e.ctr || []).join("\n"), e.ctrOther || ""]; })],
+    [11, 50, 26, 12, ...C.map(() => 12), 10, 12, 40, 30, 40, 30, 40, 40, 40, 45, 40]);
   try { X.writeFile(wb, `ผลการประเมินโครงการ_2570.xlsx`); toast("ดาวน์โหลดแล้ว"); }
   catch(e) { toast("ดาวน์โหลดจากหน้านี้ไม่ได้ ให้ดาวน์โหลดจาก Google Sheet แทน"); }
 }
