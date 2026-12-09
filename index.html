@@ -682,6 +682,7 @@ img.avatar{object-fit:cover;background:var(--surface-2)}
 .bar{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
 .bar .nm{font-size:.95rem;font-weight:600;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .bar .eng{font-size:.9rem;color:var(--muted);margin-top:1px}
+.bar .eng.mys{color:var(--ink)}.bar .eng.mys b{color:var(--sign,#0E5BA6);font-size:1rem}
 .bar .trow{display:flex;align-items:center;gap:8px;margin-top:4px}
 .bar .track{position:relative;flex:1;height:22px;background:var(--surface-2);border-radius:6px}
 .bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--contract)}
@@ -1386,7 +1387,7 @@ h2.sec.ctitle{font-size:1.1rem;margin:16px 2px 10px}
 <script>
 /* ===================== สถานะ ===================== */
 const POLL_MS = 15000;
-const APP_VER = 34;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
+const APP_VER = 35;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = n => (n == null || isNaN(n)) ? "–" : (Math.round(n * 100) / 100).toLocaleString("th-TH", {maximumFractionDigits: 2});
@@ -3943,8 +3944,12 @@ function renderDash(v){
 }
 
 /* ---------- กราฟ ---------- */
+// คะแนนรวมที่ผู้ใช้คนนี้ให้โครงการ (null ถ้ายังไม่ได้ให้คะแนน)
+const myScore = pid => { const e = myEval(pid); return e && e.scorer !== false && e.total != null ? e.total : null; };
+// ตัวกรองหน้ากราฟ: "all" ทุกทริป · "mine" เฉพาะโครงการที่ท่านประเมิน · เลขทริป
+const inChart = p => st.chartTrip === "all" || (st.chartTrip === "mine" ? myScore(p.id) != null : p.trip === +st.chartTrip);
 function chartRows(){
-  const rows = projs().filter(p => (st.chartTrip === "all" || p.trip === +st.chartTrip) && avgTotal(p.id) != null)
+  const rows = projs().filter(p => inChart(p) && avgTotal(p.id) != null)
     .map(p => ({p, a: avgTotal(p.id), n: scored(p.id).length}));
   if (st.chartSort === "desc") rows.sort((x, y) => y.a - x.a);
   else if (st.chartSort === "asc") rows.sort((x, y) => x.a - y.a);
@@ -3952,24 +3957,28 @@ function chartRows(){
   return rows;
 }
 function renderChart(v){
+  if (st.chartTrip === "mine" && !(st.me && st.me.scorer)) st.chartTrip = "all";   // ตัวเลือกนี้มีเฉพาะผู้ให้คะแนน
   const rows = chartRows();
   const avg = rows.length ? rows.reduce((t, r) => t + r.a, 0) / rows.length : null;
   const hi = rows.length ? rows.reduce((m, r) => r.a > m.a ? r : m) : null, lo = rows.length > 1 ? rows.reduce((m, r) => r.a < m.a ? r : m) : null;
   const chk = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
   const sc = (k, lbl, aria) => `<button class="chip" data-cs="${k}" aria-pressed="${st.chartSort === k}"${aria ? ` aria-label="${aria}"` : ""}>${st.chartSort === k ? chk : ""}${lbl}</button>`;
-  v.innerHTML = `<section class="chero"><div class="l"><div class="lb">เฉลี่ย${st.chartTrip === "all" ? "ทุกทริป" : "ทั้งทริป"} · ${rows.length} โครงการ</div><div class="big num">${fmt(avg)}</div>
+  v.innerHTML = `<section class="chero"><div class="l"><div class="lb">เฉลี่ย${st.chartTrip === "all" ? "ทุกทริป" : st.chartTrip === "mine" ? "โครงการที่ท่านประเมิน" : "ทั้งทริป"} · ${rows.length} โครงการ</div><div class="big num">${fmt(avg)}</div>
       <div class="sub">${hi ? `สูงสุด ${esc(hi.p.id)} · ${fmt(hi.a)}` : "ยังไม่มีโครงการที่ได้รับคะแนน"}${lo ? ` &nbsp; ต่ำสุด ${esc(lo.p.id)} · ${fmt(lo.a)}` : ""}</div></div>
       <svg class="ic" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg></section>
     <h2 class="sec ctitle">คะแนนเฉลี่ยรวมรายโครงการ</h2>
     <div class="chips" role="group" aria-label="ตัวกรองและการเรียง">
       <label class="chip dd"><select data-ct aria-label="เลือกทริป"><option value="all"${st.chartTrip === "all" ? " selected" : ""}>ทุกทริป</option>
+        ${st.me && st.me.scorer ? `<option value="mine"${st.chartTrip === "mine" ? " selected" : ""}>เฉพาะโครงการที่ท่านประเมิน</option>` : ""}
         ${st.B.trips.map(t => `<option value="${t.no}"${String(st.chartTrip) === String(t.no) ? " selected" : ""}>ทริป ${t.no} · ${esc(t.name)}</option>`).join("")}</select></label>
       ${sc("desc", "มาก → น้อย", "คะแนนมากไปน้อย")}${sc("asc", "น้อย → มาก", "คะแนนน้อยไปมาก")}${sc("trip", "ตามทริป")}
       <button class="chip pdf" id="chartPdf"${rows.length ? "" : " disabled"}>${ICON.dl} PDF</button></div>
     ${rows.length ? `<div class="bars">${rows.map(({p, a, n}, i) => `${st.chartSort === "trip" && (i === 0 || rows[i - 1].p.trip !== p.trip) ? `<div class="bgrp">ทริปที่ ${p.trip} · ${esc((trip(p.trip) || {}).name || "")}</div>` : ""}<div class="bar">${shield(p, true)}
       <div style="min-width:0"><div class="nm">${esc(p.name)}</div>
+      ${engLine(p) ? `<div class="eng">${engLine(p)}</div>` : ""}
       <div class="eng">${hasFeat("complexity") && avgCx(p.id) != null ? cxLine(avgCx(p.id), 14) + " · " : ""}ประเมิน ${n} ท่าน</div>
       ${(() => { const sx = statsOf(p.id); return sx ? `<div class="eng sdl">${mmTxt(sx)} · ${sdTxt(sx)}</div>` : ""; })()}
+      ${myScore(p.id) != null ? `<div class="eng mys">คะแนนของท่าน <b>${fmt(myScore(p.id))}</b></div>` : ""}
       <div class="track" aria-hidden="true"><div class="fill ${band(a)}" style="width:${Math.max(0, Math.min(100, a))}%"></div></div></div>
       <span class="v">${fmt(a)}</span></div>`).join("")}</div>
       <div class="bands cleg"><span><i class="b-dgreen"></i>90–100</span><span><i class="b-lgreen"></i>80–89.99</span><span><i class="b-yellow"></i>70–79.99</span>
@@ -3987,10 +3996,10 @@ function renderChart(v){
 }
 /* ---------- PDF สรุปคะแนนเฉลี่ยรวมรายโครงการ (ตามทริปและการเรียงที่เลือกอยู่บนจอ) ---------- */
 function chartPdfHtml(){
-  const rows = chartRows(), all = projs().filter(p => st.chartTrip === "all" || p.trip === +st.chartTrip);
-  const t = st.chartTrip === "all" ? null : trip(+st.chartTrip), now = new Date();
+  const rows = chartRows(), all = projs().filter(inChart);
+  const t = st.chartTrip === "all" || st.chartTrip === "mine" ? null : trip(+st.chartTrip), now = new Date();
   const stamp = `${now.toLocaleDateString("th-TH", {day: "numeric", month: "short", year: "numeric"})} ${now.toLocaleTimeString("th-TH", {hour: "2-digit", minute: "2-digit"})} น.`;
-  const scope = t ? `ทริป ${t.no} · ${esc(t.name)}` : "ทุกทริป";
+  const scope = t ? `ทริป ${t.no} · ${esc(t.name)}` : st.chartTrip === "mine" ? "เฉพาะโครงการที่ท่านประเมิน" : "ทุกทริป";
   const sortTh = {desc: "คะแนนมากไปน้อย", asc: "คะแนนน้อยไปมาก", trip: "ตามทริปและลำดับโครงการ"}[st.chartSort] || "";
   const byScore = rows.slice().sort((x, y) => y.a - x.a), rankOf = new Map();
   byScore.forEach((r, i) => rankOf.set(r.p.id, i && Math.round(r.a * 100) === Math.round(byScore[i - 1].a * 100) ? rankOf.get(byScore[i - 1].p.id) : i + 1));
@@ -4059,7 +4068,7 @@ async function exportChartPdf(){
   box.innerHTML = chartPdfHtml(); document.body.appendChild(box);
   try {
     paginateList(box); numberPages(box);
-    const tag = st.chartTrip === "all" ? "ทุกทริป" : "ทริป" + st.chartTrip;
+    const tag = st.chartTrip === "all" ? "ทุกทริป" : st.chartTrip === "mine" ? "โครงการที่ประเมิน" : "ทริป" + st.chartTrip;
     await saveFile(await papersPdf([...box.querySelectorAll(".paper")]), `สรุปคะแนนรายโครงการ_${tag}_${new Date().toISOString().slice(0, 10)}.pdf`);
   } finally { box.remove(); }
 }
