@@ -531,6 +531,63 @@ img.avatar{object-fit:cover;background:var(--surface-2)}
 .paper .cgrp{font-weight:700;color:#0F2B52;background:#F1F5FA;border-radius:6px;padding:5px 10px;margin:10px 0 2px;font-size:13px}
 .paper .pf{grid-column:1/-1;font-size:12px;color:#566475;display:flex;justify-content:space-between;gap:10px;border-top:1px solid #E3EAF4;padding-top:8px}
 .paper .warnline{grid-column:1/-1;background:#FBF0D9;color:#7A4A00;border-radius:8px;padding:6px 10px;font-size:13px}
+/* สรุปผลทริป (A4 หน้าเดียว) */
+.paper.trp{font-size:13px;line-height:1.45}
+.paper.trp .ph{padding:16px 30px 15px}
+.paper.trp .ph small{display:block;font-size:12.5px}
+.paper.trp .pb{padding:12px 30px 14px;gap:10px 26px;align-content:start}
+.paper.trp .full{grid-column:1/-1}
+.paper.trp h4{font-size:14.5px;margin-bottom:6px;padding-bottom:3px}
+.paper.trp .pf{font-size:11px;margin-top:4px}
+.trkpi{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.trkpi div{background:#F3F6FA;border-radius:10px;padding:6px 12px;min-width:0}
+.trkpi small{display:block;color:#566475;font-size:11.5px}
+.trkpi b{display:block;font-family:"Bai Jamjuree";font-size:24px;line-height:1.1;color:#0F2B52}
+.trkpi span{display:block;font-size:11px;color:#566475;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trlg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:11px;color:#566475;margin-top:2px}
+.trlg span{display:inline-flex;align-items:center;gap:5px}
+.trlg i{display:inline-block}
+.trlg .dot{width:8px;height:8px;border-radius:50%;background:#7CCB6B;border:1px solid #14202C88}
+.trlg .me{width:11px;height:11px;border-radius:50%;border:2.2px solid #0F2B52;background:radial-gradient(#0F2B52 35%,#fff 40%)}
+.trlg .box{width:16px;height:9px;border:1.4px solid #0E5BA6;border-radius:2px}
+.trlg .dia{width:9px;height:9px;background:#F4B400;border:1px solid #0F2B52;transform:rotate(45deg)}
+.trlg .ring{width:12px;height:12px;border-radius:50%;border:1.6px solid #D63A2F}
+.trlg .st{color:#F4B400;font-size:12px}
+.trkf{margin:0;padding-left:20px;font-size:12.5px}
+.trkf li{margin:2px 0}.trkf b{color:#0F2B52}
+.trrec,.trtal{list-style:none;margin:0;padding:0;font-size:12.5px}
+.trrec li,.trtal li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:2px 0;border-bottom:1px dashed #E3EAF4}
+.trrec .pj{display:flex;gap:4px;align-items:center;white-space:nowrap}
+.trrec .pj b{background:#E8EFF8;color:#0F2B52;border-radius:5px;padding:0 6px;font-size:11.5px}
+.trrec .pj em{font-style:normal;color:#566475;font-size:11.5px;margin-left:4px;min-width:5.2em;text-align:right}
+.trtal li span:last-child{white-space:nowrap;color:#566475}
+.paper.trp h4 .trnote{font-family:Anuphan,Tahoma,sans-serif;font-weight:400;font-size:10.5px;color:#7A8796;margin-left:6px}
+.trnone{font-size:12.5px;color:#566475}
+.trct{width:100%;border-collapse:collapse;font-size:11.5px;line-height:1.3;font-variant-numeric:tabular-nums}
+.trct th{background:#0F2B52;color:#fff;font-weight:600;padding:3px 6px;text-align:right;font-size:11px}
+.trct th:first-child{text-align:left}
+.trct td{padding:1px 6px;text-align:right;border-bottom:1px solid #EDF1F6}
+.trct td.nm{text-align:left;font-weight:600;width:38%}
+.trct td.av{font-weight:700}.trct td.na{color:#A9B4C2}
+.trct tbody tr:nth-child(even) td{background:#F8FAFC}
+.trct td.far,.trct tbody tr:nth-child(even) td.far{background:#FBE3E1;color:#B3261E;font-weight:700}
+.trhist{display:flex;align-items:flex-end;gap:5px;height:150px;padding-top:16px;border-bottom:1.5px solid #C9D3DF}
+.trhist .hb{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}
+.trhist .hb i{display:block;width:100%;border-radius:4px 4px 0 0}
+.trhist .hc{font-size:11px;font-weight:600}
+.trhist .hl{position:absolute;bottom:-17px;left:-4px;font-size:10px;color:#566475}
+.trmine{margin-top:22px;font-size:12px;background:#F3F6FA;border-radius:8px;padding:6px 10px}
+.dlwrap{position:relative}
+.dlmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:260px;max-width:calc(100vw - 32px);background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 28px #0F2B5233;padding:6px}
+.dlmenu .dlhead{font-size:.95rem;font-weight:700;padding:6px 10px 6px}
+.dlmenu select{width:100%;min-height:44px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:0 0 4px;background:var(--surface);color:inherit}
+#dlacts:not(:empty){border-top:1px solid var(--line);margin-top:6px;padding-top:4px}
+.dlmenu button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;min-height:52px;text-align:left;border:0;background:transparent;color:inherit;border-radius:10px;padding:8px 10px;font:inherit;cursor:pointer}
+.dlmenu button b{font-size:.98rem}
+.dlmenu button small{font-size:.8rem;color:var(--muted)}
+.dlmenu button:hover,.dlmenu button:focus-visible{background:var(--sec-c,#E8EFF8);outline:none}
+.dlmenu button[aria-disabled="true"]{opacity:.55;cursor:default}
+.dlmenu button[aria-disabled="true"]:hover{background:transparent}
 /* โหมดนำเสนอ */
 .pres{position:fixed;inset:0;z-index:58;background:#14202C;color:#fff;overflow:auto;padding:calc(14px + env(safe-area-inset-top)) clamp(12px,2.4vw,32px) calc(18px + env(safe-area-inset-bottom))}
 .pres .top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
@@ -1329,7 +1386,7 @@ h2.sec.ctitle{font-size:1.1rem;margin:16px 2px 10px}
 <script>
 /* ===================== สถานะ ===================== */
 const POLL_MS = 15000;
-const APP_VER = 33;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
+const APP_VER = 34;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = n => (n == null || isNaN(n)) ? "–" : (Math.round(n * 100) / 100).toLocaleString("th-TH", {maximumFractionDigits: 2});
@@ -2485,6 +2542,204 @@ async function exportReport(p, kind){
   } finally { box.remove(); }
 }
 
+/* ---------- สรุปผลทริป (A4 หน้าเดียว) ----------
+   เปิดได้ทุกคนเมื่อปิดการประเมินครบทุกโครงการในทริป
+   ฉบับที่ได้ขึ้นกับสิทธิ์ "เห็นชื่อกรรมการท่านอื่น" ของผู้เปิด (ชีตกรรมการ คอลัมน์ E)
+   ผู้ที่ไม่เห็นชื่อได้รับชื่อท่านอื่นจากเซิร์ฟเวอร์เป็น xxxx xxxx อยู่แล้ว ฉบับนี้จึงไม่มีชื่อให้แสดง */
+const REC_MIN = 2;   // ข้อด้อยนับว่า "พบในโครงการ" เมื่อกรรมการในโครงการนั้นเลือกตั้งแต่ 2 ท่านขึ้นไป
+const tripReady = no => { const P = tripProjs(no); return !!P.length && P.every(p => ses(p.id).status === "closed") && P.some(p => scored(p.id).length); };
+const trBand = a => BANDS.find(b => a >= b[0]);
+const shortName = n => String(n || "").replace(/^(ว่าที่\s*ร\.ต\.\s*|ว่าที่ร้อยตรี\s*|นางสาว|นาย|นาง)/, "").trim().split(/\s+/)[0] || n;
+function quant(sorted, k){ const x = (sorted.length - 1) * k, f = Math.floor(x), c = Math.min(f + 1, sorted.length - 1); return sorted[f] + (sorted[c] - sorted[f]) * (x - f); }
+function tripData(no){
+  const named = canSee(), P = tripProjs(no).filter(p => scored(p.id).length);
+  const rows = P.map(p => {
+    const sc = scored(p.id), tt = sc.map(e => e.total).sort((a, b) => a - b), mx = p.type ? maxOf(p.type) : {};
+    return {p, sc, ev: vis(p.id) ? evalsFor(p.id) : [], s: statsOf(p.id), med: quant(tt, .5), q1: quant(tt, .25), q3: quant(tt, .75), out: outliersOf(p.id).list, cx: avgCx(p.id), mx};
+  });
+  const all = rows.flatMap(r => r.sc);
+  const mean = rows.reduce((a, r) => a + r.s.mean, 0) / rows.length;
+  const byMean = rows.slice().sort((a, b) => b.s.mean - a.s.mean);
+  const wide = rows.filter(r => r.s.cv != null).sort((a, b) => b.s.cv - a.s.cv)[0] || null;
+  // ด้านที่ได้สัดส่วนต่ำสุด: ร้อยละของคะแนนเต็มด้านนั้น เฉลี่ยรายโครงการ แล้วเฉลี่ยทั้งทริป
+  const crit = st.B.criteria.map(c => {
+    const per = rows.map(r => { const m = r.mx[c.key]; if (!m) return null; const v = r.sc.map(e => +e.scores[c.key]).filter(x => !isNaN(x)); return v.length ? v.reduce((a, b) => a + b, 0) / v.length / m * 100 : null; });
+    const ok = per.filter(x => x != null);
+    return {c, pct: ok.length ? ok.reduce((a, b) => a + b, 0) / ok.length : null, per};
+  }).filter(x => x.pct != null);
+  const weak = crit.slice().sort((a, b) => a.pct - b.pct)[0] || null;
+  const weakProj = weak ? rows.map((r, i) => ({r, v: weak.per[i]})).filter(x => x.v != null).sort((a, b) => a.v - b.v)[0] : null;
+  // ข้อด้อยที่พบซ้ำหลายโครงการ: นับจากผลของทุกคนที่บันทึก (รวมผู้บันทึกข้อดีข้อด้อยที่ไม่ให้คะแนน) เหมือนใบสรุปรายโครงการ
+  const allEv = rows.flatMap(r => r.ev), keys = [...new Set(allEv.flatMap(e => e.cons || []))];
+  const rec = keys.map(k => {
+    const ps = rows.filter(r => r.ev.filter(e => (e.cons || []).includes(k)).length >= REC_MIN).map(r => r.p.id);
+    return {k, ps, n: allEv.filter(e => (e.cons || []).includes(k)).length};
+  }).filter(x => x.ps.length >= 2).sort((a, b) => b.ps.length - a.ps.length || b.n - a.n).slice(0, 3);
+  // ข้อเสนอแนะจากผู้รับจ้าง: นับจำนวนโครงการที่มีกรรมการบันทึกไว้
+  const ctrK = [...new Set(allEv.flatMap(e => e.ctr || []))];
+  const ctr = ctrK.map(k => ({k, n: rows.filter(r => r.ev.some(e => (e.ctr || []).includes(k))).length})).sort((a, b) => b.n - a.n).slice(0, 3);
+  const people = named ? [...new Set(all.map(e => e.evaluator))].sort((a, b) => { const x = order(a), y = order(b); return (x < 0 ? 999 : x) - (y < 0 ? 999 : y); }) : [];
+  const nPeople = named ? people.length : Math.max(...rows.map(r => r.sc.length));
+  return {no, t: trip(no), named, rows, all, mean, hi: byMean[0], lo: byMean[byMean.length - 1], wide, weak, weakProj, rec, ctr, people, nPeople, nProj: tripProjs(no).length};
+}
+// กราฟการกระจายตัว: 1 จุด = กรรมการ 1 ท่าน · กล่อง Q1–Q3 · เส้นมัธยฐาน · เพชร = ค่าเฉลี่ย · วงแดง = ห่างมัธยฐานเกิน 10
+function tripDistSvg(d){
+  const W = 734, L = 64, R = 150, top = 24, rh = 50, n = d.rows.length, H = top + rh * n + 22;
+  const lo = Math.min(50, Math.floor(Math.min(...d.all.map(e => e.total)) / 10) * 10), x1 = 100;
+  const X = v => L + (v - lo) / (x1 - lo) * (W - L - R), me = st.me ? st.me.name : null, o = [];
+  o.push(`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Anuphan,Tahoma,sans-serif" role="img" aria-label="การกระจายตัวของคะแนนรายโครงการ">`);
+  [[lo, 60, "#D63A2F"], [60, 70, "#F0861F"], [70, 80, "#F2C200"], [80, 90, "#7CCB6B"], [90, 100, "#17733D"]].filter(([a, b]) => b > lo).forEach(([a, b, c]) => {
+    a = Math.max(a, lo);
+    o.push(`<rect x="${X(a).toFixed(1)}" y="${top - 6}" width="${(X(b) - X(a)).toFixed(1)}" height="${rh * n + 6}" fill="${c}" opacity=".09"/><rect x="${X(a).toFixed(1)}" y="${top - 10}" width="${(X(b) - X(a)).toFixed(1)}" height="4" fill="${c}"/>`);
+  });
+  for (let v = lo; v <= 100; v += 10) o.push(`<line x1="${X(v).toFixed(1)}" x2="${X(v).toFixed(1)}" y1="${top - 6}" y2="${top + rh * n}" stroke="#C9D3DF" stroke-dasharray="2 3"/><text x="${X(v).toFixed(1)}" y="${top + rh * n + 16}" font-size="11" fill="#566475" text-anchor="middle">${v}</text>`);
+  o.push(`<line x1="${X(d.mean).toFixed(1)}" x2="${X(d.mean).toFixed(1)}" y1="${top - 6}" y2="${top + rh * n}" stroke="#0F2B52" stroke-width="1.2" stroke-dasharray="5 3"/><text x="${(X(d.mean) + 4).toFixed(1)}" y="${top - 14}" font-size="10.5" fill="#0F2B52">เฉลี่ยทริป ${d.mean.toFixed(2)}</text>`);
+  d.rows.forEach((r, i) => {
+    const cy = top + rh * i + rh / 2, s = r.s, far = new Set(r.out.map(x => x.e)), labs = [];
+    if (i) o.push(`<line x1="0" x2="${W}" y1="${top + rh * i}" y2="${top + rh * i}" stroke="#E3EAF4"/>`);
+    o.push(`<text x="0" y="${(cy - 4).toFixed(1)}" font-size="15" font-weight="700" fill="#0F2B52" font-family="Bai Jamjuree,Tahoma">${esc(r.p.id)}</text>`);
+    if (r.cx != null) { const f = Math.round(r.cx); o.push(`<text x="0" y="${(cy + 12).toFixed(1)}" font-size="11" letter-spacing="-.5"><tspan fill="#F4B400">${"★".repeat(f)}</tspan><tspan fill="#C9D3DF">${"★".repeat(5 - f)}</tspan></text><text x="0" y="${(cy + 24).toFixed(1)}" font-size="9.5" fill="#566475">ยุ่งยาก ${f1(r.cx)}/5</text>`); }
+    else o.push(`<text x="0" y="${(cy + 12).toFixed(1)}" font-size="10" fill="#566475">${r.sc.length} ท่าน</text>`);
+    o.push(`<line x1="${X(s.min).toFixed(1)}" x2="${X(s.max).toFixed(1)}" y1="${cy}" y2="${cy}" stroke="#0E5BA6"/><rect x="${X(r.q1).toFixed(1)}" y="${cy - 13}" width="${Math.max(2, X(r.q3) - X(r.q1)).toFixed(1)}" height="26" rx="4" fill="#fff" fill-opacity=".9" stroke="#0E5BA6" stroke-width="1.4"/><line x1="${X(r.med).toFixed(1)}" x2="${X(r.med).toFixed(1)}" y1="${cy - 13}" y2="${cy + 13}" stroke="#0F2B52" stroke-width="2.4"/>`);
+    r.sc.forEach((e, k) => {
+      const x = X(e.total), y = cy + ((k * 37) % 19) - 9, mine = !d.named && me && e.evaluator === me;
+      o.push(mine ? `<circle cx="${x.toFixed(1)}" cy="${y}" r="6.5" fill="#fff" stroke="#0F2B52" stroke-width="2.2"/><circle cx="${x.toFixed(1)}" cy="${y}" r="3" fill="#0F2B52"/><text x="${x.toFixed(1)}" y="${cy - 17}" font-size="10" font-weight="700" fill="#0F2B52" text-anchor="middle">ท่าน</text>`
+        : `<circle cx="${x.toFixed(1)}" cy="${y}" r="3.6" fill="${trBand(e.total)[1]}" stroke="#14202C" stroke-opacity=".55" stroke-width=".8"/>`);
+      if (far.has(e)) { o.push(`<circle cx="${x.toFixed(1)}" cy="${y}" r="7.5" fill="none" stroke="#D63A2F" stroke-width="1.6"/>`); if (d.named) labs.push([x, `${esc(shortName(e.evaluator))} ${fmt(e.total)}`]); }
+    });
+    labs.sort((a, b) => a[0] - b[0]); const grp = [];
+    labs.forEach(l => { const g = grp[grp.length - 1]; if (g && l[0] - g[g.length - 1][0] < 70) g.push(l); else grp.push([l]); });
+    grp.forEach(g => { const gx = Math.min(Math.max(g.reduce((a, l) => a + l[0], 0) / g.length, L + 30), W - R - 30); o.push(`<text x="${gx.toFixed(1)}" y="${cy + 24}" font-size="10" font-weight="700" fill="#B3261E" text-anchor="middle">${g.map(l => l[1]).join(" · ")}</text>`); });
+    const mx = X(s.mean), tx = W - R + 12, bw = R - 16;
+    o.push(`<path d="M${mx.toFixed(1)} ${cy - 7}L${(mx + 6).toFixed(1)} ${cy}L${mx.toFixed(1)} ${cy + 7}L${(mx - 6).toFixed(1)} ${cy}Z" fill="#F4B400" stroke="#0F2B52" stroke-width="1.2"/>`);
+    o.push(`<text x="${tx}" y="${cy - 6}" font-size="16" font-weight="700" fill="#14202C" font-family="Bai Jamjuree,Tahoma">${s.mean.toFixed(2)}</text><text x="${tx + bw}" y="${cy - 6}" font-size="9.5" fill="#566475" text-anchor="end">/100</text>`);
+    o.push(`<rect x="${tx}" y="${cy - 1}" width="${bw}" height="8" rx="4" fill="#E8EDF3"/><rect x="${tx}" y="${cy - 1}" width="${(bw * Math.max(0, Math.min(100, s.mean)) / 100).toFixed(1)}" height="8" rx="4" fill="${trBand(s.mean)[1]}"/>`);
+    o.push(`<text x="${tx}" y="${cy + 19}" font-size="10" fill="#566475">${s.sd == null ? "ผู้ประเมิน 1 ท่าน" : `SD ${s.sd.toFixed(2)} · CV ${s.cv.toFixed(1)}%`}</text>`);
+  });
+  return o.join("") + "</svg>";
+}
+function tripFindings(d){
+  const f2 = v => v.toFixed(2), it = [];
+  if (d.rows.length > 1) {
+    const hard = d.rows.filter(r => r.cx != null).sort((a, b) => b.cx - a.cx)[0];
+    it.push(`<b>${esc(d.hi.p.id)} ได้คะแนนสูงสุดของทริป (${f2(d.hi.s.mean)})</b> ส่วน <b>${esc(d.lo.p.id)} ต่ำสุด (${f2(d.lo.s.mean)})</b> ห่างกัน ${f2(d.hi.s.mean - d.lo.s.mean)} คะแนน${hard && hard === d.lo ? ` · ${esc(d.lo.p.id)} เป็นงานที่ยุ่งยากที่สุดของทริป (${f1(hard.cx)}/5)` : ""}`);
+  }
+  if (d.wide) it.push(`<b>${esc(d.wide.p.id)} กรรมการเห็นต่างกันมากที่สุด</b> (CV ${d.wide.s.cv.toFixed(1)}%, คะแนน ${fmt(d.wide.s.min)}–${fmt(d.wide.s.max)}) ควรหารือเกณฑ์ร่วมกันก่อนทริปถัดไป`);
+  const out = d.rows.flatMap(r => r.out.map(x => ({p: r.p, e: x.e, dd: x.d})));
+  if (!out.length) it.push(`<b>ไม่มีคะแนนที่ห่างจากมัธยฐานเกิน ${OUTLIER} คะแนน</b>`);
+  else if (d.named) it.push(`<b>มี ${out.length} คะแนนที่ห่างจากมัธยฐานเกิน ${OUTLIER} คะแนน:</b> ${out.map(x => `${esc(x.e.evaluator)} (${esc(x.p.id)} ${x.dd > 0 ? "+" : ""}${x.dd.toFixed(1)})`).join(", ")}`);
+  else { const per = {}; out.forEach(x => per[x.p.id] = (per[x.p.id] || 0) + 1); it.push(`<b>มี ${out.length} คะแนนที่ห่างจากมัธยฐานเกิน ${OUTLIER} คะแนน</b> (${Object.keys(per).map(k => `${esc(k)}: ${per[k]} คะแนน`).join(", ")}) ไม่ระบุผู้ประเมิน`); }
+  if (d.weak) it.push(`<b>ด้าน${esc(shortLabel(d.weak.c))}ได้สัดส่วนต่ำสุดทั้งทริป</b> (เฉลี่ย ${d.weak.pct.toFixed(1)}% ของคะแนนเต็ม)${d.weakProj ? ` โดยเฉพาะ ${esc(d.weakProj.r.p.id)}` : ""}`);
+  if (d.named && d.ctr.length) it.push(`<b>ข้อเสนอแนะจากผู้รับจ้าง:</b> ${esc(d.ctr[0].k)} (${d.ctr[0].n} จาก ${d.rows.length} โครงการ)`);
+  return `<ol class="trkf">${it.map(x => `<li>${x}</li>`).join("")}</ol>`;
+}
+function tripReportHtml(no){
+  const d = tripData(no), t = d.t, now = new Date(), f2 = v => v.toFixed(2);
+  const stamp = `${now.toLocaleDateString("th-TH", {day: "numeric", month: "short", year: "numeric"})} ${now.toLocaleTimeString("th-TH", {hour: "2-digit", minute: "2-digit"})} น.`;
+  const sub = d.named ? "ฉบับผู้ดูแลและผู้มีสิทธิ์เห็นชื่อกรรมการ" : "ฉบับกรรมการ (ไม่แสดงชื่อผู้ให้คะแนน)";
+  const kpi = `<div class="trkpi"><div><small>คะแนนเฉลี่ยทั้งทริป</small><b>${f2(d.mean)}</b><span>เฉลี่ยจาก ${d.rows.length} โครงการ</span></div>
+    <div><small>สูงสุด</small><b>${f2(d.hi.s.mean)}</b><span>${esc(d.hi.p.id)} ${esc(d.hi.p.name)}</span></div>
+    <div><small>ต่ำสุด</small><b>${f2(d.lo.s.mean)}</b><span>${esc(d.lo.p.id)} ${esc(d.lo.p.name)}</span></div>
+    <div><small>เห็นต่างมากสุด</small><b>${d.wide ? d.wide.s.cv.toFixed(1) + "%" : "–"}</b><span>${d.wide ? "CV ของ " + esc(d.wide.p.id) : "ผู้ประเมินไม่พอคำนวณ"}</span></div></div>`;
+  const lg = `<div class="trlg">${d.named ? `<span><i class="dot"></i>คะแนนของกรรมการ 1 ท่าน</span>` : `<span><i class="dot"></i>คะแนนของกรรมการ 1 ท่าน (ไม่ระบุชื่อ)</span>${st.me && st.me.scorer ? `<span><i class="me"></i>คะแนนของท่าน</span>` : ""}`}
+    <span><b class="st">★</b>ความยุ่งยากเฉลี่ย (ไม่รวมในคะแนน)</span><span><i class="box"></i>กลางครึ่งหนึ่ง (Q1–Q3) และ ┃ มัธยฐาน</span><span><i class="dia"></i>ค่าเฉลี่ย</span><span><i class="ring"></i>ห่างมัธยฐานเกิน ${OUTLIER}</span></div>`;
+  const rec = `<div class="full"><h4>ปัญหาที่พบซ้ำหลายโครงการ <small class="trnote">นับเมื่อกรรมการในโครงการเลือกข้อด้อยเดียวกันตั้งแต่ ${REC_MIN} ท่าน (รวมผู้บันทึกที่ไม่ให้คะแนน)</small></h4>${d.rec.length ? `<ul class="trrec">${d.rec.map(x => `<li><span>${esc(x.k)}</span><span class="pj">${x.ps.map(p => `<b>${esc(p)}</b>`).join("")}<em>${x.ps.length}/${d.rows.length} โครงการ</em></span></li>`).join("")}</ul>`
+    : `<div class="trnone">ไม่พบข้อด้อยที่ซ้ำกันตั้งแต่ 2 โครงการขึ้นไป</div>`}</div>`;
+  let low;
+  if (d.named) {
+    const cells = d.people.map(n => {
+      const v = d.rows.map(r => { const e = r.sc.find(x => x.evaluator === n); return e ? {v: e.total, dd: e.total - r.med} : null; });
+      const ok = v.filter(Boolean), avg = ok.length ? ok.reduce((a, x) => a + x.v, 0) / ok.length : null, dev = ok.length ? ok.reduce((a, x) => a + Math.abs(x.dd), 0) / ok.length : null;
+      return `<tr><td class="nm">${esc(n)}</td>${v.map(x => x ? `<td${Math.abs(x.dd) > OUTLIER ? ' class="far"' : ""}>${f2(x.v)}</td>` : `<td class="na">–</td>`).join("")}<td class="av">${avg == null ? "–" : f2(avg)}</td><td>${dev == null ? "–" : dev.toFixed(1)}</td></tr>`;
+    }).join("");
+    low = `<div class="full"><h4>คะแนนรายกรรมการ (เต็ม 100) · ช่องสีแดง = ห่างมัธยฐานเกิน ${OUTLIER}</h4><table class="trct"><thead><tr><th>กรรมการ</th>${d.rows.map(r => `<th>${esc(r.p.id)}</th>`).join("")}<th>เฉลี่ย</th><th>ห่างมัธยฐาน</th></tr></thead><tbody>${cells}</tbody></table></div>`;
+  } else {
+    const v = d.all.map(e => e.total), b0 = Math.min(50, Math.floor(Math.min(...v) / 5) * 5), bins = [];
+    for (let b = b0; b < 100; b += 5) bins.push([b, v.filter(x => x >= b && (x < b + 5 || (b === 95 && x <= 100))).length]);
+    const mx = Math.max(1, ...bins.map(x => x[1]));
+    const mine = st.me && st.me.scorer ? d.rows.map(r => { const e = r.sc.find(x => x.evaluator === st.me.name); return `${esc(r.p.id)}: <b>${e ? fmt(e.total) : "–"}</b>`; }).join(" · ") : "";
+    low = `<div><h4>การกระจายคะแนนทั้งทริป (${v.length} คะแนน)</h4><div class="trhist">${bins.map(([b, n]) => `<div class="hb"><span class="hc">${n || ""}</span><i style="height:${(n / mx * 100).toFixed(0)}%;background:${trBand(b + .1)[1]}"></i><span class="hl">${b}</span></div>`).join("")}</div>
+      ${mine ? `<div class="trmine">คะแนนที่ท่านให้ — ${mine}</div>` : ""}</div>
+      <div><h4>ข้อเสนอแนะจากผู้รับจ้าง</h4>${d.ctr.length ? `<ul class="trtal">${d.ctr.map(x => `<li><span>${esc(x.k)}</span><span>${x.n} โครงการ</span></li>`).join("")}</ul>` : `<div class="trnone">ไม่มีการบันทึก</div>`}</div>`;
+  }
+  const skip = d.nProj - d.rows.length;
+  return `<div class="paper trp"><div class="ph"><small>สรุปผลการประเมินโครงการก่อสร้าง · ${sub}</small>
+    <h2>สรุปผลทริปที่ ${d.no}${t && t.name ? " · " + esc(t.name) : ""}</h2>
+    <small>ปิดการประเมินครบ ${d.nProj} โครงการ${skip ? ` (ไม่มีคะแนน ${skip} โครงการ)` : ""} · กรรมการผู้ให้คะแนน ${d.nPeople} ท่าน${t && t.date ? " · ประเมิน " + esc(t.date) : ""}</small></div>
+    <div class="pb">${kpi}<div class="full"><h4>การกระจายตัวของคะแนนรายโครงการ</h4>${tripDistSvg(d)}${lg}</div>
+      <div class="full"><h4>สิ่งที่ควรแจ้งให้คณะกรรมการทราบ</h4>${tripFindings(d)}</div>${rec}${low}
+      <div class="pf"><span>ข้อมูล ณ ${stamp}</span><span>${esc(st.B.title || "")}</span><span class="pgno"></span></div></div></div>`;
+}
+const readyTrips = () => (st.B.trips || []).map(t => t.no).filter(tripReady);
+// ปุ่ม "สรุปผลรายทริป" หน้าโครงการ: เลือกทุกทริป / ทริปที่ N แล้วจึงมีปุ่มดาวน์โหลด PDF และ Excel
+// แยกจากตัวกรองของรายการโครงการด้านล่าง (st.sumTrip) โดยตั้งใจ
+const tripOptLabel = t => `ทริปที่ ${t.no}${t.name ? " " + t.name : ""}`;
+function tripDlHtml(){
+  return `<div class="dlwrap"><button type="button" class="smallbtn" id="dlbtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="dlmenu">${ICON.dl} สรุปผลรายทริป</button>
+    <div class="dlmenu" id="dlmenu" role="dialog" aria-label="สรุปผลรายทริป" hidden><div class="dlhead">สรุปผลรายทริป</div>
+      <select id="dlsel" aria-label="เลือกทริปที่จะดาวน์โหลด"><option value="" selected disabled>เลือกทริป…</option><option value="all">ทุกทริป</option>
+        ${(st.B.trips || []).map(t => `<option value="${t.no}">${esc(tripOptLabel(t))}</option>`).join("")}</select>
+      <div id="dlacts"></div></div></div>`;
+}
+function tripDlActs(val){
+  if (!val) return "";
+  const tn = val === "all" ? null : +val, rd = readyTrips(), P = tn == null ? [] : tripProjs(tn), cl = P.filter(p => ses(p.id).status === "closed").length;
+  const pdfOk = tn == null ? rd.length > 0 : tripReady(tn);
+  const pdfNote = tn == null ? (rd.length ? `${rd.length} ทริปที่ปิดครบ · หน้าละ 1 ทริป` : "ยังไม่มีทริปที่ปิดการประเมินครบ")
+    : (pdfOk ? "สรุปผล A4 หน้าเดียว" : `ใช้ได้เมื่อปิดประเมินครบ (${cl}/${P.length})`);
+  return `<button type="button" data-dl="pdf"${pdfOk ? "" : ' aria-disabled="true"'}><b>PDF</b><small>${esc(pdfNote)}</small></button>
+    <button type="button" data-dl="xlsx"><b>Excel</b><small>ตารางคะแนน · ${tn == null ? "ทุกโครงการ" : "เฉพาะทริปนี้"}</small></button>`;
+}
+function bindTripDl(v){
+  const b = v.querySelector("#dlbtn"), m = v.querySelector("#dlmenu"), sel = v.querySelector("#dlsel"), acts = v.querySelector("#dlacts"); if (!b || !m) return;
+  const close = () => { m.hidden = true; b.setAttribute("aria-expanded", "false"); document.removeEventListener("click", out, true); document.removeEventListener("keydown", key); };
+  const out = e => { if (!m.contains(e.target) && !b.contains(e.target)) close(); };
+  const key = e => { if (e.key === "Escape") { close(); b.focus(); } };
+  b.addEventListener("click", () => { if (!m.hidden) return close(); m.hidden = false; b.setAttribute("aria-expanded", "true"); document.addEventListener("click", out, true); document.addEventListener("keydown", key); sel.focus(); });
+  sel.addEventListener("change", () => { acts.innerHTML = tripDlActs(sel.value); });
+  acts.addEventListener("click", e => {
+    const it = e.target.closest("[data-dl]"); if (!it) return;
+    if (it.getAttribute("aria-disabled") === "true") { toast(it.querySelector("small").textContent); return; }
+    const tn = sel.value === "all" ? null : +sel.value; close();
+    if (it.dataset.dl === "xlsx") exportXlsx(tn);
+    else openTripReport(tn == null ? readyTrips() : [tn]);
+  });
+}
+async function openTripReport(nos){
+  nos = [].concat(nos).filter(tripReady);
+  if (!nos.length) { toast("ยังเปิดสรุปผลทริปไม่ได้ ต้องปิดการประเมินครบทุกโครงการก่อน"); return; }
+  const w = document.createElement("div"); w.className = "rep-wrap"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true"); w.setAttribute("aria-label", "สรุปผลทริปที่ " + nos.join(", "));
+  w.innerHTML = `<div class="rep-bar">${nos.length === 1 ? `<button class="btn" data-r="png">บันทึกเป็นรูป</button>` : ""}<button class="btn" data-r="pdf">บันทึกเป็น PDF</button><button class="btn ghost" data-r="x" style="background:#fff;color:#14202C">ปิด</button></div>
+    <div class="rep-scale"><div class="rep-pages">${nos.map(tripReportHtml).join("")}</div></div>`;
+  document.body.appendChild(w);
+  if (document.fonts && document.fonts.ready) await document.fonts.ready;
+  const sc = w.querySelector(".rep-scale"), fit = () => { const k = Math.min(1, (w.clientWidth - 24) / 794); sc.style.transform = `scale(${k})`; sc.style.width = "794px"; sc.style.height = (sc.firstElementChild.offsetHeight * k) + "px"; };
+  fit(); const onR = () => fit(); addEventListener("resize", onR);
+  const close = () => { w.remove(); removeEventListener("resize", onR); document.removeEventListener("keydown", onK); };
+  const onK = e => { if (e.key === "Escape") close(); }; document.addEventListener("keydown", onK);
+  w.addEventListener("click", async e => {
+    const b = e.target.closest("[data-r]"); if (!b) return;
+    if (b.dataset.r === "x") return close();
+    const label = b.textContent; b.disabled = true; b.textContent = "กำลังสร้างไฟล์…";
+    try { await exportTripReport(nos, b.dataset.r); }
+    catch(err) { toast(/lib/.test(err && err.message) ? "โหลดเครื่องมือสร้างไฟล์ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ต" : "สร้างไฟล์ไม่สำเร็จ กรุณาลองอีกครั้ง"); }
+    finally { b.disabled = false; b.textContent = label; }
+  });
+}
+async function exportTripReport(nos, kind){
+  await loadLib("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js", () => !!window.html2canvas);
+  if (kind === "pdf") await loadLib("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js", () => !!(window.jspdf && window.jspdf.jsPDF));
+  if (document.fonts && document.fonts.ready) await document.fonts.ready;
+  const box = document.createElement("div"); box.style.cssText = "position:fixed;left:-10000px;top:0;width:794px;z-index:-1";
+  box.innerHTML = nos.map(tripReportHtml).join(""); document.body.appendChild(box);
+  try {
+    const papers = [...box.querySelectorAll(".paper")], name = `สรุปผล${nos.length === 1 ? "ทริปที่" + nos[0] : "ทุกทริป"}_${new Date().toISOString().slice(0, 10)}`;
+    if (kind === "pdf") { await saveFile(await papersPdf(papers), name + ".pdf"); return; }
+    const canvas = await html2canvas(papers[0], {scale: 2, backgroundColor: "#ffffff", useCORS: true, logging: false});
+    const blob = await new Promise(r => canvas.toBlob(r, "image/png")); await saveFile(blob, name + ".png");
+  } finally { box.remove(); }
+}
+
 /* ---------- โหมดนำเสนอ (จอใหญ่ในห้องประชุม) ---------- */
 const PR = {on: false, trip: null, prev: null, wake: null, el: null};
 function presTrips(){ return st.B.trips.filter(t => tripProjs(t.no).length); }
@@ -2739,8 +2994,7 @@ function tripFilter(cur, attr){
 }
 function renderSummary(v){
   const P = projs().filter(p => st.sumTrip === "all" || p.trip === +st.sumTrip);
-  v.innerHTML = `<div class="toolbar"><h2 class="sec">สรุปรายโครงการ</h2>
-      <button class="smallbtn" id="xlsx">${ICON.dl} Excel</button></div>
+  v.innerHTML = `<div class="toolbar"><h2 class="sec">สรุปรายโครงการ</h2>${tripDlHtml()}</div>
     ${tripFilter(st.sumTrip, "st")}
     ${P.length ? P.map(p => { const n = doneN(p.id), k = scored(p.id).length, a = avgTotal(p.id), sx = statsOf(p.id), lk = !vis(p.id);
       return `<div class="card scard"><button class="srow" data-sp="${esc(p.id)}">${idCol(p, true)}
@@ -2753,7 +3007,7 @@ function renderSummary(v){
   v.querySelectorAll("select[data-st]").forEach(sl => sl.addEventListener("change", () => { st.sumTrip = sl.value; render(false); }));
   v.querySelectorAll("[data-sp]").forEach(b => b.addEventListener("click", () => openSheet(b.dataset.sp)));
   v.querySelectorAll("[data-rep]").forEach(b => b.addEventListener("click", () => openReport(proj(b.dataset.rep))));
-  $("xlsx").addEventListener("click", exportXlsx);
+  bindTripDl(v);
   if (st.sheetPid) openSheet(st.sheetPid);
 }
 function openSheet(pid){
@@ -3822,11 +4076,12 @@ function loadXlsx(){
     document.head.appendChild(sc);
   }));
 }
-async function exportXlsx(){
-  if (!st.evals.length) { toast("ยังไม่มีผลการประเมิน"); return; }
+async function exportXlsx(tn = null){
+  const inP = id => { const q = proj(id); return !!q && (tn == null || q.trip === tn); };
+  if (!st.evals.some(e => inP(e.projectId))) { toast(tn == null ? "ยังไม่มีผลการประเมิน" : `ทริปที่ ${tn} ยังไม่มีผลการประเมิน`); return; }
   if (!window.XLSX) { toast("กำลังเตรียมไฟล์ Excel…"); try { await loadXlsx(); } catch(e) {} }
   if (!window.XLSX) { toast("โหลดเครื่องมือสร้าง Excel ไม่สำเร็จ ให้ดาวน์โหลดจาก Google Sheet แทน"); return; }
-  const X = XLSX, wb = X.utils.book_new(), C = st.B.criteria, P = projs(), r2 = n => n == null ? "" : Math.round(n * 100) / 100;
+  const X = XLSX, wb = X.utils.book_new(), C = st.B.criteria, P = projs().filter(p => tn == null || p.trip === tn), r2 = n => n == null ? "" : Math.round(n * 100) / 100;
   const add = (name, aoa, w) => { const s = X.utils.aoa_to_sheet(aoa); s["!cols"] = w.map(x => ({wch: x})); X.utils.book_append_sheet(wb, s, name); };
   const tl = (l, k) => tally(l, k).map(([a, b]) => `${a} (${b})`).join("\n");
   add("สรุปรายโครงการ", [["ทริปที่", "รหัสโครงการ", "โครงการ", "สังกัด", "จังหวัด", "ประเภทงาน", "หมายเลขทางหลวง", "กม.เริ่มต้น", "กม.สิ้นสุด", "ผู้รับจ้าง", "ประเมินแล้ว", ...C.map(c => "เฉลี่ย " + c.label), "คะแนนเฉลี่ยรวม", "SD", "CV (%)", "คะแนนต่ำสุด", "คะแนนสูงสุด", "ความยุ่งยากเฉลี่ย (1–5 ดาว)", "ข้อดี (จำนวนผู้เลือก)", "ข้อด้อย (จำนวนผู้เลือก)", "ยังไม่ประเมิน", "ข้อเสนอแนะจากผู้รับจ้าง (จำนวนผู้เลือก)"],
@@ -3837,18 +4092,18 @@ async function exportXlsx(){
         [tl(all, "ctr"), ...all.filter(e => e.ctrOther).map(e => "อื่น ๆ: " + e.ctrOther)].filter(Boolean).join("\n")]; })],
     [7, 11, 55, 8, 12, 12, 14, 14, 14, 40, 11, ...C.map(() => 14), 14, 9, 9, 11, 11, 14, 45, 45, 50, 50]);
   add("สรุปรายกรรมการ", [["ชื่อกรรมการ", "ตำแหน่ง", "ให้คะแนน", "จำนวนโครงการ", ...P.map(p => p.id), "คะแนนเฉลี่ยที่ให้"],
-    ...st.C.map(c => { const m = st.evals.filter(e => e.evaluator === c.name), sc = m.filter(e => e.total != null);
+    ...st.C.map(c => { const m = st.evals.filter(e => e.evaluator === c.name && inP(e.projectId)), sc = m.filter(e => e.total != null);
       return [c.name, c.position, c.scorer ? "ใช่" : "ไม่", `${m.length}/${P.length}`,
         ...P.map(p => { const e = m.find(x => x.projectId === p.id); return e ? (e.total != null ? e.total : "✓") : ""; }),
         sc.length ? r2(sc.reduce((a, e) => a + e.total, 0) / sc.length) : ""]; })],
     [28, 26, 9, 13, ...P.map(() => 7), 15]);
   const ord = id => P.findIndex(p => p.id === id);
   add("รายละเอียดผลประเมิน", [["รหัสโครงการ", "โครงการ", "กรรมการ", "ประเภทงาน", ...C.map(c => c.label), "คะแนนรวม", "ความยุ่งยาก (ดาว)", "ข้อดี", "ข้อดีอื่นๆ", "ข้อด้อย", "ข้อด้อยอื่นๆ", "ปัญหา 1", "ปัญหา 2", "ปัญหา 3", "ข้อเสนอแนะจากผู้รับจ้าง", "ข้อเสนอแนะอื่นๆ (ผู้รับจ้าง)"],
-    ...st.evals.filter(e => !e.hidden).sort((a, b) => ord(a.projectId) - ord(b.projectId) || order(a.evaluator) - order(b.evaluator)).map(e => { const p = proj(e.projectId) || {name: ""};
+    ...st.evals.filter(e => !e.hidden && inP(e.projectId)).sort((a, b) => ord(a.projectId) - ord(b.projectId) || order(a.evaluator) - order(b.evaluator)).map(e => { const p = proj(e.projectId) || {name: ""};
       return [e.projectId, p.name, e.evaluator, TYPE_TH[e.type] || "", ...C.map(c => e.scores ? (+e.scores[c.key] || 0) : ""), e.total ?? "", e.complexity || "",
         e.pros.join("\n"), e.prosOther.filter(Boolean).join("\n"), e.cons.join("\n"), e.consOther.filter(Boolean).join("\n"), ...[0, 1, 2].map(i => e.problems[i] || ""), (e.ctr || []).join("\n"), e.ctrOther || ""]; })],
     [11, 50, 26, 12, ...C.map(() => 12), 10, 12, 40, 30, 40, 30, 40, 40, 40, 45, 40]);
-  try { X.writeFile(wb, `ผลการประเมินโครงการ_2570.xlsx`); toast("ดาวน์โหลดแล้ว"); }
+  try { X.writeFile(wb, `ผลการประเมินโครงการ_2570${tn == null ? "" : "_ทริปที่" + tn}.xlsx`); toast("ดาวน์โหลดแล้ว"); }
   catch(e) { toast("ดาวน์โหลดจากหน้านี้ไม่ได้ ให้ดาวน์โหลดจาก Google Sheet แทน"); }
 }
 
