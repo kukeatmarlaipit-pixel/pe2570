@@ -1567,6 +1567,8 @@ function hwSign(p, sm){
   return `<span class="hwsign${sm ? " sm" : ""}${n[0].length >= 4 ? " d4" : ""}" role="img" aria-label="ทางหลวงหมายเลข ${n.join(", ")}" title="ทางหลวงหมายเลข ${n.join(", ")}"><i></i><b>${esc(n[0])}</b>${n.length > 1 ? `<span class="more">+${n.length - 1}</span>` : ""}</span>`;
 }
 const idCol = (p, sm) => { const h = hwSign(p, sm); return h ? `<span class="idcol">${h}${shield(p, sm)}</span>` : shield(p, sm); };
+// หน้ากราฟ: ป้ายทางหลวงอยู่ใต้หมายเลขโครงการ
+const idColBelow = (p, sm) => { const h = hwSign(p, sm); return h ? `<span class="idcol">${shield(p, sm)}${h}</span>` : shield(p, sm); };
 function band(a){ return a < 60 ? "b-red" : a < 70 ? "b-orange" : a < 80 ? "b-yellow" : a < 90 ? "b-lgreen" : "b-dgreen"; }
 const travelIcon = t => /เครื่องบิน|บิน/.test(t || "") ? ICON.plane : ICON.car;
 const travelShort = t => /เครื่องบิน|บิน/.test(t || "") ? "เครื่องบิน" : (t ? "รถยนต์" : "");
@@ -3973,7 +3975,7 @@ function renderChart(v){
         ${st.B.trips.map(t => `<option value="${t.no}"${String(st.chartTrip) === String(t.no) ? " selected" : ""}>ทริป ${t.no} · ${esc(t.name)}</option>`).join("")}</select></label>
       ${sc("desc", "มาก → น้อย", "คะแนนมากไปน้อย")}${sc("asc", "น้อย → มาก", "คะแนนน้อยไปมาก")}${sc("trip", "ตามทริป")}
       <button class="chip pdf" id="chartPdf"${rows.length ? "" : " disabled"}>${ICON.dl} PDF</button></div>
-    ${rows.length ? `<div class="bars">${rows.map(({p, a, n}, i) => `${st.chartSort === "trip" && (i === 0 || rows[i - 1].p.trip !== p.trip) ? `<div class="bgrp">ทริปที่ ${p.trip} · ${esc((trip(p.trip) || {}).name || "")}</div>` : ""}<div class="bar">${shield(p, true)}
+    ${rows.length ? `<div class="bars">${rows.map(({p, a, n}, i) => `${st.chartSort === "trip" && (i === 0 || rows[i - 1].p.trip !== p.trip) ? `<div class="bgrp">ทริปที่ ${p.trip} · ${esc((trip(p.trip) || {}).name || "")}</div>` : ""}<div class="bar">${idColBelow(p, true)}
       <div style="min-width:0"><div class="nm">${esc(p.name)}</div>
       ${engLine(p) ? `<div class="eng">${engLine(p)}</div>` : ""}
       <div class="eng">${hasFeat("complexity") && avgCx(p.id) != null ? cxLine(avgCx(p.id), 14) + " · " : ""}ประเมิน ${n} ท่าน</div>
