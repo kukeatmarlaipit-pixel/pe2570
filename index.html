@@ -696,6 +696,24 @@ img.avatar{object-fit:cover;background:var(--surface-2)}
 .inst b{display:block;font-family:Roboto,"Noto Sans Thai",sans-serif;font-size:1.05rem}
 .inst span{display:block;font-size:.92rem;color:var(--muted);line-height:1.45}
 .inst .btn{width:auto;flex:none;padding:12px 18px}
+.qbox{position:relative;display:flex;align-items:center;margin:10px 0 12px}
+.qbox>svg{position:absolute;left:14px;color:var(--muted);pointer-events:none}
+.qbox input{width:100%;min-height:46px;font:inherit;font-size:16px;padding:8px 44px 8px 42px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:inherit}
+.qbox input:focus-visible{outline:3px solid var(--sign,#0E5BA6);outline-offset:1px}
+.qbox input::-webkit-search-cancel-button{display:none}
+.qbox .qx{position:absolute;right:4px;width:40px;height:40px;border:0;background:transparent;color:var(--muted);font-size:22px;border-radius:10px;cursor:pointer}
+.card.qhit{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;margin-bottom:10px;padding:12px 14px}
+.card.qhit .pbody{flex:1;min-width:0}
+.card.qhit .chev{align-self:center;flex:none}
+.tag.mdone{background:#E3F4E6;color:#17733D}.tag.mwait{background:#FDECD9;color:#9A4A00}
+.svp-wrap{position:fixed;inset:0;z-index:85;display:grid;place-items:center;background:rgba(10,16,22,.5);padding:20px}
+.svp{width:min(380px,100%);background:var(--surface);color:var(--ink,inherit);border-radius:18px;padding:20px 20px 16px;box-shadow:0 12px 32px #0006}
+.svp-t{font-weight:700;font-size:1.1rem}
+.svp-s{color:var(--muted);font-size:.92rem;margin:2px 0 12px;min-height:1.4em}
+.svp-bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.svp-bar i{display:block;height:100%;width:0;border-radius:7px;background:linear-gradient(90deg,#0E5BA6,#2F80D1)}
+.svp-f{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:.85rem;color:var(--muted)}
+.svp-n{font-weight:700;color:var(--ink,inherit);font-variant-numeric:tabular-nums}
 .ask-wrap{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(10,16,22,.55);padding:16px}
 .ask{background:var(--surface);color:var(--ink);border-radius:18px;padding:20px;width:100%;max-width:400px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .ask-t{font-family:Roboto,"Noto Sans Thai",sans-serif;font-weight:700;font-size:1.15rem;margin-bottom:8px}
@@ -1387,7 +1405,7 @@ h2.sec.ctitle{font-size:1.1rem;margin:16px 2px 10px}
 <script>
 /* ===================== สถานะ ===================== */
 const POLL_MS = 15000;
-const APP_VER = 35;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
+const APP_VER = 36;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = n => (n == null || isNaN(n)) ? "–" : (Math.round(n * 100) / 100).toLocaleString("th-TH", {maximumFractionDigits: 2});
@@ -1466,6 +1484,7 @@ const proj = id => projs().find(p => p.id === id);
 const trip = no => st.B.trips.find(t => t.no === no);
 const scorers = () => (st.C || []).filter(c => c.scorer);
 const N = () => st.B.scorerCount;
+if (!st.q) st.q = {home: "", sum: ""};
 const ses = pid => st.ses[pid] || {status: "pending", count: 0, me: false};
 const denom = pid => ses(pid).count || st.B.scorerCount;
 const STATUS = {pending: "รอเปิดประเมิน", open: "เปิดประเมิน", closed: "ปิดประเมินแล้ว"};
@@ -1597,6 +1616,71 @@ function loadLocal(pid){
 }
 function dropLocal(pid){ if (st.me) store.del(DKEY(pid)); st.restored = null; }
 const hhmm = t => new Date(t).toLocaleTimeString("th-TH", {hour: "2-digit", minute: "2-digit"});
+
+
+/* ===================== v36: ค้นหาโครงการ ===================== */
+const ICON_Q = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+// ค้นได้จาก: เลขโครงการ ชื่อโครงการ เลขทางหลวง (118 / ทล.118) นายช่าง สังกัด ชื่อทริป/จังหวัด
+function projHay(p){
+  const t = trip(p.trip) || {}, hw = hwNums(p);
+  return [p.id, p.name, ...hw, ...hw.map(n => "ทล." + n), ...(p.hw || []), p.eng, p.dept, t.name, "ทริป" + p.trip, "ทริปที่" + p.trip]
+    .filter(Boolean).join(" ").toLowerCase().replace(/\s+/g, "");
+}
+const qWords = q => String(q || "").toLowerCase().split(/\s+/).filter(Boolean);
+const qMatch = (p, q) => { const w = qWords(q); if (!w.length) return true; const h = projHay(p); return w.every(x => h.includes(x)); };
+const qBox = (id, val) => `<div class="qbox">${ICON_Q}<input id="${id}" type="search" enterkeyhint="search" autocomplete="off" value="${esc(val || "")}" placeholder="ค้นหาโครงการ: ชื่อ เลขทางหลวง นายช่าง" aria-label="ค้นหาโครงการ"><button type="button" class="qx" data-qx="${id}" aria-label="ล้างคำค้นหา"${val ? "" : " hidden"}>×</button></div>`;
+function bindQ(v, id, key, apply){
+  const inp = v.querySelector("#" + id), x = v.querySelector(`[data-qx="${id}"]`); if (!inp) return;
+  const run = () => { st.q[key] = inp.value; x.hidden = !inp.value; apply(inp.value); };
+  inp.addEventListener("input", run);
+  x.addEventListener("click", () => { inp.value = ""; run(); inp.focus(); });
+  apply(inp.value);
+}
+
+/* ===================== v36: โครงการที่ยังไม่ได้ให้คะแนน (เตือนตอนออกจากระบบ) ===================== */
+// เปิดประเมินอยู่ · ทริปยังเปิด · ท่านอยู่ในรายชื่อผู้เข้าร่วม (หรือไม่ได้จำกัดรายชื่อ) · ยังไม่มีคะแนนของท่าน
+function pendingMine(){
+  if (!st.me || !st.me.scorer) return [];
+  return projs().filter(p => { const t = trip(p.trip) || {open: true}; return t.open && ses(p.id).status === "open" && memberOf(st.me.name, p.id) !== false && myScore(p.id) == null; });
+}
+
+/* ===================== v36: หลอดความคืบหน้าระหว่างบันทึก ===================== */
+// หลอดเต็ม 100% เมื่อเซิร์ฟเวอร์ยืนยันว่าบันทึกเสร็จจริงเท่านั้น ระหว่างรอเป็นค่าประมาณจากเวลาที่เคยใช้ในเครื่องนี้
+function saveProgress(nPics, bytes){
+  const K = "saveT", hist = (() => { try { return JSON.parse(store.get(K) || "{}"); } catch(e) { return {}; } })();
+  const mb = bytes / 1048576, est = Math.max(1500, (hist.base || 4000) + mb * (hist.perMb || 4000));
+  const w = document.createElement("div"); w.className = "svp-wrap"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true"); w.setAttribute("aria-label", "กำลังบันทึกข้อมูล");
+  w.innerHTML = `<div class="svp"><div class="svp-t">กำลังบันทึกข้อมูล</div><div class="svp-s" aria-live="polite"></div>
+    <div class="svp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+    <div class="svp-f"><span class="svp-n">0%</span><span class="svp-h">อย่าปิดแอประหว่างบันทึก</span></div></div>`;
+  document.body.appendChild(w);
+  const bar = w.querySelector(".svp-bar"), fill = bar.querySelector("i"), num = w.querySelector(".svp-n"), sub = w.querySelector(".svp-s"), hint = w.querySelector(".svp-h");
+  const t0 = performance.now(); let raf = 0, last = -1, stopped = false;
+  const show = f => { const v = Math.round(f * 100); if (v === last) return; last = v; fill.style.width = v + "%"; num.textContent = v + "%"; bar.setAttribute("aria-valuenow", v); };
+  const step = () => {
+    if (stopped) return;
+    const t = performance.now() - t0, f = 0.95 * (1 - Math.exp(-2.4 * t / est));   // เข้าใกล้ 95% แต่ไม่เต็มจนกว่าจะเสร็จจริง
+    show(f);
+    sub.textContent = f < 0.3 ? (nPics ? `1/2 กำลังส่งคะแนนและรูป ${nPics} รูป` : "1/2 กำลังส่งคะแนน") : "2/2 ระบบกำลังบันทึกลงฐานข้อมูล";
+    if (t > est * 1.6) hint.textContent = "ใช้เวลานานกว่าปกติ ระบบยังทำงานอยู่ อย่าปิดแอป";
+    raf = requestAnimationFrame(step);
+  };
+  step();
+  const end = () => { stopped = true; cancelAnimationFrame(raf); };
+  return {
+    async done(){
+      end(); const ms = performance.now() - t0;
+      try {   // จำเวลาที่ใช้จริง (เฉลี่ยถ่วงน้ำหนัก) ไว้ประมาณครั้งต่อไป
+        if (nPics && mb > 0.05) hist.perMb = Math.round(0.6 * (hist.perMb || 4000) + 0.4 * Math.max(500, (ms - (hist.base || 4000)) / mb));
+        else hist.base = Math.round(0.6 * (hist.base || 4000) + 0.4 * ms);
+        store.set(K, JSON.stringify(hist));
+      } catch(e) {}
+      sub.textContent = "บันทึกเสร็จแล้ว"; fill.style.transition = "width .25s ease-out"; show(1);
+      await new Promise(r => setTimeout(r, 320)); w.remove();
+    },
+    fail(){ end(); w.remove(); }
+  };
+}
 
 /* ===================== กล่องยืนยัน (ใช้แทน confirm ของเบราว์เซอร์ ซึ่งมือถือบางรุ่นบล็อก) ===================== */
 function ask(msg, opt = {}){
@@ -1803,8 +1887,22 @@ function renderHome(v){
       <div class="card stat"><b class="num">${mine}<small class="muted" style="font-size:.9rem">/${P.length}</small></b><span>ท่านประเมินแล้ว</span></div>
       <div class="card stat"><b class="num">${scoredCount}</b><span>มีคะแนนแล้ว</span></div>
     </div>
-    <div class="sechead"><h2 class="sec">ทริปประเมิน</h2><span>ทริปล่าสุดอยู่บนสุด</span></div>
-    ${st.B.trips.length ? st.B.trips.slice().sort((a, b) => b.no - a.no).map(tripCard).join("") : `<div class="card empty">ยังไม่มีทริปในชีต "ทริป"</div>`}`;
+    ${qBox("qHome", st.q.home)}
+    <div id="qHomeRes"></div>
+    <div id="tripList"><div class="sechead"><h2 class="sec">ทริปประเมิน</h2><span>ทริปล่าสุดอยู่บนสุด</span></div>
+    ${st.B.trips.length ? st.B.trips.slice().sort((a, b) => b.no - a.no).map(tripCard).join("") : `<div class="card empty">ยังไม่มีทริปในชีต "ทริป"</div>`}</div>`;
+  bindQ(v, "qHome", "home", q => {
+    const res = $("qHomeRes"), list = $("tripList"), has = qWords(q).length > 0;
+    list.hidden = has;
+    if (!has) { res.innerHTML = ""; return; }
+    const hit = projs().filter(p => qMatch(p, q));
+    res.innerHTML = `<div class="sechead"><h2 class="sec">ผลการค้นหา</h2><span>${hit.length} โครงการ</span></div>` + (hit.length ? hit.map(p => {
+      const me = st.me && st.me.scorer ? (myScore(p.id) != null ? `<span class="tag mdone">ท่านประเมินแล้ว</span>` : ses(p.id).status === "open" && memberOf(st.me.name, p.id) !== false ? `<span class="tag mwait">ท่านยังไม่ได้ประเมิน</span>` : "") : "";
+      return `<button class="card qhit" data-qp="${esc(p.id)}">${idCol(p, true)}<div class="pbody"><div class="pname">${esc(p.name)}</div>
+        ${engLine(p) ? `<div class="peng">${engLine(p)}</div>` : ""}<div class="pmeta">ทริปที่ ${p.trip}${(trip(p.trip) || {}).name ? " · " + esc(trip(p.trip).name) : ""} · ${statusTag(p.id)} ${me}</div></div>${ICON.chev}</button>`;
+    }).join("") : `<div class="card empty">ไม่พบโครงการที่ตรงกับ "${esc(q.trim())}"</div>`);
+    res.querySelectorAll("[data-qp]").forEach(b => b.addEventListener("click", () => go("project", {pid: b.dataset.qp})));
+  });
   v.querySelectorAll("[data-trip]").forEach(b => b.addEventListener("click", () => go("trip", {trip: +b.dataset.trip})));
   const af = $("avFile"); if (af) af.addEventListener("change", () => { if (af.files[0]) pickAvatar(af.files[0]); af.value = ""; });
   const ad = $("avDel"); if (ad) ad.addEventListener("click", removeAvatar);
@@ -2968,8 +3066,11 @@ async function save(){
     x.mode === "new" ? {mode: "new", data: x.data, thumb: x.thumb, caption: x.caption.trim()}
     : x.mode === "keep" ? {mode: "keep", fileId: x.fileId, caption: x.caption.trim()} : {mode: "none"});
   const withPics = !!(payload.photos && payload.photos.some(x => x.mode === "new"));
+  const nPics = withPics ? payload.photos.filter(x => x.mode === "new").length : 0;
+  const prog = saveProgress(nPics, withPics ? payload.photos.reduce((a, x) => a + (x.mode === "new" ? (x.data || "").length * 0.75 : 0), 0) : 0);
   try {
-    const r = await gsT(withPics ? 180000 : 30000, "saveEval", st.me.code, payload); applyState(r);
+    const r = await gsT(withPics ? 180000 : 30000, "saveEval", st.me.code, payload);
+    await prog.done(); applyState(r);
     dropLocal(p.id);   // ส่งเข้าระบบสำเร็จแล้วจึงลบร่างในเครื่อง
     if (payload.photos) { delete st.photos[p.id]; setTimeout(() => loadPhotos(p.id), 50); }
     st.dirty = false; st.editing = false; st.saving = false; st.draft = null; st.restored = null;
@@ -2983,6 +3084,7 @@ async function save(){
     w.addEventListener("click", () => w.remove());
     render(false); window.scrollTo(0, 0);
   } catch(err) {
+    prog.fail();
     st.saving = false; renderWizard();
     const m = err && err.message || "";
     toast(m && !/offline|Failed|Network/i.test(m) ? m : "บันทึกไม่สำเร็จ ข้อมูลที่กรอกยังเก็บในเครื่อง กรุณาตรวจสอบอินเทอร์เน็ตแล้วกดบันทึกอีกครั้ง");
@@ -2999,8 +3101,9 @@ function renderSummary(v){
   const P = projs().filter(p => st.sumTrip === "all" || p.trip === +st.sumTrip);
   v.innerHTML = `<div class="toolbar"><h2 class="sec">สรุปรายโครงการ</h2>${tripDlHtml()}</div>
     ${tripFilter(st.sumTrip, "st")}
+    ${qBox("qSum", st.q.sum)}<div class="card empty" id="qSumNone" hidden>ไม่พบโครงการที่ตรงกับคำค้นหา</div>
     ${P.length ? P.map(p => { const n = doneN(p.id), k = scored(p.id).length, a = avgTotal(p.id), sx = statsOf(p.id), lk = !vis(p.id);
-      return `<div class="card scard"><button class="srow" data-sp="${esc(p.id)}">${idCol(p, true)}
+      return `<div class="card scard" data-sq="${esc(p.id)}"><button class="srow" data-sp="${esc(p.id)}">${idCol(p, true)}
         <div class="pbody"><div class="pname" style="font-size:.95rem">${esc(p.name)}</div>
           ${engLine(p) ? `<div class="peng">${engLine(p)}</div>` : ""}
           <div class="pmeta">${statusTag(p.id)} <span class="pill ${n >= denom(p.id) ? "full" : ""}">${n}/${denom(p.id)}</span> ${p.type ? `<span class="tag ${p.type}">${TYPE_TH[p.type]}</span>` : ""}</div></div>
@@ -3009,6 +3112,10 @@ function renderSummary(v){
         ${k ? `<div class="sfoot">${hasFeat("complexity") && avgCx(p.id) != null ? cxLine(avgCx(p.id), 15) : "<span></span>"}${repBtn(p.id)}</div>` : ""}</div>`; }).join("") : `<div class="card empty">ไม่มีโครงการ</div>`}`;
   v.querySelectorAll("select[data-st]").forEach(sl => sl.addEventListener("change", () => { st.sumTrip = sl.value; render(false); }));
   v.querySelectorAll("[data-sp]").forEach(b => b.addEventListener("click", () => openSheet(b.dataset.sp)));
+  bindQ(v, "qSum", "sum", q => {
+    let n = 0; v.querySelectorAll("[data-sq]").forEach(c => { const ok = qMatch(proj(c.dataset.sq), q); c.hidden = !ok; if (ok) n++; });
+    const none = $("qSumNone"); if (none) none.hidden = !(qWords(q).length && !n && P.length);
+  });
   v.querySelectorAll("[data-rep]").forEach(b => b.addEventListener("click", () => openReport(proj(b.dataset.rep))));
   bindTripDl(v);
   if (st.sheetPid) openSheet(st.sheetPid);
@@ -4233,7 +4340,9 @@ function softRender(){
     if (st.me.admin && !(st.adm && st.adm.dirty)) renderAdmin(true);
   } else {
     const y = window.scrollY, openDetails = [...document.querySelectorAll("details[open] .nm")].map(x => x.textContent);
+    const ae = document.activeElement, qf = ae && ae.id && /^q[A-Z]/.test(ae.id) ? {id: ae.id, a: ae.selectionStart, b: ae.selectionEnd} : null;
     render(false);
+    if (qf) { const el = $(qf.id); if (el) { el.focus(); try { el.setSelectionRange(qf.a, qf.b); } catch(e) {} } }
     document.querySelectorAll("details.pc").forEach(d => { if (openDetails.includes(d.querySelector(".nm").textContent)) d.open = true; });
     window.scrollTo(0, y);
   }
@@ -4257,7 +4366,16 @@ $("fsbtn").addEventListener("click", () => {
 });
 $("bell").addEventListener("click", openBell);
 $("logout").addEventListener("click", async () => {
-  if (!(await ask(st.dirty ? "ผลการประเมินที่กรอกยังไม่ได้ส่งเข้าระบบ (เก็บไว้ในเครื่องนี้ เข้าสู่ระบบอีกครั้งจะกรอกต่อได้)\nครั้งต่อไปต้องกรอกชื่อผู้ประเมินและรหัสใหม่" : "ครั้งต่อไปต้องกรอกชื่อผู้ประเมินและรหัสใหม่", {title: "ออกจากระบบ?", ok: "ออกจากระบบ", danger: st.dirty}))) return;
+  const pend = pendingMine(), drafts = st.me ? projs().filter(p => !pend.includes(p) && loadLocal(p.id)) : [];
+  if (pend.length || drafts.length) {
+    const L = a => a.slice(0, 5).map(p => `• ${p.id} ${p.name.length > 40 ? p.name.slice(0, 40) + "…" : p.name}`).join("\n") + (a.length > 5 ? `\nและอีก ${a.length - 5} โครงการ` : "");
+    const msg = (pend.length ? `ท่านยังไม่ได้ให้คะแนน ${pend.length} โครงการที่เปิดประเมินอยู่\n${L(pend)}` : "")
+      + (drafts.length ? `${pend.length ? "\n\n" : ""}มีผลที่กรอกค้างไว้ในเครื่องนี้ ยังไม่ได้ส่งเข้าระบบ\n${L(drafts)}` : "")
+      + "\n\nถ้าออกจากระบบ ครั้งต่อไปต้องกรอกชื่อผู้ประเมินและรหัสใหม่";
+    const r = await ask(msg, {title: "ยังประเมินไม่ครบ", ok: "ออกจากระบบ", alt: "ไปประเมินต่อ", cancel: "ยกเลิก", danger: true});
+    if (r === "alt") { closeSheet(); go("project", {pid: (pend[0] || drafts[0]).id}); return; }
+    if (r !== true) return;
+  } else if (!(await ask(st.dirty ? "ผลการประเมินที่กรอกยังไม่ได้ส่งเข้าระบบ (เก็บไว้ในเครื่องนี้ เข้าสู่ระบบอีกครั้งจะกรอกต่อได้)\nครั้งต่อไปต้องกรอกชื่อผู้ประเมินและรหัสใหม่" : "ครั้งต่อไปต้องกรอกชื่อผู้ประเมินและรหัสใหม่", {title: "ออกจากระบบ?", ok: "ออกจากระบบ", danger: st.dirty}))) return;
   if (st.me && st.sid) gs("logout", st.me.code, st.sid).catch(() => {});   // บันทึก "ออกจากระบบ" และปล่อยรหัสให้อุปกรณ์อื่น
   clearSignIn(); closeSheet(); st.view = "dash"; render(true);
 });
