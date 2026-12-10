@@ -1405,7 +1405,7 @@ h2.sec.ctitle{font-size:1.1rem;margin:16px 2px 10px}
 <script>
 /* ===================== สถานะ ===================== */
 const POLL_MS = 15000;
-const APP_VER = 36;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
+const APP_VER = 37;   // แสดงท้ายหน้าภาพรวม ใช้ตรวจว่ามือถือได้เวอร์ชันล่าสุดแล้ว (ให้ตรงกับเลขใน sw.js)
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = n => (n == null || isNaN(n)) ? "–" : (Math.round(n * 100) / 100).toLocaleString("th-TH", {maximumFractionDigits: 2});
@@ -3069,7 +3069,7 @@ async function save(){
   const nPics = withPics ? payload.photos.filter(x => x.mode === "new").length : 0;
   const prog = saveProgress(nPics, withPics ? payload.photos.reduce((a, x) => a + (x.mode === "new" ? (x.data || "").length * 0.75 : 0), 0) : 0);
   try {
-    const r = await gsT(withPics ? 180000 : 30000, "saveEval", st.me.code, payload);
+    const r = await gsT(withPics ? 180000 : 60000, "saveEval", st.me.code, payload);   // v37: รอได้ถึง 60 วินาที (เซิร์ฟเวอร์รอคิวบันทึกได้ 30 วินาที)
     await prog.done(); applyState(r);
     dropLocal(p.id);   // ส่งเข้าระบบสำเร็จแล้วจึงลบร่างในเครื่อง
     if (payload.photos) { delete st.photos[p.id]; setTimeout(() => loadPhotos(p.id), 50); }
